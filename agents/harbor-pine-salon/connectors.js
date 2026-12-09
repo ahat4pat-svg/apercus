@@ -205,8 +205,12 @@
       var payload = { _subject: "[DEMO] " + subject, _template: "table", _captcha: "false" };
       Object.keys(fields).forEach(function (k) { payload[k] = fields[k]; });
       return call("email", "send_to_owner", function () {
-        return fetch(CFG.form, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload), signal: timeout(45000) })
-          .then(function (r) { return r.json(); }).then(function (d) { if (!(d.success === true || d.success === "true")) throw new Error(d.message || "not accepted"); return d; });
+        function once() {
+          return fetch(CFG.form, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload), signal: timeout(90000) })
+            .then(function (r) { return r.json(); }).then(function (d) { if (!(d.success === true || d.success === "true")) throw new Error(d.message || "not accepted"); return d; });
+        }
+        // the free form service is sometimes slow or answers "Server Error": try twice before reporting failure
+        return once().catch(function () { return new Promise(function (res) { setTimeout(res, 4000); }).then(once); });
       }).then(function (r) {
         setStatus("email", r.ok ? "live" : "down", r.ok ? "last email sent ✓ " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "send failed");
         return r;
