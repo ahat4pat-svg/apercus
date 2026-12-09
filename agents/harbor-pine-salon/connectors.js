@@ -35,14 +35,21 @@
   function timeout(ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; }
 
   /* ---------- shared store (ntfy.sh topics used as an append-only log, free, no account) ---------- */
+  // one polite retry when the free service answers "slow down" (429)
+  function f(url, opts) {
+    return fetch(url, opts).then(function (r) {
+      if (r.status !== 429) return r;
+      return new Promise(function (res) { setTimeout(res, 3000); }).then(function () { return fetch(url, opts); });
+    });
+  }
   function kvPut(key, obj) {
     var kind = key.split(":")[0];
-    return fetch(CFG.store + "-" + kind, { method: "POST", body: JSON.stringify(obj), signal: timeout(9000) })
+    return f(CFG.store + "-" + kind, { method: "POST", body: JSON.stringify(obj), signal: timeout(15000) })
       .then(function (r) { if (!r.ok) throw new Error("store " + r.status); return true; });
   }
   function kvList(prefix) {
     var kind = prefix.split(":")[0];
-    return fetch(CFG.store + "-" + kind + "/json?poll=1&since=all", { signal: timeout(9000) })
+    return f(CFG.store + "-" + kind + "/json?poll=1&since=all", { signal: timeout(15000) })
       .then(function (r) { if (!r.ok) throw new Error("store " + r.status); return r.text(); })
       .then(function (txt) {
         var out = [];
