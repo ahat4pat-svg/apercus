@@ -107,7 +107,7 @@
   }
   function fmtH(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? " p.m." : " a.m."); }
   function fmtSlot(s) {
-    return s.start.toLocaleString("en-US", { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    return s.start.toLocaleString(root.HPL && root.HPL.chatLang === "fr" ? "fr-CA" : "en-US", { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   }
 
   /* ---------- 📅 Calendar ---------- */

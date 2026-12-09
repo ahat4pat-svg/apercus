@@ -43,6 +43,8 @@ h2{font-size:clamp(1.4rem,6vw,2rem);margin:0 0 8px;text-align:center}
 .conn small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font:800 .64rem/1 system-ui;white-space:nowrap}
 .conn .d{position:absolute;right:0;top:0;width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);background:#ccc}
 .conn.live .d{background:var(--ok);animation:pulse 1.8s infinite}
+.conn.demo .d{background:var(--sun)}
+.legend a{font-weight:800}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(18,161,80,.25)}}
 .conns{padding-bottom:22px;gap:34px 14px}
 .legend{text-align:center;font-size:.75rem;font-weight:800;color:var(--muted);margin-top:4px}

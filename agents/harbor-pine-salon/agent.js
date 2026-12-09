@@ -13,6 +13,31 @@
     weekend: 6, tomorrow: -1, today: -2
   };
 
+  function T(en, fr) { return root.HPL && root.HPL.chatLang === "fr" ? fr : en; }
+  function frBad(bad) {
+    if (!bad || !(root.HPL && root.HPL.chatLang === "fr")) return bad;
+    if (/closed/.test(bad)) return "Nous sommes fermés ce jour-là (fermé le dimanche et le lundi).";
+    if (/outside opening/.test(bad)) return "C'est en dehors des heures d'ouverture (mardi–vendredi 9 h à 19 h, samedi 9 h à 16 h).";
+    if (/past/.test(bad)) return "Cette heure est déjà passée.";
+    return bad;
+  }
+  var SVC_FR = { "cut-women": ["Coupe et coiffure femme", "65 $", "45 min"], "cut-men": ["Coupe homme", "40 $", "30 min"], blowout: ["Brushing", "45 $", "30 min"], color: ["Couleur (un seul procédé)", "dès 120 $", "90–120 min"], highlights: ["Mèches ou balayage", "dès 160 $", "environ 2 h"], treatment: ["Soin profond", "35 $", "20 min"] };
+  function fr() { return root.HPL && root.HPL.chatLang === "fr"; }
+  function sn(s) { return fr() && SVC_FR[s.id] ? SVC_FR[s.id][0] : s.name; }
+  function sp(s) { return fr() && SVC_FR[s.id] ? SVC_FR[s.id][1] + ", " + SVC_FR[s.id][2] : s.price + ", " + s.duration; }
+  var DAY_FR = { Sunday: "dimanche", Monday: "lundi", Tuesday: "mardi", Wednesday: "mercredi", Thursday: "jeudi", Friday: "vendredi", Saturday: "samedi" };
+  var MON_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  function dayTxt(d) {
+    if (!d || !fr()) return d;
+    var m = String(d).match(/^(\w+), (\d+)\/(\d+)/);
+    return m && DAY_FR[m[1]] ? DAY_FR[m[1]] + " " + m[3] + " " + MON_FR[+m[2] - 1] : d;
+  }
+  function timeTxt(t) {
+    if (!t) return t;
+    var m = String(t).match(/^(\d{1,2}):(\d{2}) ([ap])\.m\.$/);
+    if (fr() && m) { var h = +m[1] % 12 + (m[3] === "p" ? 12 : 0); return h + " h" + (m[2] !== "00" ? " " + m[2] : ""); }
+    return String(t).replace(/\.$/, "");
+  }
   function norm(s) {
     return String(s || "")
       .toLowerCase()
@@ -42,7 +67,7 @@
   }
 
   function extractTime(text) {
-    var t = norm(text);
+    var t = String(text || "").toLowerCase().replace(/(\d)\s*([ap])\.\s?m\.?/g, "$1 $2m").replace(/[’']/g, "'");
     var m = t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
     if (m) {
       var h = parseInt(m[1], 10);
@@ -178,7 +203,7 @@
 
   function listServices(kb) {
     return (kb.services || []).map(function (s) {
-      return "• " + s.name + " — " + s.price + " (" + s.duration + ")";
+      return "• " + sn(s) + " — " + (fr() ? SVC_FR[s.id][1] + " (" + SVC_FR[s.id][2] + ")" : s.price + " (" + s.duration + ")");
     }).join("\n");
   }
 
@@ -191,8 +216,11 @@
     return Promise.race([p, new Promise(function (res) { setTimeout(function () { res({ pending: true }); }, 7000); })]);
   }
   function emailLine(r, pendingP) {
-    if (r.pending) return { text: "✉️ Owner email: sending… (this one takes a few seconds)", late: { from: "✉️ Owner email: sending… (this one takes a few seconds)", promise: pendingP.then(function (x) { return x.ok ? "✉️ Owner email: sent ✓" : "✉️ Owner email: not sent (" + x.error + ")"; }) } };
-    return { text: r.ok ? "✉️ Owner email: sent ✓" : "✉️ Owner email: not sent (" + r.error + ")" };
+    var wait = T("✉️ Email to the demo owner: sending… (this one takes a few seconds)", "✉️ Courriel au propriétaire de la démo : envoi… (ça prend quelques secondes)");
+    var okT = T("✉️ Email to the demo owner: sent ✓", "✉️ Courriel au propriétaire de la démo : envoyé ✓");
+    var koT = T("✉️ Email to the demo owner: not sent (", "✉️ Courriel au propriétaire de la démo : non envoyé (");
+    if (r.pending) return { text: wait, late: { from: wait, promise: pendingP.then(function (x) { return x.ok ? okT : koT + x.error + ")"; }) } };
+    return { text: r.ok ? okT : koT + r.error + ")" };
   }
 
   function Agent(kb) {
@@ -247,7 +275,7 @@
 
     if (kind === "handoff") {
       this.booking = { stage: "message", topic: "desk" };
-      return { text: kb.handoff, chips: [] };
+      return { text: T(kb.handoff, "Bien sûr. Je prends un court message pour le comptoir et quelqu'un te répondra. Qu'est-ce que je transmets, et quel est le meilleur téléphone ou courriel ?"), chips: [] };
     }
 
     if (this.booking.stage === "message") {
@@ -326,7 +354,7 @@
       };
     }
 
-    return { text: kb.outOfScope, chips: chipsDefault };
+    return { text: kb.outOfScope, chips: chipsDefault, fallback: true };
   };
 
   Agent.prototype._startBooking = function (text) {
@@ -351,7 +379,7 @@
     if (svc && svc.ambiguous === "cut") {
       this.booking.stage = "service";
       return {
-        text: "Happy to book a cut. Women's cut and style is $65 (45 min); men's cut is $40 (30 min). Which one is it?",
+        text: T("Happy to book a cut. Women's cut and style is $65 (45 min); men's cut is $40 (30 min). Which one is it?", "Avec plaisir. Coupe et coiffure femme : 65 $ (45 min); coupe homme : 40 $ (30 min). Laquelle ?"),
         chips: ["Women's cut and style", "Men's cut"]
       };
     }
@@ -363,9 +391,9 @@
     var kb = this.kb;
     var t = norm(text);
 
-    if (/\b(stop|never mind|cancel that|forget it|start over)\b/.test(t)) {
+    if (/\b(stop|never mind|cancel that|forget it|start over|laisse tomber|oublie ca|annule ca|recommence)\b/.test(t)) {
       this.resetBooking();
-      return { text: "No problem — I cancelled that booking request. What else can I help with?", chips: ["Hours", "Services & prices", "Leave a message"] };
+      return { text: T("No problem — I cancelled that booking request. What else can I help with?", "Pas de problème, j'ai annulé cette demande de rendez-vous. Je peux faire autre chose pour toi ?"), chips: T(["Hours", "Services & prices", "Leave a message"], ["Heures d'ouverture", "Services et prix", "Laisser un message"]) };
     }
 
     if (!justStarted) {
@@ -391,8 +419,8 @@
     if (!b.service) {
       b.stage = "service";
       return {
-        text: "Sure — I can take an appointment request. Which service would you like?\n" + listServices(kb),
-        chips: (kb.services || []).slice(0, 4).map(function (s) { return s.name; })
+        text: T("Sure — I can take an appointment request. Which service would you like?\n", "Avec plaisir ! Quel service veux-tu ?\n") + listServices(kb),
+        chips: (kb.services || []).slice(0, 4).map(function (s) { return sn(s); })
       };
     }
 
@@ -400,15 +428,17 @@
       b.stage = "when";
       var missing = !b.day && !b.time ? "a day and a time" : (!b.day ? "which day" : "about what time");
       return {
-        text: "Great, " + b.service.name + " (" + b.service.price + ", " + b.service.duration + "). What " + missing + " works for you? We're open Tuesday–Friday 9 to 7, Saturday 9 to 4, closed Sunday and Monday.",
-        chips: b.day ? ["10:00 a.m.", "1:00 p.m.", "4:00 p.m."] : ["Thursday morning", "Friday afternoon", "Saturday morning"]
+        text: T("Great, " + b.service.name + " (" + b.service.price + ", " + b.service.duration + "). What " + missing + " works for you? We're open Tuesday–Friday 9 to 7, Saturday 9 to 4, closed Sunday and Monday.",
+          "Parfait, " + sn(b.service) + " (" + sp(b.service) + "). " + (!b.day && !b.time ? "Quel jour et quelle heure te conviennent" : (!b.day ? "Quel jour te convient" : "À peu près à quelle heure")) + " ? On est ouvert du mardi au vendredi de 9 h à 19 h, le samedi de 9 h à 16 h, fermé le dimanche et le lundi."),
+        chips: b.day ? T(["10:00 a.m.", "1:00 p.m.", "4:00 p.m."], ["10 h", "13 h", "16 h"]) : T(["Thursday morning", "Friday afternoon", "Saturday morning"], ["Jeudi matin", "Vendredi après-midi", "Samedi matin"])
       };
     }
 
     if (!b.name || !(b.phone || b.email)) {
       b.stage = "contact";
       return {
-        text: "I have " + b.service.name + " on " + b.day + " at " + b.time + (b.stylist ? " with " + b.stylist.name : "") + ". What's your name, and a phone number or email the desk can use to confirm?",
+        text: T("I have " + b.service.name + " on " + b.day + " at " + timeTxt(b.time) + (b.stylist ? " with " + b.stylist.name : "") + ". What's your name, and a phone number or email the desk can use to confirm?\n(Demo note: your details go to the demo owner only, to prove the email and phone alerts work.)",
+          "J'ai " + sn(b.service) + " le " + dayTxt(b.day) + " à " + timeTxt(b.time) + (b.stylist ? " avec " + b.stylist.name : "") + ". Quel est ton nom, et un téléphone ou un courriel pour confirmer ?\n(Note de démo : tes coordonnées vont seulement au propriétaire de la démo, pour prouver que les alertes courriel et téléphone fonctionnent.)"),
         chips: []
       };
     }
@@ -427,12 +457,12 @@
         var sl = C && C.slot(b.day, b.time, b.service.id);
         if (!sl) {
           b.time = null;
-          return Promise.resolve({ text: "I couldn't read that time. Which exact time works (for example 2:00 p.m.)?", chips: ["10:00 a.m.", "1:00 p.m.", "4:00 p.m."] });
+          return Promise.resolve({ text: T("I couldn't read that time. Which exact time works (for example 2:00 p.m.)?", "Je n'ai pas compris l'heure. Quelle heure exacte (par exemple 14 h) ?"), chips: T(["10:00 a.m.", "1:00 p.m.", "4:00 p.m."], ["10 h", "13 h", "16 h"]) });
         }
         var bad = C.openCheck(sl);
         if (bad) {
           if (/closed/.test(bad)) b.day = null; b.time = null;
-          return Promise.resolve({ text: bad + " Which other day and time works?", chips: ["Thursday morning", "Friday afternoon", "Saturday morning"] });
+          return Promise.resolve({ text: frBad(bad) + T(" Which other day and time works?", " Quel autre jour et quelle heure te conviennent ?"), chips: T(["Thursday morning", "Friday afternoon", "Saturday morning"], ["Jeudi matin", "Vendredi après-midi", "Samedi matin"]) });
         }
         return C.calendar.list().then(function (evs) {
           var clash = evs.filter(function (e) { return C.fromWall(e.start) < sl.end && C.fromWall(e.end) > sl.start; });
@@ -446,14 +476,15 @@
               if (!evs.some(function (e) { return C.fromWall(e.start) < en && C.fromWall(e.end) > st; })) alt = probe;
             }
             b.time = null;
-            return { text: "I checked the calendar: " + C.fmtSlot(sl) + " is already taken (another booking)." + (alt ? " The next free time that day is " + alt.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + "." : " Which other time works?"), chips: alt ? [alt.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), "Another day"] : ["Another day"] };
+            return { text: T("I checked the calendar: " + C.fmtSlot(sl) + " is already taken (another booking)." + (alt ? " The next free time that day is " + alt.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + "." : " Which other time works?"),
+              "J'ai vérifié le calendrier : " + C.fmtSlot(sl) + " est déjà pris (une autre réservation)." + (alt ? " Le prochain moment libre ce jour-là est " + alt.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + "." : " Quelle autre heure te convient ?")), chips: alt ? [alt.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), "Another day"] : ["Another day"] };
           }
           var id = requestId();
           var contact = b.email || b.phone || "";
           var ev = { id: id, title: b.service.name + " — " + b.name, start: sl.key, end: C.wall(sl.end), service: b.service.name, serviceId: b.service.id, price: b.service.price, first: String(b.name).split(" ")[0], stylist: b.stylist ? b.stylist.name : "first available" };
           return C.calendar.create(ev).then(function (cr) {
             if (!cr.ok) {
-              return { text: "I could not write to the calendar (" + cr.error + "), so nothing is booked. Please try again in a minute.", chips: ["Try again", "Leave a message"] };
+              return { text: T("I could not write to the calendar (" + cr.error + "), so nothing is booked. Please try again in a minute.", "Je n'ai pas pu écrire dans le calendrier (" + cr.error + "), donc rien n'est réservé. Réessaie dans une minute."), chips: T(["Try again", "Leave a message"], ["Réessayer", "Laisser un message"]) };
             }
             var item = { id: id, type: "appointment_request", service: b.service.name, price: b.service.price, duration: b.service.duration, day: b.day, time: b.time, stylist: ev.stylist, name: b.name, phone: b.phone || "", email: b.email || "", createdAt: new Date().toISOString() };
             self.inbox.push(item);
@@ -467,16 +498,17 @@
               C.push.send("New booking " + id, b.service.name + " · " + slotTxt + " · " + item.name)
             ]).then(function (r) {
               var lines = [
-                "Booked ✅ " + b.service.name + " — " + slotTxt + " (ref " + id + ")",
-                (r[0].ok ? "📅 Calendar: event saved and read back ✓" : "📅 Calendar: saved, but the read-back check failed"),
-                (r[1].ok ? "📊 Leads sheet: new row added ✓" : "📊 Leads sheet: could not add the row (" + r[1].error + ")"),
+                T("Booked ✅ ", "Réservé ✅ ") + sn(b.service) + " — " + slotTxt + " (ref " + id + ")",
+                (r[0].ok ? T("📅 Demo calendar: event saved and read back ✓", "📅 Calendrier de démo : événement enregistré et relu ✓") : T("📅 Demo calendar: saved, but the read-back check failed", "📅 Calendrier de démo : enregistré, mais la relecture a échoué")),
+                (r[1].ok ? T("📊 Demo client list: new row added ✓", "📊 Liste de clients (démo) : nouvelle ligne ajoutée ✓") : T("📊 Demo client list: could not add the row (", "📊 Liste de clients (démo) : ligne non ajoutée (") + r[1].error + ")"),
                 emailLine(r[2], emailP).text,
-                (r[3].ok ? "🔔 Owner phone push: delivered ✓" : "🔔 Owner phone push: not sent (" + r[3].error + ")")
+                (r[3].ok ? T("🔔 Phone push to the demo owner: delivered ✓", "🔔 Notification sur le téléphone du propriétaire de la démo : livrée ✓") : T("🔔 Phone push: not sent (", "🔔 Notification : non envoyée (") + r[3].error + ")"),
+                T("ℹ️ Demo only: this used the shared demo calendar, not your Google Calendar.", "ℹ️ Démo seulement : ça utilise le calendrier de démo partagé, pas ton Google Agenda.")
               ];
               return {
                 text: lines.join("\n"),
-                chips: ["Show my dashboard", "Check calendar", "That's all"],
-                actions: [{ label: "➕ Add to my calendar (.ics)", href: C.calendar.icsUrl(ev), download: "harbor-pine-" + id + ".ics" }, { label: "Google Calendar", href: C.calendar.gcalUrl(ev), target: "_blank" }],
+                chips: T(["Show my dashboard", "Check calendar", "That's all"], ["Montre mon tableau de bord", "Voir le calendrier", "C'est tout"]),
+                actions: [{ label: T("➕ Add to my calendar (.ics)", "➕ Ajouter à mon calendrier (.ics)"), href: C.calendar.icsUrl(ev), download: "harbor-pine-" + id + ".ics" }, { label: "Google Calendar", href: C.calendar.gcalUrl(ev), target: "_blank" }],
                 inboxItem: item, bookedEvent: ev, late: emailLine(r[2], emailP).late
               };
             });
@@ -495,7 +527,7 @@
     if (ph) this.booking.phone = ph;
     this.booking.body = (this.booking.body ? this.booking.body + " " : "") + text;
     if (!(this.booking.phone || this.booking.email)) {
-      return { text: "Got it. What's the best phone or email so the desk can get back to you?", chips: [] };
+      return { text: T("Got it. What's the best phone or email so the desk can get back to you?", "C'est noté. Quel est le meilleur téléphone ou courriel pour te répondre ?"), chips: [] };
     }
     var bk = this.booking;
     return {
@@ -514,8 +546,8 @@
           C.push.send("Message " + id, String(item.body).slice(0, 120))
         ]).then(function (r) {
           return {
-            text: "Passed to the desk (ref " + id + ").\n" + (r[0].ok ? "📊 Leads sheet: row added ✓" : "📊 Leads sheet: not added") + "\n" + emailLine(r[1], emailP2).text + "\n" + (r[2].ok ? "🔔 Owner phone push: delivered ✓" : "🔔 Push: not sent"),
-            chips: ["Book an appointment", "Hours", "That's all"],
+            text: T("Passed to the desk (ref ", "Transmis au comptoir (réf ") + id + ").\n" + (r[0].ok ? T("📊 Demo client list: row added ✓", "📊 Liste de clients (démo) : ligne ajoutée ✓") : T("📊 Demo client list: not added", "📊 Liste de clients (démo) : non ajoutée")) + "\n" + emailLine(r[1], emailP2).text + "\n" + (r[2].ok ? T("🔔 Phone push to the demo owner: delivered ✓", "🔔 Notification au propriétaire de la démo : livrée ✓") : T("🔔 Push: not sent", "🔔 Notification : non envoyée")),
+            chips: T(["Book an appointment", "Hours", "That's all"], ["Prendre rendez-vous", "Heures d'ouverture", "C'est tout"]),
             inboxItem: item, late: emailLine(r[1], emailP2).late
           };
         });

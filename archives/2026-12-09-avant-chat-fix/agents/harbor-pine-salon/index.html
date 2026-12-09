@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo — an AI agent that works your computer · AHat4Pat</title>
+<meta name="description" content="Not a chatbot: an agent that books, remembers, checks your tools and builds dashboards. Click a command and watch it use real connectors.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ribbon">Live demo · example business (Harbor &amp; Pine Salon, fictional) · prepared by Patrick Lemieux</div>
+<div class="wrap">
+  <header class="top"><span>🎩 AHat4Pat</span><span class="tag">7-day trial, on us</span></header>
+
+  <div class="hero">
+    <h1>An agent that <mark>works your computer</mark> for you.</h1>
+    <p class="sub">Not a chatbot. Tap a command. Watch it act. 👇</p>
+
+    <div class="stage" aria-label="How the agent works">
+      <div class="flow">
+        <div class="node"><div class="bubble">💬</div>You</div>
+        <div class="arrow">➜</div>
+        <div class="node agent"><div class="bubble">🤖</div>Your agent</div>
+      </div>
+      <div class="arrow" style="animation:none;margin:2px 0">⬇</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="cmds" id="cmds"></div>
+    <p class="hint">…or type your own below. Try “book-moi”, “remember…”, “check my calendar…”.</p>
+  </div>
+
+  <div class="console" id="console">
+    <div class="bar"><span>🖥️ Agent screen</span><span class="led" id="led">● connecting…</span></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="composer" id="form" autocomplete="off">
+      <input id="input" type="text" enterkeyhint="send" placeholder="Give a command…" aria-label="Your command">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+
+  <section id="connectors">
+    <h2>🔌 It plugs into your tools</h2>
+    <p class="lead">Green = really connected right now in this demo. Tap one to use it.</p>
+    <div class="grid" id="conn-grid"></div>
+  </section>
+
+  <section id="skills">
+    <h2>🧩 Pick your skills</h2>
+    <p class="lead">Tick what you want your agent to do. Tap “try” to see it work.</p>
+    <div class="grid" id="skill-grid"></div>
+  </section>
+
+  <div class="cta" id="cta"><span id="cta-text">Pick skills, then get your 7-day trial</span><a id="cta-link" href="../../essai-7-jours/en/">Get my trial →</a></div>
+
+  <section>
+    <div class="real">
+      <h3>🔍 What's real in this demo — and what isn't</h3>
+      <ul>
+        <li><b>Real:</b> calendar bookings (saved and read back), leads sheet rows, email + phone push to the demo owner, memory in your browser, dashboards and invoices built live in code.</li>
+        <li><b>Demo data:</b> the sample shop numbers in the dashboard (hatched bars, service mix, “repeat clients”) are made up and labeled.</li>
+        <li><b>Not connected here:</b> your Google Calendar, Gmail, Google Sheets, Stripe/Square, SMS. We connect those during your trial with your sign-in.</li>
+        <li>The demo calendar and sheet are shared and public: contacts are masked and entries disappear after 12 hours.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>💰 If the trial earns its keep</h2>
+    <p class="lead">Prices appear after you've tried it. Running the trial costs you nothing.</p>
+    <div class="price">
+      <article><h3>Keep the agent</h3><div class="sum">$100 USD</div><p>Set up for your business: your hours, services, rules and tools.</p></article>
+      <article><h3>Agent + follow-up</h3><div class="sum">$400 USD</div><p>The same agent plus a week of adjustments once real customers use it.</p></article>
+      <article><h3>One job only</h3><div class="sum">$35 USD</div><p>A smaller, single-skill version (just bookings, or just quotes).</p></article>
+    </div>
+  </section>
+  <footer>AHat4Pat · Patrick Lemieux · <a href="mailto:cabinet-patrick@mail.grokbot.com">cabinet-patrick@mail.grokbot.com</a> · Harbor &amp; Pine is an example business, not a real shop.</footer>
+</div>
+<script src="kb.js"></script>
+<script src="connectors.js"></script>
+<script src="agent.js"></script>
+<script src="commands.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

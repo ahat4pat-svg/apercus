@@ -27,7 +27,7 @@
   /* ---- widgets ---- */
   function calendarWidget(evs) {
     var upcoming = evs.filter(function (e) { return C().fromWall(e.end) > new Date(); });
-    var w = h("div", { class: "widget" }, [h("div", { class: "wtitle" }, ["📅 Calendar ", badge("live · shared demo calendar", "live")])]);
+    var w = h("div", { class: "widget" }, [h("div", { class: "wtitle" }, ["📅 Calendar ", badge("works in this demo · shared demo calendar", "live")])]);
     if (!upcoming.length) { w.appendChild(h("p", { class: "muted", text: "No upcoming bookings yet. Say “book me a women's cut Thursday 2pm”." })); return w; }
     var cur = "";
     upcoming.slice(0, 12).forEach(function (e) {
@@ -45,15 +45,15 @@
   }
 
   function leadsWidget(rows) {
-    var w = h("div", { class: "widget" }, [h("div", { class: "wtitle" }, ["📊 Leads sheet ", badge("live · shared demo sheet", "live")])]);
-    if (!rows.length) { w.appendChild(h("p", { class: "muted", text: "The sheet is empty. Every booking or message adds a row." })); return w; }
+    var w = h("div", { class: "widget" }, [h("div", { class: "wtitle" }, ["📊 Client list ", badge("works in this demo · shared demo list", "live")])]);
+    if (!rows.length) { w.appendChild(h("p", { class: "muted", text: "The list is empty so far. Every booking or message adds a row. Book something and it shows up here." })); w.appendChild(h("a", { class: "btn-lite", href: "data:text/csv;charset=utf-8," + encodeURIComponent(C().leads.csv(rows)), download: "harbor-pine-leads.csv", text: "⬇ Download CSV (empty)" })); return w; }
     var t = h("table", { class: "sheet" });
     t.appendChild(h("tr", {}, ["Created", "First name", "Source", "Interest", "Contact*"].map(function (x) { return h("th", { text: x }); })));
     rows.slice(0, 10).forEach(function (r) {
       t.appendChild(h("tr", {}, [new Date(r.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }), r.name, r.source, r.interest, r.contact].map(function (x) { return h("td", { text: x }); })));
     });
     w.appendChild(h("div", { class: "scroll" }, [t]));
-    w.appendChild(h("p", { class: "muted small", text: "*Masked on this public demo. In your trial it's your private sheet." }));
+    w.appendChild(h("p", { class: "muted small", text: "*Masked on this public demo. Your own list would live in your Google Sheet once connected during your trial." }));
     w.appendChild(h("a", { class: "btn-lite", href: "data:text/csv;charset=utf-8," + encodeURIComponent(C().leads.csv(rows)), download: "harbor-pine-leads.csv", text: "⬇ Download CSV" }));
     return w;
   }
@@ -81,7 +81,7 @@
       return h("div", { class: "tile t-" + color }, [h("div", { class: "ti", text: icon }), h("div", { class: "tv", text: big }), h("div", { class: "tl", text: label }), tag ? badge(tag, tag === "live" ? "live" : "demo") : null]);
     }
     tiles.appendChild(tile("📅", String(live.length), "bookings made in this demo", "live", "coral"));
-    tiles.appendChild(tile("🧲", String(rows.length), "leads in the sheet", "live", "mint"));
+    tiles.appendChild(tile("🧲", String(rows.length), "leads in the demo list", "live", "mint"));
     tiles.appendChild(tile("💵", "$" + liveRev, "booked from demo bookings", "live", "sun"));
     tiles.appendChild(tile("🔁", "62%", "repeat clients", "demo data", "violet"));
     w.appendChild(tiles);
@@ -107,7 +107,7 @@
     var mix = h("div", { class: "mix" }, [h("div", { class: "donut", style: "background:conic-gradient(" + stops + ")" }, [h("div", { class: "hole", text: "mix" })]),
       h("ul", {}, DEMO_MIX.map(function (x, i) { return h("li", {}, [h("span", { class: "dot", style: "background:" + cols[i] }), " " + x[0] + " " + Math.round(x[1] / tot * 100) + "%"]); }))]);
     w.appendChild(mix);
-    w.appendChild(h("p", { class: "muted small", text: "Real part: bookings and leads come from the connected calendar and sheet. Hatched bars and the mix are sample data for the fictional salon. Estimated revenue of the sample week: $" + demoRev + " (demo data)." }));
+    w.appendChild(h("p", { class: "muted small", text: "Real part: bookings and leads come from the shared demo calendar and client list. Hatched bars and the mix are sample data for the fictional salon. Estimated revenue of the sample week: $" + demoRev + " (demo data)." }));
     setTimeout(function () { fire("code", "ok"); }, 400);
     return w;
   }
@@ -142,14 +142,18 @@
   }
 
   function statusWidget() {
-    var S = C().status;
-    var rows = [["calendar", "📅 Calendar (shared demo calendar)"], ["sheet", "📊 Leads sheet (shared demo sheet)"], ["email", "✉️ Email to owner"], ["push", "🔔 Phone push to owner"], ["memory", "🧠 Memory (this browser)"]];
-    var w = h("div", { class: "widget" }, [h("div", { class: "wtitle", text: "🔌 Connected tools — live check" })]);
-    rows.forEach(function (r) {
-      var s = S[r[0]] || { state: "idle", text: "not checked yet" };
-      w.appendChild(h("div", { class: "st-row" }, [h("span", { class: "sdot " + s.state }), h("b", { text: r[1] }), h("span", { class: "muted", text: " — " + s.text })]));
+    var fr = window.HPL && window.HPL.chatLang === "fr";
+    var G = window.Guide;
+    var w = h("div", { class: "widget" }, [h("div", { class: "wtitle", text: fr ? "🔌 Où on en est" : "🔌 Where things stand" })]);
+    w.appendChild(h("p", { class: "muted small", text: fr ? "Outils intégrés de la démo (ça marche ici, ce ne sont pas tes comptes) :" : "Built-in demo tools (they work here, they are not your accounts):" }));
+    [["📅", fr ? "Calendrier de démo" : "Demo calendar"], ["📋", fr ? "Liste de clients et export CSV" : "Client list + CSV export"], ["🧠", fr ? "Rappels et mémoire (dans ce navigateur)" : "Reminders & memory (in this browser)"], ["📈", fr ? "Tableau de bord" : "Dashboard"], ["🧾", fr ? "Facture" : "Invoice"], ["🔔", fr ? "Notification et courriel de test (vers le propriétaire de la démo)" : "Test notification + email (to the demo owner)"]].forEach(function (r) {
+      w.appendChild(h("div", { class: "st-row" }, [h("span", { class: "sdot ready" }), h("b", { text: r[0] + " " + r[1] }), h("span", { class: "muted", text: " — " + (fr ? "fonctionne dans cette démo" : "works in this demo") })]));
     });
-    w.appendChild(h("div", { class: "st-row" }, [h("span", { class: "sdot idle" }), h("b", { text: "🔒 Your Google Calendar, Gmail, Sheets, Stripe/Square, SMS" }), h("span", { class: "muted", text: " — not connected in this demo (needs your own sign-in during your trial)" })]));
+    w.appendChild(h("p", { class: "muted small", text: fr ? "Tes comptes (pas branchés tant que tu ne les branches pas) :" : "Your accounts (not connected until you connect them):" }));
+    if (G) G.items.forEach(function (it) {
+      var p = G.pill(it.id);
+      w.appendChild(h("div", { class: "st-row" }, [h("span", { class: "sdot " + (G.connected(it.id) ? "ready" : "idle") }), h("b", { text: it.icon + " " + G.name(it.id) }), h("span", { class: "muted", text: " — " + (G.connected(it.id) ? (fr ? "connecté (démo) : répétition seulement" : "connected (demo): rehearsal only") : G.done(it.id) ? (fr ? "en cours " : "in progress ") + G.done(it.id) + "/" + it.steps.length : (fr ? "non connecté" : "not connected")) })]));
+    });
     return w;
   }
 
@@ -213,18 +217,18 @@
     // check / show calendar
     if (/(calendar|agenda|schedule|bookings|appointments)/.test(t) && /(check|show|open|look|what'?s|see|list|regarde|verifie|montre|ouvre|view)/.test(t) && !/\bbook\b/.test(t)) {
       return C().calendar.list().then(function (evs) {
-        return { text: evs.length ? "I just read the calendar — " + evs.length + " event" + (evs.length > 1 ? "s" : "") + ":" : "I read the calendar: nothing booked yet.", widget: calendarWidget(evs), chips: ["Show my dashboard", "Check my leads sheet"] };
+        return { text: evs.length ? "I just read the demo calendar — " + evs.length + " event" + (evs.length > 1 ? "s" : "") + ":" : "I read the demo calendar: nothing booked yet.", widget: calendarWidget(evs), chips: ["Show my dashboard", "Check my leads sheet"] };
       });
     }
     // leads sheet
     if (/(leads|sheet|spreadsheet|customers|clients|crm)/.test(t) && /(check|show|open|look|list|see|view|regarde|verifie|montre|ouvre)/.test(t)) {
       return C().leads.list().then(function (rows) {
-        return { text: rows.length ? "I opened the sheet — " + rows.length + " row" + (rows.length > 1 ? "s" : "") + ", newest first:" : "The sheet is empty so far.", widget: leadsWidget(rows), chips: ["Follow up with my leads", "Show my dashboard"] };
+        return { text: rows.length ? "I opened the demo client list — " + rows.length + " row" + (rows.length > 1 ? "s" : "") + ", newest first:" : "The demo client list is empty so far.", widget: leadsWidget(rows), chips: ["Follow up with my leads", "Show my dashboard"] };
       });
     }
     // email check
     if (/(check|read|open|look).*(email|mail|inbox|gmail)/.test(t) || /(email|inbox|gmail).*(check|read)/.test(t)) {
-      return Promise.resolve({ text: "In this demo I can only SEND email to the owner (real, via a free form service). I can't read an inbox: that needs your Gmail or Outlook sign-in, which we connect during your trial. Want me to send the owner a test email instead? Book something and watch the ✉️ light up.", chips: ["Book me a women's cut Thursday 2pm", "What are you connected to?"] });
+      return Promise.resolve({ text: "Your Gmail is not connected, so I can't read any inbox here. In this demo I can only send a test email to the demo owner (Patrick's team). To connect your own Gmail, tap “Connect your tools”: the real hookup is done with you during the 7-day trial.", chips: ["Connect my Gmail", "Send a test notification"] });
     }
     // connectors
     if (/(connected|connectors?|integrations?|plug ?ins?|what (tools|apps) )/.test(t) || /^status\b/.test(t)) {
@@ -234,7 +238,7 @@
     // dashboard / report
     if (/(dashboard|daily report|weekly report|report|stats|statistics|numbers|how('?s| is) (the )?(business|week|shop)|rapport|tableau de bord)/.test(t)) {
       return Promise.all([C().calendar.list(), C().leads.list()]).then(function (r) {
-        return { text: "Here's your dashboard, built just now from the connected calendar and sheet:", widget: dashboardWidget(r[0], r[1]), chips: ["Check my calendar", "Invoice Alex for a men's cut"] };
+        return { text: "Here's your dashboard, built just now from the demo calendar and client list:", widget: dashboardWidget(r[0], r[1]), chips: ["Check my calendar", "Invoice Alex for a men's cut"] };
       });
     }
     // invoice
@@ -254,7 +258,7 @@
           return { to: "To: " + r.name + " (" + r.contact + ")", body: "Hi " + r.name + "! It's Harbor & Pine. You asked about " + String(r.interest).toLowerCase() + (r.slot ? " (" + r.slot + ")" : "") + ". Still keen? Reply YES and I'll hold a spot for you this week." };
         });
         if (!items.length) items = [{ to: "To: (no leads yet)", body: "Book something first — then I'll draft a follow-up for each lead in the sheet." }];
-        return { text: "I read the leads sheet and drafted a follow-up for each lead:", widget: draftsWidget("📞 Lead follow-up", items, "Sending needs your Gmail or SMS connected — not in this demo, so these are drafts."), chips: ["Check my leads sheet", "Show my dashboard"] };
+        return { text: "I read the demo client list and drafted a follow-up for each lead:", widget: draftsWidget("📞 Lead follow-up", items, "Sending needs your Gmail or SMS connected — not in this demo, so these are drafts."), chips: ["Check my leads sheet", "Show my dashboard"] };
       });
     }
     // review reply
@@ -275,5 +279,5 @@
     return null;
   }
 
-  root.Commands = { handle: handle, memoryDue: function () { return C().memory.due(); } };
+  root.Commands = { handle: handle, statusWidget: statusWidget, memoryDue: function () { return C().memory.due(); } };
 })(window);

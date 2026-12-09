@@ -2,54 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 <title>Live demo — an AI agent that works your computer · AHat4Pat</title>
-<meta name="description" content="Not a chatbot: an agent that books, remembers, checks your tools and builds dashboards. Click a command and watch it use real connectors.">
+<meta name="description" content="Not just a chatbot: an agent that books, checks availability, remembers and builds dashboards. Ask it anything. Nothing is connected to your accounts until you set it up.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="ribbon">Live demo · example business (Harbor &amp; Pine Salon, fictional) · prepared by Patrick Lemieux</div>
+<div class="ribbon" data-fr="Démo en direct · entreprise d'exemple (Harbor &amp; Pine, fictive) · rien n'est branché à tes comptes · préparée par Patrick Lemieux">Live demo · example business (Harbor &amp; Pine, fictional) · nothing is connected to your accounts · prepared by Patrick Lemieux</div>
 <div class="wrap">
-  <header class="top"><span>🎩 AHat4Pat</span><span class="tag">7-day trial, on us</span></header>
+  <header class="top">
+    <span>🎩 AHat4Pat</span>
+    <span class="ctrls">
+      <button type="button" id="lang" class="pillbtn" aria-label="Language">FR</button>
+      <button type="button" id="pat-toggle" class="pillbtn" aria-pressed="true">🎧 Hide petit Pat</button>
+      <button type="button" id="pat-mute" class="pillbtn" aria-pressed="false">💬 Bubbles on</button>
+      <span class="tag" data-fr="Essai de 7 jours, offert">7-day trial, on us</span>
+    </span>
+  </header>
 
   <div class="hero">
-    <h1>An agent that <mark>works your computer</mark> for you.</h1>
-    <p class="sub">Not a chatbot. Tap a command. Watch it act. 👇</p>
+    <h1 data-fr="Un agent qui <mark>travaille sur ton ordi</mark> à ta place.">An agent that <mark>works your computer</mark> for you.</h1>
+    <p class="sub" data-fr="Pas juste un robot qui jase. Touche une commande. Regarde-le agir. 👇">Not just a chatbot. Tap a command. Watch it act. 👇</p>
 
     <div class="stage" aria-label="How the agent works">
       <div class="flow">
-        <div class="node"><div class="bubble">💬</div>You</div>
+        <div class="node"><div class="bubble">💬</div><span data-fr="Toi">You</span></div>
         <div class="arrow">➜</div>
-        <div class="node agent"><div class="bubble">🤖</div>Your agent</div>
+        <div class="node agent"><div class="bubble">🤖</div><span data-fr="Ton agent">Your agent</span></div>
       </div>
       <div class="arrow" style="animation:none;margin:2px 0">⬇</div>
       <div class="tools" id="tools"></div>
+      <p class="demonote" data-fr="Ces icônes sont les outils de la démo. Tes propres comptes (Google, Stripe, SMS) ne sont pas branchés : voir plus bas.">These icons are the demo's built-in tools. Your own accounts (Google, Stripe, SMS) are not connected: see below.</p>
     </div>
 
     <div class="cmds" id="cmds"></div>
-    <p class="hint">…or type your own below. Try “book-moi”, “remember…”, “check my calendar…”.</p>
+    <p class="hint" data-fr="…ou écris ta question en bas. Essaie « Tu peux faire quoi ? » ou « Comment je connecte mes outils ? ».">…or type your own below. Try “What can you do?” or “How do I connect my calendar?”.</p>
   </div>
 
   <div class="console" id="console">
-    <div class="bar"><span>🖥️ Agent screen</span><span class="led" id="led">● connecting…</span></div>
+    <div class="bar"><span data-fr="🖥️ Écran de l'agent">🖥️ Agent screen</span><span class="led" id="led" data-fr="● mode démo · rien de branché à tes comptes">● demo mode · nothing connected to your accounts</span></div>
+    <div class="tray" id="tray" aria-hidden="true">
+      <span class="tr-i" id="tray-calendar" title="Calendar">📅</span><span class="tr-i" id="tray-sheet" title="List">📋</span><span class="tr-i" id="tray-email" title="Email">✉️</span><span class="tr-i" id="tray-push" title="Phone">🔔</span><span class="tr-i" id="tray-memory" title="Memory">🧠</span><span class="tr-i" id="tray-code" title="Code">📈</span>
+    </div>
+    <div class="activity" id="activity" aria-live="polite" aria-label="Live activity">
+      <div class="ahead" data-fr="⚙️ Activité en direct : ce que fait l'agent">⚙️ Live activity: what the agent is doing</div>
+      <div class="abody"><ol id="alog"></ol><p class="aidle" data-fr="Rien pour l'instant. Touche un bouton et regarde ici." >Nothing yet. Tap a button and watch here.</p></div>
+    </div>
     <div class="msgs" id="msgs" aria-live="polite"></div>
     <div class="chips" id="chips"></div>
     <form class="composer" id="form" autocomplete="off">
-      <input id="input" type="text" enterkeyhint="send" placeholder="Give a command…" aria-label="Your command">
-      <button type="submit">Go</button>
+      <input id="input" type="text" enterkeyhint="send" autocapitalize="sentences" autocorrect="on" inputmode="text" placeholder="Ask me anything…" data-fr-placeholder="Pose-moi une question…" aria-label="Your message">
+      <button type="submit" data-fr="Envoyer">Send</button>
     </form>
   </div>
 
-  <section id="connectors">
-    <h2>🔌 It plugs into your tools</h2>
-    <p class="lead">Green = really connected right now in this demo. Tap one to use it.</p>
-    <div class="grid" id="conn-grid"></div>
+  <section id="connect">
+    <h2 data-fr="🔌 Connecte tes outils">🔌 Connect your tools</h2>
+    <p class="lead" id="clead" data-fr="Rien n'est connecté d'avance. Tu choisis un outil, tu suis les étapes et tu coches chacune. Pendant l'essai de 7 jours, l'équipe de Patrick fait le vrai branchement avec toi.">Nothing is connected in advance. Pick a tool, follow its steps and tick each one. During the 7-day trial, Patrick's team does the real hookup with you.</p>
+    <div class="cprog"><div class="cbar"><i id="cbar-fill"></i></div><span id="cprog-t"></span></div>
+    <div class="grid" id="gcards"></div>
+    <div id="gpanel"></div>
+
+    <h3 class="sub3" data-fr="🧰 Outils intégrés à cette démo">🧰 Built-in tools in this demo</h3>
+    <p class="lead" data-fr="Ils fonctionnent ici avec des données d'exemple ou partagées. Ce ne sont pas tes comptes. Touches-en un pour l'essayer.">They work here with sample or shared data. They are not your accounts. Tap one to try it.</p>
+    <div class="grid" id="demo-grid"></div>
   </section>
 
   <section id="skills">
-    <h2>🧩 Pick your skills</h2>
-    <p class="lead">Tick what you want your agent to do. Tap “try” to see it work.</p>
+    <h2 data-fr="🧩 Choisis tes compétences">🧩 Pick your skills</h2>
+    <p class="lead" data-fr="Coche ce que tu veux que ton agent fasse. Touche « essayer » pour le voir à l'œuvre.">Tick what you want your agent to do. Tap “try” to see it work.</p>
     <div class="grid" id="skill-grid"></div>
   </section>
 
@@ -57,31 +81,36 @@
 
   <section>
     <div class="real">
-      <h3>🔍 What's real in this demo — and what isn't</h3>
-      <ul>
-        <li><b>Real:</b> calendar bookings (saved and read back), leads sheet rows, email + phone push to the demo owner, memory in your browser, dashboards and invoices built live in code.</li>
-        <li><b>Demo data:</b> the sample shop numbers in the dashboard (hatched bars, service mix, “repeat clients”) are made up and labeled.</li>
-        <li><b>Not connected here:</b> your Google Calendar, Gmail, Google Sheets, Stripe/Square, SMS. We connect those during your trial with your sign-in.</li>
-        <li>The demo calendar and sheet are shared and public: contacts are masked and entries disappear after 12 hours.</li>
+      <h3 data-fr="🔍 Ce qui est vrai dans cette démo, et ce qui ne l'est pas">🔍 What's real in this demo, and what isn't</h3>
+      <ul data-fr="<li><b>Fonctionne ici :</b> réservations dans un calendrier de démo partagé (enregistrées puis relues), lignes dans une liste de clients de démo, rappels gardés dans ton navigateur, tableaux de bord et factures construits en code sur le moment.</li><li><b>Ça va au propriétaire de la démo, pas à toi :</b> la notification sur téléphone et le courriel de test (et tes coordonnées si tu fais une réservation d'essai).</li><li><b>Données d'exemple :</b> les chiffres du commerce dans le tableau de bord (barres hachurées, répartition, clients fidèles) sont inventés et indiqués comme tels.</li><li><b>Pas connectés :</b> ton Google Agenda, ton Gmail, tes Google Sheets, Stripe/Square, SMS. Tu les prépares dans « Connecte tes outils », et l'équipe de Patrick fait le vrai branchement avec toi pendant l'essai.</li><li>Le calendrier et la liste de la démo sont partagés et publics : les contacts sont masqués et les entrées disparaissent après 12 heures.</li>">
+        <li><b>Works here:</b> bookings in a shared demo calendar (saved, then read back), rows in a demo client list, reminders kept in your browser, dashboards and invoices built live in code.</li>
+        <li><b>Goes to the demo owner, not to you:</b> the phone notification and the test email (and your contact details if you make a trial booking).</li>
+        <li><b>Sample data:</b> the shop numbers in the dashboard (hatched bars, service mix, repeat clients) are made up and labeled.</li>
+        <li><b>Not connected:</b> your Google Calendar, Gmail, Google Sheets, Stripe/Square, SMS. You prepare them in “Connect your tools”, and Patrick's team does the real hookup with you during the trial.</li>
+        <li>The demo calendar and list are shared and public: contacts are masked and entries disappear after 12 hours.</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2>💰 If the trial earns its keep</h2>
-    <p class="lead">Prices appear after you've tried it. Running the trial costs you nothing.</p>
+    <h2 data-fr="💰 Si l'essai vaut son prix">💰 If the trial earns its keep</h2>
+    <p class="lead" data-fr="Les prix apparaissent après que tu as essayé. Faire l'essai ne te coûte rien.">Prices appear after you've tried it. Running the trial costs you nothing.</p>
     <div class="price">
-      <article><h3>Keep the agent</h3><div class="sum">$100 USD</div><p>Set up for your business: your hours, services, rules and tools.</p></article>
-      <article><h3>Agent + follow-up</h3><div class="sum">$400 USD</div><p>The same agent plus a week of adjustments once real customers use it.</p></article>
-      <article><h3>One job only</h3><div class="sum">$35 USD</div><p>A smaller, single-skill version (just bookings, or just quotes).</p></article>
+      <article><h3 data-fr="Garder l'agent">Keep the agent</h3><div class="sum">$100 USD</div><p data-fr="Configuré pour ton commerce : tes heures, tes services, tes règles et tes outils.">Set up for your business: your hours, services, rules and tools.</p></article>
+      <article><h3 data-fr="Agent + suivi">Agent + follow-up</h3><div class="sum">$400 USD</div><p data-fr="Le même agent, plus une semaine d'ajustements quand de vrais clients l'utilisent.">The same agent plus a week of adjustments once real customers use it.</p></article>
+      <article><h3 data-fr="Une seule tâche">One job only</h3><div class="sum">$35 USD</div><p data-fr="Une version plus petite, à une seule compétence (juste les réservations, ou juste les soumissions).">A smaller, single-skill version (just bookings, or just quotes).</p></article>
     </div>
   </section>
-  <footer>AHat4Pat · Patrick Lemieux · <a href="mailto:cabinet-patrick@mail.grokbot.com">cabinet-patrick@mail.grokbot.com</a> · Harbor &amp; Pine is an example business, not a real shop.</footer>
+  <footer>AHat4Pat · Patrick Lemieux · <a href="mailto:cabinet-patrick@mail.grokbot.com">cabinet-patrick@mail.grokbot.com</a> · <span data-fr="Harbor &amp; Pine est une entreprise d'exemple, pas un vrai salon.">Harbor &amp; Pine is an example business, not a real shop.</span></footer>
 </div>
+<script src="lang.js"></script>
 <script src="kb.js"></script>
 <script src="connectors.js"></script>
+<script src="guide.js"></script>
 <script src="agent.js"></script>
 <script src="commands.js"></script>
+<script src="chat.js"></script>
+<script src="mascot.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>
