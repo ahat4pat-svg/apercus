@@ -167,7 +167,7 @@
     if (/^(thanks|thank you|thx|cheers|perfect|great|awesome|ok|okay|cool)\b/.test(t) && t.split(" ").length <= 5) return "thanks";
     if (/\b(bye|goodbye|see you|that'?s all|nothing else)\b/.test(t)) return "bye";
     if (/\b(human|person|someone real|manager|owner|speak to|talk to a|call me|leave a message|take a message|pass a message|pass this on|contact the desk|message for)\b/.test(t)) return "handoff";
-    if (/\b(book|booking|appointment|reserve|schedule|availab|have time|can i come|set up a)\b/.test(t)) return "book";
+    if (/\b(book|booking|appointment|reserve|schedule|availab|have time|can i come|set up a|book moi|reserve moi|rendez vous|rdv)\b/.test(t)) return "book";
     if (/\b(cancel|reschedule|move my|change my appointment)\b/.test(t)) return "cancel";
     if (/\b(price|prices|pricing|cost|how much|rate|rates|fee)\b/.test(t)) return "prices";
     if (/\b(services?|menu|what do you (do|offer)|options)\b/.test(t)) return "services";
@@ -184,6 +184,15 @@
 
   function requestId() {
     return "HP-" + Date.now().toString(36).toUpperCase().slice(-6);
+  }
+
+  // email can take a few seconds: wait up to 7 s, then report "sending…" and update the line when it finishes
+  function raceEmail(p) {
+    return Promise.race([p, new Promise(function (res) { setTimeout(function () { res({ pending: true }); }, 7000); })]);
+  }
+  function emailLine(r, pendingP) {
+    if (r.pending) return { text: "✉️ Owner email: sending… (this one takes a few seconds)", late: { from: "✉️ Owner email: sending… (this one takes a few seconds)", promise: pendingP.then(function (x) { return x.ok ? "✉️ Owner email: sent ✓" : "✉️ Owner email: not sent (" + x.error + ")"; }) } };
+    return { text: r.ok ? "✉️ Owner email: sent ✓" : "✉️ Owner email: not sent (" + r.error + ")" };
   }
 
   function Agent(kb) {
@@ -203,6 +212,12 @@
     var text = String(userText || "").trim();
     var result = this._localReply(text);
     this.history.push({ role: "user", content: text });
+    if (result.run) {
+      return result.run.call(this).then(function (res) {
+        self.history.push({ role: "assistant", content: res.text });
+        return res;
+      });
+    }
     this.history.push({ role: "assistant", content: result.text });
     return Promise.resolve(result);
   };
@@ -327,9 +342,11 @@
       time: whenTime,
       stylist: stylist,
       name: null,
-      phone: null,
-      email: null
+      phone: extractPhone(text),
+      email: extractEmail(text)
     };
+    var nm = String(text).match(/(?:my name is|i'?m|i am|this is|name:?)\s+([A-Za-z][A-Za-z'-]+(?: [A-Za-z][A-Za-z'-]+)?)/i);
+    if (nm && !/^(free|looking|interested|wondering|hoping|trying|available|thinking|on|in|at|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|today)\b/i.test(nm[1])) this.booking.name = nm[1];
 
     if (svc && svc.ambiguous === "cut") {
       this.booking.stage = "service";
@@ -400,32 +417,77 @@
   };
 
   Agent.prototype._confirmBooking = function () {
+    var self = this;
     var b = this.booking;
-    var id = requestId();
-    var item = {
-      id: id,
-      type: "appointment_request",
-      service: b.service.name,
-      price: b.service.price,
-      duration: b.service.duration,
-      day: b.day,
-      time: b.time,
-      stylist: b.stylist ? b.stylist.name : "first available",
-      name: b.name,
-      phone: b.phone || "",
-      email: b.email || "",
-      createdAt: new Date().toISOString()
-    };
-    this.inbox.push(item);
-    this.resetBooking();
     return {
-      text: "All set — I sent this request to the desk (reference " + id + "). They'll confirm " + item.service + " on " + item.day + " at " + item.time + " for " + item.name + ". This is a request, not a final lock, until the salon confirms. Anything else I can help with?",
-      chips: ["Hours", "Gift cards", "That's all"],
-      inboxItem: item
+      text: "On it…",
+      chips: [],
+      run: function () {
+        var C = root.Connectors;
+        var sl = C && C.slot(b.day, b.time, b.service.id);
+        if (!sl) {
+          b.time = null;
+          return Promise.resolve({ text: "I couldn't read that time. Which exact time works (for example 2:00 p.m.)?", chips: ["10:00 a.m.", "1:00 p.m.", "4:00 p.m."] });
+        }
+        var bad = C.openCheck(sl);
+        if (bad) {
+          if (/closed/.test(bad)) b.day = null; b.time = null;
+          return Promise.resolve({ text: bad + " Which other day and time works?", chips: ["Thursday morning", "Friday afternoon", "Saturday morning"] });
+        }
+        return C.calendar.list().then(function (evs) {
+          var clash = evs.filter(function (e) { return C.fromWall(e.start) < sl.end && C.fromWall(e.end) > sl.start; });
+          if (clash.length) {
+            // find the next free half-hour the same day
+            var alt = null;
+            for (var i = 1; i <= 12 && !alt; i++) {
+              var st = new Date(sl.start.getTime() + i * 1800000), en = new Date(st.getTime() + sl.mins * 60000);
+              var probe = { start: st, end: en };
+              if (C.openCheck(probe)) continue;
+              if (!evs.some(function (e) { return C.fromWall(e.start) < en && C.fromWall(e.end) > st; })) alt = probe;
+            }
+            b.time = null;
+            return { text: "I checked the calendar: " + C.fmtSlot(sl) + " is already taken (another booking)." + (alt ? " The next free time that day is " + alt.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + "." : " Which other time works?"), chips: alt ? [alt.start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), "Another day"] : ["Another day"] };
+          }
+          var id = requestId();
+          var contact = b.email || b.phone || "";
+          var ev = { id: id, title: b.service.name + " — " + b.name, start: sl.key, end: C.wall(sl.end), service: b.service.name, serviceId: b.service.id, price: b.service.price, first: String(b.name).split(" ")[0], stylist: b.stylist ? b.stylist.name : "first available" };
+          return C.calendar.create(ev).then(function (cr) {
+            if (!cr.ok) {
+              return { text: "I could not write to the calendar (" + cr.error + "), so nothing is booked. Please try again in a minute.", chips: ["Try again", "Leave a message"] };
+            }
+            var item = { id: id, type: "appointment_request", service: b.service.name, price: b.service.price, duration: b.service.duration, day: b.day, time: b.time, stylist: ev.stylist, name: b.name, phone: b.phone || "", email: b.email || "", createdAt: new Date().toISOString() };
+            self.inbox.push(item);
+            self.resetBooking();
+            var slotTxt = C.fmtSlot(sl);
+            var emailP;
+            return Promise.all([
+              C.calendar.verify(ev),
+              C.leads.add({ id: id, at: new Date().toISOString(), name: item.name, source: "chat booking", interest: b.service.name, slot: slotTxt, contact: contact }),
+              (emailP = C.email.send("New booking " + id + " — " + b.service.name, { reference: id, service: b.service.name, when: slotTxt, name: item.name, phone: item.phone, email: item.email, note: "Demo booking made by a visitor on the Harbor & Pine demo page." }), raceEmail(emailP)),
+              C.push.send("New booking " + id, b.service.name + " · " + slotTxt + " · " + item.name)
+            ]).then(function (r) {
+              var lines = [
+                "Booked ✅ " + b.service.name + " — " + slotTxt + " (ref " + id + ")",
+                (r[0].ok ? "📅 Calendar: event saved and read back ✓" : "📅 Calendar: saved, but the read-back check failed"),
+                (r[1].ok ? "📊 Leads sheet: new row added ✓" : "📊 Leads sheet: could not add the row (" + r[1].error + ")"),
+                emailLine(r[2], emailP).text,
+                (r[3].ok ? "🔔 Owner phone push: delivered ✓" : "🔔 Owner phone push: not sent (" + r[3].error + ")")
+              ];
+              return {
+                text: lines.join("\n"),
+                chips: ["Show my dashboard", "Check calendar", "That's all"],
+                actions: [{ label: "➕ Add to my calendar (.ics)", href: C.calendar.icsUrl(ev), download: "harbor-pine-" + id + ".ics" }, { label: "Google Calendar", href: C.calendar.gcalUrl(ev), target: "_blank" }],
+                inboxItem: item, bookedEvent: ev, late: emailLine(r[2], emailP).late
+              };
+            });
+          });
+        });
+      }
     };
   };
 
   Agent.prototype._captureMessage = function (text) {
+    var self = this;
     var em = extractEmail(text);
     var ph = extractPhone(text);
     if (!this.booking.body) this.booking.body = "";
@@ -435,21 +497,29 @@
     if (!(this.booking.phone || this.booking.email)) {
       return { text: "Got it. What's the best phone or email so the desk can get back to you?", chips: [] };
     }
-    var id = requestId();
-    var item = {
-      id: id,
-      type: this.booking.topic || "message",
-      body: this.booking.body,
-      phone: this.booking.phone || "",
-      email: this.booking.email || "",
-      createdAt: new Date().toISOString()
-    };
-    this.inbox.push(item);
-    this.resetBooking();
+    var bk = this.booking;
     return {
-      text: "I've passed that to the desk (reference " + id + "). Someone will get back to you. Is there anything else?",
-      chips: ["Book an appointment", "Hours", "That's all"],
-      inboxItem: item
+      text: "On it…",
+      chips: [],
+      run: function () {
+        var C = root.Connectors;
+        var id = requestId();
+        var item = { id: id, type: bk.topic || "message", body: bk.body, phone: bk.phone || "", email: bk.email || "", createdAt: new Date().toISOString() };
+        self.inbox.push(item);
+        self.resetBooking();
+        var emailP2;
+        return Promise.all([
+          C.leads.add({ id: id, at: item.createdAt, name: "Visitor", source: "message", interest: String(item.body).slice(0, 60), contact: item.email || item.phone }),
+          (emailP2 = C.email.send("Message for the desk " + id, { reference: id, message: item.body, phone: item.phone, email: item.email }), raceEmail(emailP2)),
+          C.push.send("Message " + id, String(item.body).slice(0, 120))
+        ]).then(function (r) {
+          return {
+            text: "Passed to the desk (ref " + id + ").\n" + (r[0].ok ? "📊 Leads sheet: row added ✓" : "📊 Leads sheet: not added") + "\n" + emailLine(r[1], emailP2).text + "\n" + (r[2].ok ? "🔔 Owner phone push: delivered ✓" : "🔔 Push: not sent"),
+            chips: ["Book an appointment", "Hours", "That's all"],
+            inboxItem: item, late: emailLine(r[1], emailP2).late
+          };
+        });
+      }
     };
   };
 

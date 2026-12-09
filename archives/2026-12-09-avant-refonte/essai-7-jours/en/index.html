@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it on us for a week — AHat4Pat</title>
+<meta name="description" content="Your custom AI assistant: it answers your customers, prepares your quotes, sorts your emails and tracks your files while you do your real work. One-week trial, on us.">
+<link rel="canonical" href="https://ahat4pat-svg.github.io/apercus/essai-7-jours/en/">
+<meta property="og:title" content="Your custom AI assistant — try it on us for a week">
+<meta property="og:description" content="It answers your customers, prepares your quotes, sorts your emails and tracks your files while you do your real work.">
+<meta property="og:url" content="https://ahat4pat-svg.github.io/apercus/essai-7-jours/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>
+:root {
+  --ink: #161410;
+  --paper: #f4efe6;
+  --accent: #8a3d4f;
+  --accent-dark: #6e2f3e;
+  --line: #e4dcd0;
+  --muted: #5c564e;
+  --white: #fff;
+  --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--serif);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+a { color: var(--accent); }
+.wrap { width: min(36rem, calc(100% - 32px)); margin-inline: auto; }
+header {
+  padding: 22px 0 8px;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.hero { padding: 8px 0 8px; }
+h1 {
+  font-size: clamp(1.7rem, 6.2vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+}
+.points {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.points li {
+  position: relative;
+  padding: 10px 12px 10px 36px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1.05rem;
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 1.05em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.closing {
+  margin: 0 0 28px;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 18px 22px;
+  box-shadow: 0 10px 30px rgba(22, 20, 16, 0.06);
+}
+.card h2 {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-weight: 600;
+}
+label.field {
+  display: block;
+  margin: 0 0 14px;
+}
+label.field span {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.hint {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font: 1rem/1.4 var(--serif);
+  background: var(--white);
+  color: var(--ink);
+}
+input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.choices {
+  display: grid;
+  gap: 8px;
+}
+.choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #faf7f2;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.choices label:has(input:checked) {
+  border-color: var(--accent);
+  background: #f8ecee;
+}
+.choices input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+#autre-ligne { display: none; margin-top: 8px; }
+#autre-ligne.visible { display: block; }
+.honey {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  overflow: hidden;
+}
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 14px 16px;
+}
+button[type="submit"]:hover { background: var(--accent-dark); }
+button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
+.or-mail {
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.ok, .err {
+  display: none;
+  border-radius: 10px;
+  padding: 22px 18px;
+  margin: 0 0 28px;
+}
+.ok { background: #eef6ea; border: 1px solid #c8e6c0; }
+.err { background: #f8ecee; border: 1px solid #e4c4cb; }
+.ok h2, .err h2 { font-size: 1.4rem; margin: 0 0 8px; }
+body.merci .card, body.merci .hero .for-form { display: none; }
+body.merci .ok { display: block; }
+footer {
+  padding: 28px 0 48px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer p { margin: 0; }
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 24px); }
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>AHat4Pat</header>
+
+    <div class="hero">
+      <h1>Your custom AI assistant — try it on us for a week.</h1>
+      <div class="for-form">
+        <ul class="points">
+          <li>It answers your customers</li>
+          <li>It prepares your quotes</li>
+          <li>It sorts your emails</li>
+          <li>It tracks your files</li>
+        </ul>
+        <p class="closing">…while you do your real work.</p>
+      </div>
+    </div>
+
+    <div class="ok" id="ok" role="status">
+      <h2>Got it.</h2>
+      <p>I will write to you shortly to set up your one-week trial, on us.</p>
+      <p>AHat4Pat</p>
+    </div>
+
+    <div class="err" id="err" role="alert">
+      <h2>The request did not go through.</h2>
+      <p>No worries: use the link below, it opens a pre-filled email.</p>
+      <p><a id="mailto-fallback" href="mailto:cabinet-patrick@mail.grokbot.com">Email me directly</a></p>
+    </div>
+
+    <form class="card" id="form" action="https://formsubmit.co/0cc891149b7ba02bb586b56db48dce10" method="POST" accept-charset="UTF-8">
+      <h2>Request the 7-day trial</h2>
+
+      <input type="hidden" name="_subject" value="7-day trial request — on us">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://ahat4pat-svg.github.io/apercus/essai-7-jours/en/merci.html">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_honey" value="">
+      <input type="text" name="_gotcha" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+
+      <label class="field">
+        <span>Business name / website</span>
+        <input type="text" name="business" autocomplete="organization" required placeholder="Your business or your website address">
+      </label>
+
+      <label class="field">
+        <span>Email</span>
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+
+      <fieldset class="field" style="border:0;padding:0;margin:0 0 14px;">
+        <legend style="font-family:var(--sans);font-size:.86rem;font-weight:600;margin-bottom:8px;">What takes up most of your time right now</legend>
+        <div class="choices">
+          <label><input type="radio" name="time_sink" value="Answering my customers" required> Answering my customers</label>
+          <label><input type="radio" name="time_sink" value="Preparing my quotes"> Preparing my quotes</label>
+          <label><input type="radio" name="time_sink" value="Sorting my emails"> Sorting my emails</label>
+          <label><input type="radio" name="time_sink" value="Tracking my files"> Tracking my files</label>
+          <label><input type="radio" name="time_sink" value="Other" id="choix-autre"> Other</label>
+        </div>
+        <input type="text" name="time_detail" id="autre-ligne" placeholder="Tell me in one short line" autocomplete="off">
+      </fieldset>
+
+      <label class="field">
+        <span>Phone <span class="hint">(optional)</span></span>
+        <input type="tel" name="phone" autocomplete="tel">
+      </label>
+
+      <button type="submit" id="submit">Request my 7-day trial</button>
+      <p class="or-mail">Or write to me: <a href="mailto:cabinet-patrick@mail.grokbot.com?subject=7-day%20trial%20request">cabinet-patrick@mail.grokbot.com</a></p>
+    </form>
+
+    <footer>
+      <p>AHat4Pat. The one-week trial is on us. No payment is needed to make the request.</p>
+    </footer>
+  </div>
+<script>
+(function () {
+  function showMerci() {
+    document.body.classList.add("merci");
+    var ok = document.getElementById("ok");
+    ok.style.display = "block";
+    ok.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (location.hash === "#merci") showMerci();
+
+  var autre = document.getElementById("choix-autre");
+  var ligne = document.getElementById("autre-ligne");
+  var radios = document.querySelectorAll('input[name="time_sink"]');
+  function toggleAutre() {
+    var on = autre.checked;
+    ligne.classList.toggle("visible", on);
+    ligne.required = on;
+    if (!on) ligne.value = "";
+  }
+  radios.forEach(function (r) { r.addEventListener("change", toggleAutre); });
+  toggleAutre();
+
+  var form = document.getElementById("form");
+  var submit = document.getElementById("submit");
+  var err = document.getElementById("err");
+  var mail = document.getElementById("mailto-fallback");
+
+  function mailtoFromForm() {
+    var d = new FormData(form);
+    var body = [
+      "Name: " + (d.get("name") || ""),
+      "Business / website: " + (d.get("business") || ""),
+      "Email: " + (d.get("email") || ""),
+      "What takes most time: " + (d.get("time_sink") || "") + (d.get("time_detail") ? " — " + d.get("time_detail") : ""),
+      "Phone: " + (d.get("phone") || "")
+    ].join("\n");
+    return "mailto:cabinet-patrick@mail.grokbot.com?subject=" +
+      encodeURIComponent("7-day trial request — on us") +
+      "&body=" + encodeURIComponent(body);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    err.style.display = "none";
+    var payload = {
+      _subject: "7-day trial request — on us",
+      _template: "table",
+      _captcha: "false",
+      name: form.name.value,
+      business: form.business.value,
+      email: form.email.value,
+      time_sink: form.time_sink.value,
+      time_detail: form.time_detail.value,
+      phone: form.phone.value
+    };
+    fetch("https://formsubmit.co/ajax/0cc891149b7ba02bb586b56db48dce10", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+      .then(function (result) {
+        if (result.ok && result.data && (result.data.success === "true" || result.data.success === true)) {
+          showMerci();
+          form.reset();
+          toggleAutre();
+        } else {
+          throw new Error("submit-failed");
+        }
+      })
+      .catch(function () {
+        mail.href = mailtoFromForm();
+        err.style.display = "block";
+        err.scrollIntoView({ behavior: "smooth", block: "start" });
+      })
+      .finally(function () {
+        submit.disabled = false;
+        submit.textContent = "Request my 7-day trial";
+      });
+  });
+})();
+</script>
+</body>
+</html>
