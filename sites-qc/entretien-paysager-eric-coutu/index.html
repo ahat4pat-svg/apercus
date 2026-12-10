@@ -6,87 +6,50 @@
 <title>Entretien paysager Éric Coutu - Entretien paysager à Lanaudière</title>
 <meta name="description" content="Petite page gratuite pour Entretien paysager Éric Coutu, à Lanaudière. Elle est à vous.">
 <meta name="robots" content="noindex,nofollow">
-<style>
-  :root { --ink:#161410; --paper:#f4efe7; --accent:#2f6b2f; --muted:color-mix(in srgb, var(--ink) 62%, var(--paper)); }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; color:var(--ink); background:var(--paper); line-height:1.55; }
-  img { max-width:100%; height:auto; display:block; }
-  a { color:var(--accent); }
-  .wrap { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
-  header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 92%, white); border-bottom:1px solid color-mix(in srgb, var(--ink) 10%, transparent); backdrop-filter:blur(8px); }
-  .brand { font-weight:700; letter-spacing:0.01em; font-size:1.05rem; }
-  header nav { display:flex; gap:18px; font-size:0.92rem; }
-  header nav a { color:var(--ink); text-decoration:none; }
-  header .tel { text-decoration:none; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .hero { min-height:72vh; background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 28%, transparent), color-mix(in srgb, var(--ink) 55%, transparent)), url("../../images/shared/suburban-home.jpg") center/cover no-repeat; color:white; display:flex; align-items:flex-end; }
-  .hero-inner { padding:64px 0 56px; max-width:38rem; }
-  .eyebrow { text-transform:uppercase; letter-spacing:0.16em; font-size:0.72rem; font-family:"Avenir Next","Segoe UI",sans-serif; margin:0 0 12px; }
-  h1 { font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.08; margin:0 0 16px; font-weight:600; }
-  .lede { font-size:1.12rem; max-width:36rem; }
-  .btn { display:inline-block; margin-top:22px; background:var(--accent); color:white; text-decoration:none; padding:12px 18px; border-radius:2px; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; }
-  .bar { background:var(--ink); color:var(--paper); padding:14px 0; font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.92rem; letter-spacing:0.04em; }
-  h2 { font-size:clamp(1.6rem, 3vw, 2.2rem); margin:0 0 18px; }
-  .services, .area, .contact, .work { padding:64px 0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px; }
-  .grid article { background:white; padding:20px 18px; border-radius:4px; border:1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-  .grid h3 { margin:0 0 8px; font-size:1.15rem; }
-  .grid p { margin:0; color:var(--muted); }
-  .work { background:color-mix(in srgb, var(--paper) 70%, white); }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
-  .gallery figure { margin:0; background:white; }
-  .gallery img { width:100%; height:240px; object-fit:cover; }
-  .gallery figcaption { padding:10px 12px; font-size:0.9rem; color:var(--muted); }
-  .contact .line { margin:0 0 10px; font-size:1.05rem; }
-  .contact .line span { display:inline-block; min-width:5.5rem; color:var(--muted); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; }
-  footer { border-top:1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding:28px 0 48px; font-size:0.88rem; color:var(--muted); }
-  .preview-note { background:color-mix(in srgb, var(--accent) 12%, var(--paper)); border-left:3px solid var(--accent); padding:12px 14px; margin:0 0 18px; }
-  .preview-banner { background:var(--ink); color:var(--paper); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.85rem; padding:9px 0; }
-  .preview-banner .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-  .btn { min-height:44px; padding:14px 20px; display:inline-flex; align-items:center; }
-  header .tel { min-height:44px; display:inline-flex; align-items:center; }
-  .btn-reply { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:2px; text-decoration:none; background:var(--accent); color:#fff; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; font-size:0.92rem; }
-  .preview-note .btn-reply { margin-top:12px; }
-  .preview-banner .btn-reply { min-height:36px; padding:6px 12px; background:transparent; color:var(--paper); border:1px solid color-mix(in srgb, var(--paper) 55%, transparent); }
-  @media (max-width:700px) {
-    header.top { flex-wrap:wrap; gap:10px 16px; padding:12px 0; }
-    header nav { display:flex; flex-wrap:wrap; gap:10px 14px; }
-    .hero { min-height:58vh; }
-    .hero-inner { padding:40px 0 36px; }
-    .services, .area, .contact, .work { padding:44px 0; }
-    .gallery img { height:200px; }
-  }
+<style>:root{--dark:#1a1a1a;--paper:#f9faf3;--paper2:#ecedde;--muted:#616161;--a:#b1270d;--a2:#647f1f;--al:#ef4423;--a2l:#739123}
+*{box-sizing:border-box}html{scroll-behavior:smooth}img{max-width:100%;display:block}a{color:inherit}
+body{margin:0;line-height:1.55}
+.preview-banner{font:0.85rem/1.3 "Avenir Next","Segoe UI",Arial,sans-serif;padding:9px 0;position:relative;z-index:50}
+.preview-banner .in{width:min(1180px,calc(100% - 36px));margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-reply{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;text-decoration:none;font:600 .92rem "Avenir Next","Segoe UI",Arial,sans-serif}
+.preview-banner .btn-reply{min-height:36px;padding:6px 12px}
+.preview-note p{margin:0 0 12px}
+@media(max-width:760px){.hide-m{display:none!important}}
+
+body{background:var(--paper);color:#22301f;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.preview-banner{background:var(--dark);color:#eef3e4}.preview-banner .btn-reply{border:1px solid #eef3e4;color:#eef3e4;border-radius:18px 4px 18px 4px}
+.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.brand{font-style:italic;font-weight:700;font-size:1.4rem;color:#647f1f}
+header nav{display:flex;gap:22px}header nav a{text-decoration:none;font-size:.95rem}
+.tel{color:#647f1f;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end;padding-top:30px}
+.eyebrow{font-style:italic;color:#647f1f;font-size:1.05rem}
+h1{font-size:clamp(2.1rem,4.8vw,3.9rem);line-height:1.06;font-style:italic;font-weight:600;margin:6px 0 16px}
+.lede{max-width:30rem;font-size:1.1rem}
+.btn{display:inline-flex;align-items:center;margin-top:22px;background:#647f1f;color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:26px 5px 26px 5px;min-height:48px}
+.arch{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 18px 18px;box-shadow:14px 14px 0 var(--paper2)}
+.wavy{height:60px;background:#647f1f;margin-top:60px;clip-path:polygon(0 60%,8% 40%,16% 55%,25% 35%,33% 55%,41% 40%,50% 60%,58% 40%,66% 55%,75% 35%,83% 55%,91% 40%,100% 55%,100% 100%,0 100%)}
+.band{background:#647f1f;color:#fff;padding:20px 0 70px}.band h2{color:#fff}
+section{padding:60px 0}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);font-style:italic;margin:0 0 30px;font-weight:600}
+.stag{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+.stag article{background:#fff;color:#22301f;border-radius:28px 6px 28px 6px;padding:24px 22px;box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.stag article:nth-child(even){margin-top:34px}.stag h3{margin:0 0 6px;color:#647f1f}.stag p{margin:0}
+.masonry{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.masonry figure{margin:0}.masonry img{width:100%;height:320px;object-fit:cover;border-radius:34px 6px 34px 6px}.masonry figcaption{font-style:italic;padding:6px 4px;color:var(--muted)}
+.area{background:var(--paper2)}.area p{max-width:40rem}
+.contact .box{border:2px solid #647f1f;border-radius:36px 6px 36px 6px;padding:34px}.line{margin:0 0 9px}.line span{display:inline-block;min-width:6rem;color:#647f1f;font-style:italic}
+.foot{padding:30px 0 50px;font-size:.9rem;color:var(--muted)}.preview-note{background:#fff;border-radius:22px 4px 22px 4px;padding:16px 22px;margin-bottom:14px}.foot .btn-reply{background:#647f1f;color:#fff;border-radius:18px 4px 18px 4px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stag{grid-template-columns:1fr 1fr}.arch{max-width:340px;justify-self:center}header nav{display:none}}
+@media(max-width:520px){.stag{grid-template-columns:1fr}.stag article:nth-child(even){margin-top:0}}
 </style>
 </head>
-<body>
-  <div class="preview-banner"><div class="wrap"><span>Cette page est gratuite — et elle est à vous</span><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Entretien%20paysager%20%C3%89ric%20Coutu">Écrire à Patrick — un oui ou un non suffit</a></div></div>
-  <div class="wrap">
-    <header class="top">
-      <div class="brand">Entretien paysager Éric Coutu</div>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#work">Images</a>
-        <a href="#area">Secteur</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="tel" href="tel:4507502609">(450) 750-2609</a>
-    </header>
-  </div>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-inner">
-        <p class="eyebrow">Entretien paysager · Lanaudière, Québec</p>
-        <h1>Des terrains bien tenus, à Lanaudière.</h1>
-        <p class="lede">Entretien paysager Éric Coutu sert la clientèle de Lanaudière. Voici un aperçu gratuit d'une petite page claire pour l'entreprise.</p>
-        <a class="btn" href="#contact">Parler de votre terrain</a>
-      </div>
-    </div>
-  </section>
-  <div class="bar"><div class="wrap">Au service de Lanaudière et des alentours</div></div>
-  <section class="services" id="services"><div class="wrap"><h2>Services</h2><div class="grid"><article><h3>Pelouse</h3><p>Tonte, bordures, et l’entretien régulier d’une façade.</p></article><article><h3>Platebandes</h3><p>Des lignes propres, et des plantations qui conviennent à la place.</p></article><article><h3>Nettoyage</h3><p>Feuilles, broussaille, et le travail qui rend la cour utilisable.</p></article><article><h3>Entretien suivi</h3><p>Une visite régulière, pour que ça ne parte pas entre les saisons.</p></article></div></div></section>
-  <section class="work" id="work"><div class="wrap"><h2>Le genre d'endroit que ce travail concerne</h2><div class="gallery"><figure><img src="../../images/landscaper/suburban-yard.jpg" alt="Un terrain bien entretenu" width="1200" height="800"><figcaption>Un terrain bien entretenu</figcaption></figure><figure><img src="../../images/landscaper/garden-path.jpg" alt="Allées, plates-bandes et plantations" width="1200" height="800"><figcaption>Allées, plates-bandes et plantations</figcaption></figure><figure><img src="../../images/shared/suburban-home.jpg" alt="Maisons et façades du secteur" width="1200" height="800"><figcaption>Maisons et façades du secteur</figcaption></figure></div></div></section>
-  <section class="area" id="area"><div class="wrap"><h2>Secteur</h2><p>Entretien paysager Éric Coutu est établi à Lanaudière. Cet aperçu s'adresse aux gens du secteur. Si vous couvrez déjà plus large, on peut l'ajouter à la page.</p></div></section>
-  <section class="contact" id="contact"><div class="wrap"><h2>Pour nous joindre</h2><p class='line'><span>Téléphone</span> <a class="tel" href="tel:4507502609">(450) 750-2609</a></p><p class='line'><span>Courriel</span> <a href='mailto:info@entretiencoutu.com'>info@entretiencoutu.com</a></p><p class='line'><span>Secteur</span> Lanaudière et les alentours</p></div></section>
-  <footer><div class="wrap"><div class="preview-note"><p>Cette petite page a été préparée pour Entretien paysager Éric Coutu par Patrick Lemieux. Elle est gratuite, et elle est à vous. Si elle vous va, écrivez-moi ; sinon, un non suffit.</p><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Entretien%20paysager%20%C3%89ric%20Coutu">Écrire à Patrick — un oui ou un non suffit</a></div><p>© Entretien paysager Éric Coutu. Les photos viennent de Pixabay (licence libre) et servent de substituts : ce ne sont pas des photos des chantiers ou du commerce lui-même.</p></div></footer>
-</body>
+<body class="d-land">
+<div class="preview-banner"><div class="in"><span>Cette page est gratuite — et elle est à vous</span><a class="btn-reply" href="mailto:cabinet-patrick@mail.grokbot.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Entretien%20paysager%20%C3%89ric%20Coutu">Écrire à Patrick — un oui ou un non suffit</a></div></div><header class="top"><div class="wrap"><div class="brand">Entretien paysager Éric Coutu</div><nav class="hide-m"><a href="#services">Services</a><a href="#work">Images</a><a href="#area">Secteur</a><a href="#contact">Contact</a></nav><a class="tel" href="tel:4507502609">(450) 750-2609</a></div></header>
+<section class="hero" style="padding:0"><div class="wrap"><div style="padding-bottom:40px"><p class="eyebrow">Entretien paysager · Lanaudière, Québec</p><h1>Des terrains bien tenus, à Lanaudière.</h1><p class="lede">Entretien paysager Éric Coutu sert la clientèle de Lanaudière. Voici un aperçu gratuit d'une petite page claire pour l'entreprise.</p><a class="btn" href="#contact">Parler de votre terrain</a></div><img class="arch" src="../../images/landscaper/lawn-mower.jpg" alt="Entretien paysager Éric Coutu" width="1280" height="853"></div></section>
+<div class="wavy"></div><div class="band" id="services"><div class="wrap"><h2>Services</h2><div class="stag"><article><h3>Pelouse</h3><p>Tonte, bordures, et l’entretien régulier d’une façade.</p></article><article><h3>Platebandes</h3><p>Des lignes propres, et des plantations qui conviennent à la place.</p></article><article><h3>Nettoyage</h3><p>Feuilles, broussaille, et le travail qui rend la cour utilisable.</p></article><article><h3>Entretien suivi</h3><p>Une visite régulière, pour que ça ne parte pas entre les saisons.</p></article></div></div></div>
+<section id="work"><div class="wrap"><div class="masonry"><figure><img src="../../images/landscaper/garden-path.jpg" alt="Allées, plates-bandes et plantations" width="1200" height="800" loading="lazy"><figcaption>Allées, plates-bandes et plantations</figcaption></figure><figure><img src="../../images/landscaper/suburban-yard.jpg" alt="Un terrain bien entretenu" width="1200" height="800" loading="lazy"><figcaption>Un terrain bien entretenu</figcaption></figure></div></div></section>
+<section class="area" id="area"><div class="wrap"><h2>Secteur</h2><p>Entretien paysager Éric Coutu est établi à Lanaudière. Cet aperçu s'adresse aux gens du secteur. Si vous couvrez déjà plus large, on peut l'ajouter à la page.</p><p><em>Au service de Lanaudière et des alentours</em></p></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="box"><h2 style="margin-top:0">Pour nous joindre</h2><p class='line'><span>Téléphone</span> <a class="tel" href="tel:4507502609">(450) 750-2609</a></p><p class='line'><span>Courriel</span> <a href='mailto:info@entretiencoutu.com'>info@entretiencoutu.com</a></p><p class='line'><span>Secteur</span> Lanaudière et les alentours</p></div></div></section>
+<footer class="foot"><div class="wrap"><div class="preview-note"><p>Cette petite page a été préparée pour Entretien paysager Éric Coutu par Patrick Lemieux. Elle est gratuite, et elle est à vous. Si elle vous va, écrivez-moi ; sinon, un non suffit.</p><a class="btn-reply" href="mailto:cabinet-patrick@mail.grokbot.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Entretien%20paysager%20%C3%89ric%20Coutu">Écrire à Patrick — un oui ou un non suffit</a></div><p class="cr">© Entretien paysager Éric Coutu. Les photos viennent de Pixabay (licence libre) et servent de substituts : ce ne sont pas des photos des chantiers ou du commerce lui-même.</p></div></footer></body>
 </html>

@@ -6,87 +6,57 @@
 <title>Spiller Heating and Air Conditioning - Heating and air conditioning in southern Illinois</title>
 <meta name="description" content="A free simple page for Spiller Heating and Air Conditioning in southern Illinois. It&#x27;s yours.">
 <meta name="robots" content="noindex,nofollow">
-<style>
-  :root { --ink:#161410; --paper:#f4efe7; --accent:#1f5f8b; --muted:color-mix(in srgb, var(--ink) 62%, var(--paper)); }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; color:var(--ink); background:var(--paper); line-height:1.55; }
-  img { max-width:100%; height:auto; display:block; }
-  a { color:var(--accent); }
-  .wrap { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
-  header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 92%, white); border-bottom:1px solid color-mix(in srgb, var(--ink) 10%, transparent); backdrop-filter:blur(8px); }
-  .brand { font-weight:700; letter-spacing:0.01em; font-size:1.05rem; }
-  header nav { display:flex; gap:18px; font-size:0.92rem; }
-  header nav a { color:var(--ink); text-decoration:none; }
-  header .tel { text-decoration:none; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .hero { min-height:72vh; background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 28%, transparent), color-mix(in srgb, var(--ink) 55%, transparent)), url("../../images/shared/suburban-home.jpg") center/cover no-repeat; color:white; display:flex; align-items:flex-end; }
-  .hero-inner { padding:64px 0 56px; max-width:38rem; }
-  .eyebrow { text-transform:uppercase; letter-spacing:0.16em; font-size:0.72rem; font-family:"Avenir Next","Segoe UI",sans-serif; margin:0 0 12px; }
-  h1 { font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.08; margin:0 0 16px; font-weight:600; }
-  .lede { font-size:1.12rem; max-width:36rem; }
-  .btn { display:inline-block; margin-top:22px; background:var(--accent); color:white; text-decoration:none; padding:12px 18px; border-radius:2px; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; }
-  .bar { background:var(--ink); color:var(--paper); padding:14px 0; font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.92rem; letter-spacing:0.04em; }
-  h2 { font-size:clamp(1.6rem, 3vw, 2.2rem); margin:0 0 18px; }
-  .services, .area, .contact, .work { padding:64px 0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px; }
-  .grid article { background:white; padding:20px 18px; border-radius:4px; border:1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-  .grid h3 { margin:0 0 8px; font-size:1.15rem; }
-  .grid p { margin:0; color:var(--muted); }
-  .work { background:color-mix(in srgb, var(--paper) 70%, white); }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
-  .gallery figure { margin:0; background:white; }
-  .gallery img { width:100%; height:240px; object-fit:cover; }
-  .gallery figcaption { padding:10px 12px; font-size:0.9rem; color:var(--muted); }
-  .contact .line { margin:0 0 10px; font-size:1.05rem; }
-  .contact .line span { display:inline-block; min-width:5.5rem; color:var(--muted); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; }
-  footer { border-top:1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding:28px 0 48px; font-size:0.88rem; color:var(--muted); }
-  .preview-note { background:color-mix(in srgb, var(--accent) 12%, var(--paper)); border-left:3px solid var(--accent); padding:12px 14px; margin:0 0 18px; }
-  .preview-banner { background:var(--ink); color:var(--paper); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.85rem; padding:9px 0; }
-  .preview-banner .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-  .btn { min-height:44px; padding:14px 20px; display:inline-flex; align-items:center; }
-  header .tel { min-height:44px; display:inline-flex; align-items:center; }
-  .btn-reply { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:2px; text-decoration:none; background:var(--accent); color:#fff; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; font-size:0.92rem; }
-  .preview-note .btn-reply { margin-top:12px; }
-  .preview-banner .btn-reply { min-height:36px; padding:6px 12px; background:transparent; color:var(--paper); border:1px solid color-mix(in srgb, var(--paper) 55%, transparent); }
-  @media (max-width:700px) {
-    header.top { flex-wrap:wrap; gap:10px 16px; padding:12px 0; }
-    header nav { display:flex; flex-wrap:wrap; gap:10px 14px; }
-    .hero { min-height:58vh; }
-    .hero-inner { padding:40px 0 36px; }
-    .services, .area, .contact, .work { padding:44px 0; }
-    .gallery img { height:200px; }
-  }
+<style>:root{--dark:#201613;--paper:#faf5f3;--paper2:#ede3de;--muted:#72584f;--a:#7f3a30;--a2:#aa653f;--al:#c36c5f;--a2l:#d7ac94}
+*{box-sizing:border-box}html{scroll-behavior:smooth}img{max-width:100%;display:block}a{color:inherit}
+body{margin:0;line-height:1.55}
+.preview-banner{font:0.85rem/1.3 "Avenir Next","Segoe UI",Arial,sans-serif;padding:9px 0;position:relative;z-index:50}
+.preview-banner .in{width:min(1180px,calc(100% - 36px));margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-reply{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;text-decoration:none;font:600 .92rem "Avenir Next","Segoe UI",Arial,sans-serif}
+.preview-banner .btn-reply{min-height:36px;padding:6px 12px}
+.preview-note p{margin:0 0 12px}
+@media(max-width:760px){.hide-m{display:none!important}}
+
+body{background:var(--paper);color:#1d2630;font-family:"Trebuchet MS","Avenir Next","Segoe UI",sans-serif}
+.preview-banner{background:var(--dark);color:#f3ece8}.preview-banner .btn-reply{border-radius:99px;border:1px solid #f3ece8;color:#f3ece8}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header.top{position:absolute;top:58px;left:0;right:0;z-index:20}
+header.top .pill{width:min(1120px,calc(100% - 36px));margin:auto;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 24px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.brand{font-weight:700;font-size:1.05rem;color:var(--dark)}
+header nav{display:flex;gap:22px;font-size:.9rem}header nav a{text-decoration:none;color:var(--dark)}
+.tel{background:var(--a);color:#fff;border-radius:99px;padding:10px 20px;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.hero{height:520px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(255,255,255,0) 40%),url("../../images/hvac/ac-courtyard.jpg") center 55%/cover}
+.card{width:min(860px,calc(100% - 36px));margin:-150px auto 0;background:#fff;border-radius:28px;padding:40px 44px;box-shadow:0 24px 60px rgba(30,30,40,.18);position:relative;text-align:center}
+.eyebrow{display:inline-block;color:var(--a);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem;margin-bottom:10px}
+h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;margin:0 0 14px;color:var(--dark)}
+.lede{color:var(--muted);max-width:36rem;margin:0 auto}
+.btn{display:inline-flex;align-items:center;margin-top:22px;background:var(--a);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:14px 30px;min-height:48px;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 40%,transparent)}
+.chip{display:inline-block;background:var(--paper2);border-radius:99px;padding:6px 16px;font-size:.85rem;margin-top:18px;color:var(--dark)}
+section{padding:70px 0}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 26px;color:var(--dark);text-align:center}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{border-radius:26px;padding:34px 30px;color:#fff;min-height:200px}
+.panel.cool{background:linear-gradient(145deg,var(--a2),color-mix(in srgb,var(--a2) 55%,#06141c))}
+.panel.warm{background:linear-gradient(145deg,var(--a),color-mix(in srgb,var(--a) 55%,#1c0805))}
+.panel h3{font-size:1.5rem;margin:0 0 8px}.panel p{margin:0;opacity:.94}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.mini{background:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 6px 24px rgba(30,30,40,.08);border-top:5px solid var(--a)}
+.mini h3{margin:0 0 6px}.mini p{margin:0;color:var(--muted)}
+.gal{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:stretch}
+.gal figure{margin:0;border-radius:26px;overflow:hidden;background:#fff}.gal img{width:100%;height:300px;object-fit:cover}.gal figcaption{padding:10px 16px;color:var(--muted);font-size:.9rem}
+.area{background:var(--paper2);text-align:center}.area p{max-width:40rem;margin:0 auto 10px}
+.contact .box{background:var(--dark);color:#f3ece8;border-radius:30px;padding:44px;text-align:center}
+.contact h2{color:#fff}.line{margin:0 0 8px}.line span{display:inline-block;min-width:6rem;opacity:.7;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}.contact a{color:#fff}
+.foot{padding:30px 0 50px;color:var(--muted);font-size:.88rem}.preview-note{background:#fff;border-radius:18px;padding:18px 22px;margin-bottom:16px}.foot .btn-reply{background:var(--a);color:#fff;border-radius:99px}
+@media(max-width:760px){.panels,.minis,.gal{grid-template-columns:1fr}.card{padding:28px 22px;margin-top:-110px}header.top{top:54px}header nav{display:none}.hero{height:400px}}
 </style>
 </head>
-<body>
-  <div class="preview-banner"><div class="wrap"><span>This page is free — and it's yours</span><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=About%20the%20preview%20for%20Spiller%20Heating%20and%20Air%20Conditioning">Reply to Patrick — a yes or no is enough</a></div></div>
-  <div class="wrap">
-    <header class="top">
-      <div class="brand">Spiller Heating and Air Conditioning</div>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#area">Area</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="tel" href="tel:6186638119">(618) 663-8119</a>
-    </header>
-  </div>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-inner">
-        <p class="eyebrow">Heating and air conditioning · southern Illinois</p>
-        <h1>Comfortable homes in southern Illinois, in every season.</h1>
-        <p class="lede">Spiller Heating and Air Conditioning serves customers in southern Illinois. This is a free preview of a simple, clear page for the business.</p>
-        <a class="btn" href="#contact">Ask about a service call</a>
-      </div>
-    </div>
-  </section>
-  <div class="bar"><div class="wrap">Serving southern Illinois and nearby communities</div></div>
-  <section class="services" id="services"><div class="wrap"><h2>Services</h2><div class="grid"><article><h3>Air conditioning</h3><p>Repair, installation and the call you make on the first hot day.</p></article><article><h3>Heating</h3><p>Furnaces and heat that works when the cold arrives.</p></article><article><h3>Maintenance</h3><p>Seasonal tune-ups that catch problems early.</p></article><article><h3>Replacement</h3><p>A clear look at the old system, then a straightforward plan.</p></article></div></div></section>
-  <section class="work" id="work"><div class="wrap"><h2>The kind of place this work is for</h2><div class="gallery"><figure><img src="../../images/hvac/ac-units-house.jpg" alt="Outdoor units at a home" width="1200" height="800"><figcaption>Outdoor units at a home</figcaption></figure><figure><img src="../../images/hvac/ac-courtyard.jpg" alt="Air conditioning equipment" width="1200" height="800"><figcaption>Air conditioning equipment</figcaption></figure><figure><img src="../../images/shared/suburban-home.jpg" alt="Homes in the area" width="1200" height="800"><figcaption>Homes in the area</figcaption></figure></div></div></section>
-  <section class="area" id="area"><div class="wrap"><h2>Service area</h2><p>Spiller Heating and Air Conditioning is based in southern Illinois. This preview is written for people nearby. If you already cover a wider area, that can be added on the page.</p></div></section>
-  <section class="contact" id="contact"><div class="wrap"><h2>Get in touch</h2><p class='line'><span>Phone</span> <a class="tel" href="tel:6186638119">(618) 663-8119</a></p><p class='line'><span>Email</span> <a href='mailto:spillerheatingandair@gmail.com'>spillerheatingandair@gmail.com</a></p><p class='line'><span>Area</span> southern Illinois and nearby communities</p></div></section>
-  <footer><div class="wrap"><div class="preview-note"><p>This simple page was prepared for Spiller Heating and Air Conditioning by Patrick Lemieux. It's free, and it's yours. If you want it, write back; if not, just say no — that is enough.</p><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=About%20the%20preview%20for%20Spiller%20Heating%20and%20Air%20Conditioning">Reply to Patrick — a yes or no is enough</a></div><p>© Spiller Heating and Air Conditioning. Photographs are from Pixabay (free license) and are placeholders, not photographs of this company's own jobs.</p></div></footer>
-</body>
+<body class="d-hvac">
+<div class="preview-banner"><div class="in"><span>This page is free — and it's yours</span><a class="btn-reply" href="mailto:cabinet-patrick@mail.grokbot.com?subject=About%20the%20preview%20for%20Spiller%20Heating%20and%20Air%20Conditioning">Reply to Patrick — a yes or no is enough</a></div></div><header class="top"><div class="pill"><div class="brand">Spiller Heating and Air Conditioning</div><nav class="hide-m"><a href="#services">Services</a><a href="#work">Work</a><a href="#area">Area</a><a href="#contact">Contact</a></nav><a class="tel" href="tel:6186638119">(618) 663-8119</a></div></header>
+<div class="hero" role="img" aria-label="Spiller Heating and Air Conditioning"></div>
+<div class="card"><div class="eyebrow">Heating and air conditioning · southern Illinois</div><h1>Comfortable homes in southern Illinois, in every season.</h1><p class="lede">Spiller Heating and Air Conditioning serves customers in southern Illinois. This is a free preview of a simple, clear page for the business.</p><a class="btn" href="tel:6186638119">Call (618) 663-8119</a><br><span class="chip">Serving southern Illinois and nearby communities</span></div>
+<section id="services"><div class="wrap"><h2>Services</h2><div class="panels"><div class="panel cool"><h3>Air conditioning</h3><p>Repair, installation and the call you make on the first hot day.</p></div><div class="panel warm"><h3>Heating</h3><p>Furnaces and heat that works when the cold arrives.</p></div></div><div class="minis"><div class="mini"><h3>Maintenance</h3><p>Seasonal tune-ups that catch problems early.</p></div><div class="mini"><h3>Replacement</h3><p>A clear look at the old system, then a straightforward plan.</p></div></div></div></section>
+<section id="work" style="padding-top:0"><div class="wrap"><div class="gal"><figure><img src="../../images/hvac/ac-units-house.jpg" alt="Outdoor units at a home" width="1200" height="800" loading="lazy"><figcaption>Outdoor units at a home</figcaption></figure><figure><img src="../../images/hvac/ac-courtyard.jpg" alt="Spiller Heating and Air Conditioning" width="1200" height="800" loading="lazy"><figcaption>Heating and air conditioning</figcaption></figure></div></div></section>
+<section class="area" id="area"><div class="wrap"><h2>Service area</h2><p>Spiller Heating and Air Conditioning is based in southern Illinois. This preview is written for people nearby. If you already cover a wider area, that can be added on the page.</p></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="box"><h2>Get in touch</h2><p class='line'><span>Phone</span> <a class="tel" href="tel:6186638119">(618) 663-8119</a></p><p class='line'><span>Email</span> <a href='mailto:spillerheatingandair@gmail.com'>spillerheatingandair@gmail.com</a></p><p class='line'><span>Area</span> southern Illinois and nearby communities</p></div></div></section>
+<footer class="foot"><div class="wrap"><div class="preview-note"><p>This simple page was prepared for Spiller Heating and Air Conditioning by Patrick Lemieux. It's free, and it's yours. If you want it, write back; if not, just say no — that is enough.</p><a class="btn-reply" href="mailto:cabinet-patrick@mail.grokbot.com?subject=About%20the%20preview%20for%20Spiller%20Heating%20and%20Air%20Conditioning">Reply to Patrick — a yes or no is enough</a></div><p class="cr">© Spiller Heating and Air Conditioning. Photographs are from Pixabay (free license) and are placeholders, not photographs of this company's own jobs.</p></div></footer></body>
 </html>

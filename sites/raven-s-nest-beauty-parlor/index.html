@@ -6,87 +6,53 @@
 <title>Raven's Nest Beauty Parlor - Hair and salon in Elko, NV</title>
 <meta name="description" content="A free simple page for Raven&#x27;s Nest Beauty Parlor in Elko, NV. It&#x27;s yours.">
 <meta name="robots" content="noindex,nofollow">
-<style>
-  :root { --ink:#161410; --paper:#f4efe7; --accent:#8a3d4f; --muted:color-mix(in srgb, var(--ink) 62%, var(--paper)); }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; color:var(--ink); background:var(--paper); line-height:1.55; }
-  img { max-width:100%; height:auto; display:block; }
-  a { color:var(--accent); }
-  .wrap { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
-  header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 92%, white); border-bottom:1px solid color-mix(in srgb, var(--ink) 10%, transparent); backdrop-filter:blur(8px); }
-  .brand { font-weight:700; letter-spacing:0.01em; font-size:1.05rem; }
-  header nav { display:flex; gap:18px; font-size:0.92rem; }
-  header nav a { color:var(--ink); text-decoration:none; }
-  header .tel { text-decoration:none; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .hero { min-height:72vh; background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 28%, transparent), color-mix(in srgb, var(--ink) 55%, transparent)), url("../../images/shared/suburban-home.jpg") center/cover no-repeat; color:white; display:flex; align-items:flex-end; }
-  .hero-inner { padding:64px 0 56px; max-width:38rem; }
-  .eyebrow { text-transform:uppercase; letter-spacing:0.16em; font-size:0.72rem; font-family:"Avenir Next","Segoe UI",sans-serif; margin:0 0 12px; }
-  h1 { font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.08; margin:0 0 16px; font-weight:600; }
-  .lede { font-size:1.12rem; max-width:36rem; }
-  .btn { display:inline-block; margin-top:22px; background:var(--accent); color:white; text-decoration:none; padding:12px 18px; border-radius:2px; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; }
-  .bar { background:var(--ink); color:var(--paper); padding:14px 0; font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.92rem; letter-spacing:0.04em; }
-  h2 { font-size:clamp(1.6rem, 3vw, 2.2rem); margin:0 0 18px; }
-  .services, .area, .contact, .work { padding:64px 0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px; }
-  .grid article { background:white; padding:20px 18px; border-radius:4px; border:1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-  .grid h3 { margin:0 0 8px; font-size:1.15rem; }
-  .grid p { margin:0; color:var(--muted); }
-  .work { background:color-mix(in srgb, var(--paper) 70%, white); }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
-  .gallery figure { margin:0; background:white; }
-  .gallery img { width:100%; height:240px; object-fit:cover; }
-  .gallery figcaption { padding:10px 12px; font-size:0.9rem; color:var(--muted); }
-  .contact .line { margin:0 0 10px; font-size:1.05rem; }
-  .contact .line span { display:inline-block; min-width:5.5rem; color:var(--muted); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; }
-  footer { border-top:1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding:28px 0 48px; font-size:0.88rem; color:var(--muted); }
-  .preview-note { background:color-mix(in srgb, var(--accent) 12%, var(--paper)); border-left:3px solid var(--accent); padding:12px 14px; margin:0 0 18px; }
-  .preview-banner { background:var(--ink); color:var(--paper); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.85rem; padding:9px 0; }
-  .preview-banner .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-  .btn { min-height:44px; padding:14px 20px; display:inline-flex; align-items:center; }
-  header .tel { min-height:44px; display:inline-flex; align-items:center; }
-  .btn-reply { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:2px; text-decoration:none; background:var(--accent); color:#fff; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; font-size:0.92rem; }
-  .preview-note .btn-reply { margin-top:12px; }
-  .preview-banner .btn-reply { min-height:36px; padding:6px 12px; background:transparent; color:var(--paper); border:1px solid color-mix(in srgb, var(--paper) 55%, transparent); }
-  @media (max-width:700px) {
-    header.top { flex-wrap:wrap; gap:10px 16px; padding:12px 0; }
-    header nav { display:flex; flex-wrap:wrap; gap:10px 14px; }
-    .hero { min-height:58vh; }
-    .hero-inner { padding:40px 0 36px; }
-    .services, .area, .contact, .work { padding:44px 0; }
-    .gallery img { height:200px; }
-  }
+<style>:root{--dark:#121621;--paper:#f5f7f7;--paper2:#e4e7e7;--muted:#4f5972;--a:#9b6b3b;--a2:#397a99;--al:#c7996b;--a2l:#62a5c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}img{max-width:100%;display:block}a{color:inherit}
+body{margin:0;line-height:1.55}
+.preview-banner{font:0.85rem/1.3 "Avenir Next","Segoe UI",Arial,sans-serif;padding:9px 0;position:relative;z-index:50}
+.preview-banner .in{width:min(1180px,calc(100% - 36px));margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-reply{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;text-decoration:none;font:600 .92rem "Avenir Next","Segoe UI",Arial,sans-serif}
+.preview-banner .btn-reply{min-height:36px;padding:6px 12px}
+.preview-note p{margin:0 0 12px}
+@media(max-width:760px){.hide-m{display:none!important}}
+
+body{background:var(--dark);color:#ece6df;font-family:"Didot","Bodoni MT","Playfair Display",Georgia,serif}
+.preview-banner{background:var(--al);color:#111}.preview-banner .btn-reply{border:1px solid #111;color:#111}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.left{position:sticky;top:0;height:100vh;background:url("../../images/salon/salon-interior.jpg") 80% center/cover}
+.left::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,var(--dark))}
+.right{padding:0 7vw 40px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.14);gap:12px}
+.brand{font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+header nav{display:flex;gap:20px;font:.72rem "Avenir Next","Segoe UI",sans-serif;letter-spacing:.22em;text-transform:uppercase}header nav a{text-decoration:none;color:#cfc7bd}
+.tel{white-space:nowrap;font:.82rem "Avenir Next","Segoe UI",sans-serif;letter-spacing:.1em;color:var(--al);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:90px 0 60px}
+.eyebrow{font:.74rem "Avenir Next","Segoe UI",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--al)}
+h1{font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1.04;font-weight:400;margin:18px 0 22px;letter-spacing:.01em}
+h1 em{color:var(--al)}
+.lede{font:1.05rem/1.7 "Avenir Next","Segoe UI",sans-serif;color:#cfc7bd;max-width:30rem;font-weight:300}
+.btn{display:inline-block;margin-top:30px;border:1px solid var(--al);color:var(--al);text-decoration:none;font:.76rem "Avenir Next","Segoe UI",sans-serif;letter-spacing:.3em;text-transform:uppercase;padding:16px 34px;min-height:48px}
+.btn:hover{background:var(--al);color:#111}
+section{padding:54px 0;border-top:1px solid rgba(255,255,255,.14)}
+h2{font-size:1.9rem;font-weight:400;margin:0 0 26px;letter-spacing:.06em;text-transform:uppercase;font-size:1rem;font:.76rem "Avenir Next","Segoe UI",sans-serif;letter-spacing:.34em;color:var(--al)}
+.menu .it{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:baseline;margin-bottom:22px}
+.menu h3{margin:0;font-weight:400;font-size:1.5rem;grid-column:1}
+.menu .dots{border-bottom:1px dotted rgba(255,255,255,.35);grid-column:2;height:1px;align-self:center}
+.menu p{grid-column:1/3;margin:2px 0 0;font:.95rem "Avenir Next","Segoe UI",sans-serif;color:#b9b0a5;font-weight:300}
+.gal figure{margin:0 0 18px}.gal img{width:100%;height:300px;object-fit:cover}.gal figcaption{font:.82rem "Avenir Next","Segoe UI",sans-serif;color:#b9b0a5;padding-top:6px;letter-spacing:.06em}
+.line{margin:0 0 10px;font:1rem "Avenir Next","Segoe UI",sans-serif;font-weight:300}.line span{display:inline-block;min-width:6.5rem;color:var(--al);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase}
+.foot{padding:30px 0 20px;font:.85rem "Avenir Next","Segoe UI",sans-serif;color:#9d948a;border-top:1px solid rgba(255,255,255,.14)}.preview-note{margin-bottom:14px}.foot .btn-reply{border:1px solid var(--al);color:var(--al);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem}
+@media(max-width:860px){.split{grid-template-columns:1fr}.left{position:relative;height:46vh}.left::after{background:linear-gradient(transparent 60%,var(--dark))}header nav{display:none}.hero{padding:40px 0}}
 </style>
 </head>
-<body>
-  <div class="preview-banner"><div class="wrap"><span>This page is free — and it's yours</span><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=About%20the%20preview%20for%20Raven%27s%20Nest%20Beauty%20Parlor">Reply to Patrick — a yes or no is enough</a></div></div>
-  <div class="wrap">
-    <header class="top">
-      <div class="brand">Raven's Nest Beauty Parlor</div>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#area">Area</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="tel" href="tel:7757775818">(775) 777-5818</a>
-    </header>
-  </div>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-inner">
-        <p class="eyebrow">Hair and salon · Elko, NV</p>
-        <h1>Hair, colour and care in Elko, NV.</h1>
-        <p class="lede">Raven's Nest Beauty Parlor serves customers in Elko, NV. This is a free preview of a simple, clear page for the business.</p>
-        <a class="btn" href="#contact">Ask about an appointment</a>
-      </div>
-    </div>
-  </section>
-  <div class="bar"><div class="wrap">Serving Elko, NV and nearby communities</div></div>
-  <section class="services" id="services"><div class="wrap"><h2>Services</h2><div class="grid"><article><h3>Cuts</h3><p>Everyday cuts and the appointment someone wants to keep.</p></article><article><h3>Colour</h3><p>Colour work discussed first, then done carefully.</p></article><article><h3>Styling</h3><p>The appointment before an event, or a regular tidy-up.</p></article><article><h3>Salon care</h3><p>A clean, straightforward visit.</p></article></div></div></section>
-  <section class="work" id="work"><div class="wrap"><h2>The kind of place this work is for</h2><div class="gallery"><figure><img src="../../images/salon/barber-chair.jpg" alt="A calm, classic salon chair" width="1200" height="800"><figcaption>A calm, classic salon chair</figcaption></figure><figure><img src="../../images/shared/suburban-home.jpg" alt="A local shop in town" width="1200" height="800"><figcaption>A local shop in town</figcaption></figure></div></div></section>
-  <section class="area" id="area"><div class="wrap"><h2>Service area</h2><p>Raven's Nest Beauty Parlor is based around Elko, NV. This preview is written for people nearby. If you already cover a wider area, that can be added on the page.</p><p>2525 Mountain City Hwy., Suite 105A, Elko, NV 89801</p></div></section>
-  <section class="contact" id="contact"><div class="wrap"><h2>Get in touch</h2><p class='line'><span>Phone</span> <a class="tel" href="tel:7757775818">(775) 777-5818</a></p><p class='line'><span>Email</span> <a href='mailto:gabby@ravensnest.com'>gabby@ravensnest.com</a></p><p class='line'><span>Address</span> 2525 Mountain City Hwy., Suite 105A, Elko, NV 89801</p><p class='line'><span>Area</span> Elko, NV and nearby communities</p></div></section>
-  <footer><div class="wrap"><div class="preview-note"><p>This simple page was prepared for Raven's Nest Beauty Parlor by Patrick Lemieux. It's free, and it's yours. If you want it, write back; if not, just say no — that is enough.</p><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=About%20the%20preview%20for%20Raven%27s%20Nest%20Beauty%20Parlor">Reply to Patrick — a yes or no is enough</a></div><p>© Raven's Nest Beauty Parlor. Photographs are from Pixabay (free license) and are placeholders, not photographs of this company's own jobs.</p></div></footer>
+<body class="d-salon">
+<div class="preview-banner"><div class="in"><span>This page is free — and it's yours</span><a class="btn-reply" href="mailto:cabinet-patrick@mail.grokbot.com?subject=About%20the%20preview%20for%20Raven%27s%20Nest%20Beauty%20Parlor">Reply to Patrick — a yes or no is enough</a></div></div><div class="split"><div class="left" role="img" aria-label="Raven's Nest Beauty Parlor"></div><div class="right">
+<header class="top"><div class="brand">Raven's Nest Beauty Parlor</div><nav class="hide-m"><a href="#services">Services</a><a href="#work">Work</a><a href="#area">Area</a><a href="#contact">Contact</a></nav><a class="tel" href="tel:7757775818">(775) 777-5818</a></header>
+<div class="hero"><span class="eyebrow">Hair and salon — Elko, NV</span><h1>Hair, colour and care in Elko, NV.</h1><p class="lede">Raven's Nest Beauty Parlor serves customers in Elko, NV. This is a free preview of a simple, clear page for the business.</p><a class="btn" href="#contact">Ask about an appointment</a></div>
+<section class="menu" id="services"><h2>Services</h2><div class="it"><h3>Cuts</h3><span class="dots"></span><p>Everyday cuts and the appointment someone wants to keep.</p></div><div class="it"><h3>Colour</h3><span class="dots"></span><p>Colour work discussed first, then done carefully.</p></div><div class="it"><h3>Styling</h3><span class="dots"></span><p>The appointment before an event, or a regular tidy-up.</p></div><div class="it"><h3>Salon care</h3><span class="dots"></span><p>A clean, straightforward visit.</p></div></section>
+<section id="work"><h2>Work</h2><div class="gal"><figure><img src="../../images/salon/barber-chair.jpg" alt="A classic salon chair" width="1200" height="800" loading="lazy"><figcaption>A classic salon chair</figcaption></figure></div></section>
+<section id="area"><h2>Service area</h2><p class="lede">Raven's Nest Beauty Parlor is based around Elko, NV. This preview is written for people nearby. If you already cover a wider area, that can be added on the page.</p><p class="lede">Serving Elko, NV and nearby communities</p><p class="lede">2525 Mountain City Hwy., Suite 105A, Elko, NV 89801</p></section>
+<section id="contact"><h2>Get in touch</h2><p class='line'><span>Phone</span> <a class="tel" href="tel:7757775818">(775) 777-5818</a></p><p class='line'><span>Email</span> <a href='mailto:gabby@ravensnest.com'>gabby@ravensnest.com</a></p><p class='line'><span>Address</span> 2525 Mountain City Hwy., Suite 105A, Elko, NV 89801</p><p class='line'><span>Area</span> Elko, NV and nearby communities</p></section>
+<footer class="foot"><div class="wrap"><div class="preview-note"><p>This simple page was prepared for Raven's Nest Beauty Parlor by Patrick Lemieux. It's free, and it's yours. If you want it, write back; if not, just say no — that is enough.</p><a class="btn-reply" href="mailto:cabinet-patrick@mail.grokbot.com?subject=About%20the%20preview%20for%20Raven%27s%20Nest%20Beauty%20Parlor">Reply to Patrick — a yes or no is enough</a></div><p class="cr">© Raven's Nest Beauty Parlor. Photographs are from Pixabay (free license) and are placeholders, not photographs of this company's own jobs.</p></div></footer></div></div>
 </body>
 </html>

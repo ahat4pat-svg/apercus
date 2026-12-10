@@ -6,87 +6,56 @@
 <title>Phil Expert Entrepreneur - Électricité à Drummondville</title>
 <meta name="description" content="Petite page gratuite pour Phil Expert Entrepreneur, à Drummondville. Elle est à vous.">
 <meta name="robots" content="noindex,nofollow">
-<style>
-  :root { --ink:#161410; --paper:#f4efe7; --accent:#c48a12; --muted:color-mix(in srgb, var(--ink) 62%, var(--paper)); }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; color:var(--ink); background:var(--paper); line-height:1.55; }
-  img { max-width:100%; height:auto; display:block; }
-  a { color:var(--accent); }
-  .wrap { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
-  header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 92%, white); border-bottom:1px solid color-mix(in srgb, var(--ink) 10%, transparent); backdrop-filter:blur(8px); }
-  .brand { font-weight:700; letter-spacing:0.01em; font-size:1.05rem; }
-  header nav { display:flex; gap:18px; font-size:0.92rem; }
-  header nav a { color:var(--ink); text-decoration:none; }
-  header .tel { text-decoration:none; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .hero { min-height:72vh; background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 28%, transparent), color-mix(in srgb, var(--ink) 55%, transparent)), url("../../images/shared/suburban-home.jpg") center/cover no-repeat; color:white; display:flex; align-items:flex-end; }
-  .hero-inner { padding:64px 0 56px; max-width:38rem; }
-  .eyebrow { text-transform:uppercase; letter-spacing:0.16em; font-size:0.72rem; font-family:"Avenir Next","Segoe UI",sans-serif; margin:0 0 12px; }
-  h1 { font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.08; margin:0 0 16px; font-weight:600; }
-  .lede { font-size:1.12rem; max-width:36rem; }
-  .btn { display:inline-block; margin-top:22px; background:var(--accent); color:white; text-decoration:none; padding:12px 18px; border-radius:2px; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; }
-  .bar { background:var(--ink); color:var(--paper); padding:14px 0; font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.92rem; letter-spacing:0.04em; }
-  h2 { font-size:clamp(1.6rem, 3vw, 2.2rem); margin:0 0 18px; }
-  .services, .area, .contact, .work { padding:64px 0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px; }
-  .grid article { background:white; padding:20px 18px; border-radius:4px; border:1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-  .grid h3 { margin:0 0 8px; font-size:1.15rem; }
-  .grid p { margin:0; color:var(--muted); }
-  .work { background:color-mix(in srgb, var(--paper) 70%, white); }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
-  .gallery figure { margin:0; background:white; }
-  .gallery img { width:100%; height:240px; object-fit:cover; }
-  .gallery figcaption { padding:10px 12px; font-size:0.9rem; color:var(--muted); }
-  .contact .line { margin:0 0 10px; font-size:1.05rem; }
-  .contact .line span { display:inline-block; min-width:5.5rem; color:var(--muted); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; }
-  footer { border-top:1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding:28px 0 48px; font-size:0.88rem; color:var(--muted); }
-  .preview-note { background:color-mix(in srgb, var(--accent) 12%, var(--paper)); border-left:3px solid var(--accent); padding:12px 14px; margin:0 0 18px; }
-  .preview-banner { background:var(--ink); color:var(--paper); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.85rem; padding:9px 0; }
-  .preview-banner .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-  .btn { min-height:44px; padding:14px 20px; display:inline-flex; align-items:center; }
-  header .tel { min-height:44px; display:inline-flex; align-items:center; }
-  .btn-reply { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:2px; text-decoration:none; background:var(--accent); color:#fff; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; font-size:0.92rem; }
-  .preview-note .btn-reply { margin-top:12px; }
-  .preview-banner .btn-reply { min-height:36px; padding:6px 12px; background:transparent; color:var(--paper); border:1px solid color-mix(in srgb, var(--paper) 55%, transparent); }
-  @media (max-width:700px) {
-    header.top { flex-wrap:wrap; gap:10px 16px; padding:12px 0; }
-    header nav { display:flex; flex-wrap:wrap; gap:10px 14px; }
-    .hero { min-height:58vh; }
-    .hero-inner { padding:40px 0 36px; }
-    .services, .area, .contact, .work { padding:44px 0; }
-    .gallery img { height:200px; }
-  }
+<style>:root{--dark:#111622;--paper:#f7f6f5;--paper2:#e9e6e2;--muted:#4f5b72;--a:#01307d;--a2:#ad6042;--al:#2979fd;--a2l:#bb6b4b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}img{max-width:100%;display:block}a{color:inherit}
+body{margin:0;line-height:1.55}
+.preview-banner{font:0.85rem/1.3 "Avenir Next","Segoe UI",Arial,sans-serif;padding:9px 0;position:relative;z-index:50}
+.preview-banner .in{width:min(1180px,calc(100% - 36px));margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-reply{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;text-decoration:none;font:600 .92rem "Avenir Next","Segoe UI",Arial,sans-serif}
+.preview-banner .btn-reply{min-height:36px;padding:6px 12px}
+.preview-note p{margin:0 0 12px}
+@media(max-width:760px){.hide-m{display:none!important}}
+
+body{background:var(--paper);color:#14181f;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.preview-banner{background:#14181f;color:#e9edf3}.preview-banner .btn-reply{border:1px solid #e9edf3;color:#e9edf3}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.mono{font-family:Consolas,"SFMono-Regular","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem}
+header.top{border-top:8px solid var(--a);background:#fff;border-bottom:1px solid #d9dde3}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}.brand::before{content:"⚡";color:var(--a);margin-right:8px}
+header nav{display:flex;gap:22px}header nav a{text-decoration:none;font-size:.9rem;font-weight:600}
+.tel{font-family:Consolas,monospace;font-weight:700;text-decoration:none;border:2px solid #14181f;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:60px 0 70px}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .mono{color:var(--a)}
+h1{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.04;margin:12px 0 18px;font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.08rem;color:#3b4350;max-width:32rem}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;border:2px solid var(--a);color:var(--a);background:transparent;text-decoration:none;font-weight:700;padding:13px 22px;min-height:48px;transition:.15s}
+.btn::after{content:"→"}
+.btn:hover{background:var(--a);color:#fff}
+.frame{position:relative}.frame img{width:100%;height:440px;object-fit:cover;box-shadow:16px 16px 0 var(--a);border:6px solid #fff}
+.volt{background:#14181f;color:#fff;padding:14px 0}.volt .wrap{display:flex;gap:26px;flex-wrap:wrap;align-items:center}.volt b{color:var(--al)}
+section.s{padding:72px 0}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:6px 0 30px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #cfd4db;background:#fff}
+.grid article{padding:26px 22px;border-right:1px solid #cfd4db;border-top:6px solid var(--a)}
+.grid article:last-child{border-right:0}
+.grid h3{margin:10px 0 8px;font-size:1.12rem}.grid p{margin:0;color:#4b5461;font-size:.95rem}.grid .mono{color:var(--a)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.duo figure{margin:0}.duo img{width:100%;height:340px;object-fit:cover;filter:grayscale(.2)}.duo figcaption{margin-top:8px;color:#4b5461;font-size:.9rem}
+.contact{background:#fff;border-top:1px solid #d9dde3}.cbox{border:2px solid #14181f;padding:34px;max-width:620px}
+.line{margin:0 0 10px}.line span{display:inline-block;min-width:6rem;font-family:Consolas,monospace;font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--a)}
+.foot{padding:30px 0 50px;font-size:.88rem;color:#4b5461}.preview-note{border:2px dashed var(--a);padding:16px 20px;margin-bottom:14px}.foot .btn-reply{border:2px solid var(--a);color:var(--a)}
+@media(max-width:860px){.hero .wrap,.duo{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.grid article{border-bottom:1px solid #cfd4db}header nav{display:none}.frame img{height:300px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-  <div class="preview-banner"><div class="wrap"><span>Cette page est gratuite — et elle est à vous</span><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Phil%20Expert%20Entrepreneur">Écrire à Patrick — un oui ou un non suffit</a></div></div>
-  <div class="wrap">
-    <header class="top">
-      <div class="brand">Phil Expert Entrepreneur</div>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#work">Images</a>
-        <a href="#area">Secteur</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="tel" href="tel:8194794427">(819) 479-4427</a>
-    </header>
-  </div>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-inner">
-        <p class="eyebrow">Électricité · Drummondville, Québec</p>
-        <h1>Des travaux électriques sûrs et clairs, à Drummondville.</h1>
-        <p class="lede">Phil Expert Entrepreneur sert la clientèle de Drummondville. Voici un aperçu gratuit d'une petite page claire pour l'entreprise.</p>
-        <a class="btn" href="#contact">Demander un électricien</a>
-      </div>
-    </div>
-  </section>
-  <div class="bar"><div class="wrap">Au service de Drummondville et des alentours</div></div>
-  <section class="services" id="services"><div class="wrap"><h2>Services</h2><div class="grid"><article><h3>Panneaux et disjoncteurs</h3><p>Inspection, remplacement et les mises à niveau dont une maison a vraiment besoin.</p></article><article><h3>Interrupteurs, prises et éclairage</h3><p>Les installations de tous les jours et les réparations qu'on remet à plus tard.</p></article><article><h3>Dépannage</h3><p>Disjoncteurs qui sautent et pièces sans courant.</p></article><article><h3>Installations</h3><p>Ventilateurs, circuits dédiés et luminaires.</p></article></div></div></section>
-  <section class="work" id="work"><div class="wrap"><h2>Le genre d'endroit que ce travail concerne</h2><div class="gallery"><figure><img src="../../images/electrician/panel-work.jpg" alt="Inspection et service de panneau" width="1200" height="800"><figcaption>Inspection et service de panneau</figcaption></figure><figure><img src="../../images/electrician/breaker-panel.jpg" alt="Disjoncteurs et filage" width="1200" height="800"><figcaption>Disjoncteurs et filage</figcaption></figure><figure><img src="../../images/shared/suburban-home.jpg" alt="Travaux résidentiels du secteur" width="1200" height="800"><figcaption>Travaux résidentiels du secteur</figcaption></figure></div></div></section>
-  <section class="area" id="area"><div class="wrap"><h2>Secteur</h2><p>Phil Expert Entrepreneur est établi à Drummondville. Cet aperçu s'adresse aux gens du secteur. Si vous couvrez déjà plus large, on peut l'ajouter à la page.</p></div></section>
-  <section class="contact" id="contact"><div class="wrap"><h2>Pour nous joindre</h2><p class='line'><span>Téléphone</span> <a class="tel" href="tel:8194794427">(819) 479-4427</a></p><p class='line'><span>Courriel</span> <a href='mailto:info@philexpert.net'>info@philexpert.net</a></p><p class='line'><span>Secteur</span> Drummondville et les alentours</p></div></section>
-  <footer><div class="wrap"><div class="preview-note"><p>Cette petite page a été préparée pour Phil Expert Entrepreneur par Patrick Lemieux. Elle est gratuite, et elle est à vous. Si elle vous va, écrivez-moi ; sinon, un non suffit.</p><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Phil%20Expert%20Entrepreneur">Écrire à Patrick — un oui ou un non suffit</a></div><p>© Phil Expert Entrepreneur. Les photos viennent de Pixabay (licence libre) et servent de substituts : ce ne sont pas des photos des chantiers ou du commerce lui-même.</p></div></footer>
-</body>
+<body class="d-electric">
+<div class="preview-banner"><div class="in"><span>Cette page est gratuite — et elle est à vous</span><a class="btn-reply" href="mailto:cabinet-patrick@mail.grokbot.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Phil%20Expert%20Entrepreneur">Écrire à Patrick — un oui ou un non suffit</a></div></div><header class="top"><div class="wrap"><div class="brand">Phil Expert Entrepreneur</div><nav class="hide-m"><a href="#services">Services</a><a href="#work">Images</a><a href="#area">Secteur</a><a href="#contact">Contact</a></nav><a class="tel" href="tel:8194794427">(819) 479-4427</a></div></header>
+<section class="hero"><div class="wrap"><div><span class="mono">Électricité / Drummondville, Québec</span><h1>Des travaux électriques sûrs et clairs, à Drummondville.</h1><p class="lede">Phil Expert Entrepreneur sert la clientèle de Drummondville. Voici un aperçu gratuit d'une petite page claire pour l'entreprise.</p><a class="btn" href="#contact">Demander un électricien</a></div><div class="frame"><img src="../../images/electrician/panel-work.jpg" alt="Phil Expert Entrepreneur" width="1280" height="853"></div></div></section>
+<div class="volt"><div class="wrap mono"><b>●</b> Au service de Drummondville et des alentours</div></div>
+<section class="s" id="services"><div class="wrap"><span class="mono" style="color:var(--a)">01</span><h2>Services</h2><div class="grid"><article><span class="mono">Circuit 01</span><h3>Panneaux et disjoncteurs</h3><p>Inspection, remplacement et les mises à niveau dont une maison a vraiment besoin.</p></article><article><span class="mono">Circuit 02</span><h3>Interrupteurs, prises et éclairage</h3><p>Les installations de tous les jours et les réparations qu'on remet à plus tard.</p></article><article><span class="mono">Circuit 03</span><h3>Dépannage</h3><p>Disjoncteurs qui sautent et pièces sans courant.</p></article><article><span class="mono">Circuit 04</span><h3>Installations</h3><p>Ventilateurs, circuits dédiés et luminaires.</p></article></div></div></section>
+<section class="s" id="work" style="padding-top:0"><div class="wrap"><div class="duo"><figure><img src="../../images/electrician/panel-work.jpg" alt="Électricité" loading="lazy"><figcaption>Électricité</figcaption></figure><figure><img src="../../images/electrician/breaker-panel.jpg" alt="Disjoncteurs et filage" width="1200" height="800" loading="lazy"><figcaption>Disjoncteurs et filage</figcaption></figure></div></div></section>
+<section class="s contact" id="area"><div class="wrap"><span class="mono" style="color:var(--a)">02</span><h2>Secteur</h2><p style="max-width:38rem">Phil Expert Entrepreneur est établi à Drummondville. Cet aperçu s'adresse aux gens du secteur. Si vous couvrez déjà plus large, on peut l'ajouter à la page.</p></div></section>
+<section class="s" id="contact"><div class="wrap"><div class="cbox"><h2 style="margin-top:0">Pour nous joindre</h2><p class='line'><span>Téléphone</span> <a class="tel" href="tel:8194794427">(819) 479-4427</a></p><p class='line'><span>Courriel</span> <a href='mailto:info@philexpert.net'>info@philexpert.net</a></p><p class='line'><span>Secteur</span> Drummondville et les alentours</p></div></div></section>
+<footer class="foot"><div class="wrap"><div class="preview-note"><p>Cette petite page a été préparée pour Phil Expert Entrepreneur par Patrick Lemieux. Elle est gratuite, et elle est à vous. Si elle vous va, écrivez-moi ; sinon, un non suffit.</p><a class="btn-reply" href="mailto:cabinet-patrick@mail.grokbot.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Phil%20Expert%20Entrepreneur">Écrire à Patrick — un oui ou un non suffit</a></div><p class="cr">© Phil Expert Entrepreneur. Les photos viennent de Pixabay (licence libre) et servent de substituts : ce ne sont pas des photos des chantiers ou du commerce lui-même.</p></div></footer></body>
 </html>

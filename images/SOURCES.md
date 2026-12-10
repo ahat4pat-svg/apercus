@@ -105,3 +105,14 @@ All images below were downloaded from the Pixabay CDN on 24 November 2026 (Ameri
   - CDN: https://cdn.pixabay.com/photo/2015/11/01/19/43/barber-1017457_1280.jpg
   - Author: ClickerHappy
   - Caption: Vintage barber chair and tools in a classic barbershop interior.
+
+## Added 10 December 2026 (America/Toronto) — trade-matched hero photos for the 30-page wave
+
+All free under the Pixabay Content License; downloaded from the Pixabay CDN. No money spent.
+
+- **auto/mechanic-engine.jpg** — Page: https://pixabay.com/photos/auto-repair-oil-change-oil-auto-3691962/ · CDN: https://cdn.pixabay.com/photo/2018/09/20/22/23/auto-repair-3691962_1280.jpg · Author: DokaRyan · Mechanic servicing a car engine in a workshop (hero for garages).
+- **salon/salon-interior.jpg** — Page: https://pixabay.com/photos/beauty-salon-hair-dresser-table-3277314/ · CDN: https://cdn.pixabay.com/photo/2018/03/31/04/48/beauty-salon-3277314_1280.jpg · Author: Michelle-Maria · Modern salon interior with styling chairs, mirrors and basins (hero for salons).
+- **landscaper/lawn-mower.jpg** — Page: https://pixabay.com/photos/lawn-mower-mow-cut-the-lawn-green-2430725/ · CDN: https://cdn.pixabay.com/photo/2017/06/22/13/01/lawn-mower-2430725_1280.jpg · Author: Alexas_Fotos · Red lawnmower cutting grass (hero for lawn care).
+- **pool/backyard-pool.jpg** — Page: https://pixabay.com/photos/backyard-pool-rock-landscaping-hot-2549830/ · CDN: https://cdn.pixabay.com/photo/2017/07/28/21/21/backyard-2549830_1280.jpg · Author: 1139623 · Backyard pool with rock waterfall (hero for pools and hardscapes).
+- **roofer/roof-tiles.jpg** — Page: https://pixabay.com/photos/roof-tiles-roof-roofers-housetop-4296990/ · CDN: https://cdn.pixabay.com/photo/2019/06/24/21/55/tile-4296990_1280.jpg · Author: MissSuki · Close-up of roof tiles (hero for roofers).
+- Existing photos reused as hero for the other trades: electrician/panel-work.jpg, hvac/ac-courtyard.jpg, plumber/tools-pipes.jpg, cleaner/mop-cloths.jpg, cleaner/ladder-windows.jpg (credited above).
