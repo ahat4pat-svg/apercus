@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kustom Électrique inc. - Électricité à Drummondville</title>
+<meta name="description" content="Petite page gratuite pour Kustom Électrique inc., à Drummondville. Elle est à vous.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root { --ink:#161410; --paper:#f4efe7; --accent:#c48a12; --muted:color-mix(in srgb, var(--ink) 62%, var(--paper)); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; color:var(--ink); background:var(--paper); line-height:1.55; }
+  img { max-width:100%; height:auto; display:block; }
+  a { color:var(--accent); }
+  .wrap { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
+  header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 92%, white); border-bottom:1px solid color-mix(in srgb, var(--ink) 10%, transparent); backdrop-filter:blur(8px); }
+  .brand { font-weight:700; letter-spacing:0.01em; font-size:1.05rem; }
+  header nav { display:flex; gap:18px; font-size:0.92rem; }
+  header nav a { color:var(--ink); text-decoration:none; }
+  header .tel { text-decoration:none; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .hero { min-height:72vh; background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 28%, transparent), color-mix(in srgb, var(--ink) 55%, transparent)), url("../../images/shared/suburban-home.jpg") center/cover no-repeat; color:white; display:flex; align-items:flex-end; }
+  .hero-inner { padding:64px 0 56px; max-width:38rem; }
+  .eyebrow { text-transform:uppercase; letter-spacing:0.16em; font-size:0.72rem; font-family:"Avenir Next","Segoe UI",sans-serif; margin:0 0 12px; }
+  h1 { font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.08; margin:0 0 16px; font-weight:600; }
+  .lede { font-size:1.12rem; max-width:36rem; }
+  .btn { display:inline-block; margin-top:22px; background:var(--accent); color:white; text-decoration:none; padding:12px 18px; border-radius:2px; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; }
+  .bar { background:var(--ink); color:var(--paper); padding:14px 0; font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.92rem; letter-spacing:0.04em; }
+  h2 { font-size:clamp(1.6rem, 3vw, 2.2rem); margin:0 0 18px; }
+  .services, .area, .contact, .work { padding:64px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px; }
+  .grid article { background:white; padding:20px 18px; border-radius:4px; border:1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+  .grid h3 { margin:0 0 8px; font-size:1.15rem; }
+  .grid p { margin:0; color:var(--muted); }
+  .work { background:color-mix(in srgb, var(--paper) 70%, white); }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  .gallery figure { margin:0; background:white; }
+  .gallery img { width:100%; height:240px; object-fit:cover; }
+  .gallery figcaption { padding:10px 12px; font-size:0.9rem; color:var(--muted); }
+  .contact .line { margin:0 0 10px; font-size:1.05rem; }
+  .contact .line span { display:inline-block; min-width:5.5rem; color:var(--muted); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; }
+  footer { border-top:1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding:28px 0 48px; font-size:0.88rem; color:var(--muted); }
+  .preview-note { background:color-mix(in srgb, var(--accent) 12%, var(--paper)); border-left:3px solid var(--accent); padding:12px 14px; margin:0 0 18px; }
+  .preview-banner { background:var(--ink); color:var(--paper); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.85rem; padding:9px 0; }
+  .preview-banner .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .btn { min-height:44px; padding:14px 20px; display:inline-flex; align-items:center; }
+  header .tel { min-height:44px; display:inline-flex; align-items:center; }
+  .btn-reply { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:2px; text-decoration:none; background:var(--accent); color:#fff; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; font-size:0.92rem; }
+  .preview-note .btn-reply { margin-top:12px; }
+  .preview-banner .btn-reply { min-height:36px; padding:6px 12px; background:transparent; color:var(--paper); border:1px solid color-mix(in srgb, var(--paper) 55%, transparent); }
+  @media (max-width:700px) {
+    header.top { flex-wrap:wrap; gap:10px 16px; padding:12px 0; }
+    header nav { display:flex; flex-wrap:wrap; gap:10px 14px; }
+    .hero { min-height:58vh; }
+    .hero-inner { padding:40px 0 36px; }
+    .services, .area, .contact, .work { padding:44px 0; }
+    .gallery img { height:200px; }
+  }
+</style>
+</head>
+<body>
+  <div class="preview-banner"><div class="wrap"><span>Cette page est gratuite — et elle est à vous</span><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Kustom%20%C3%89lectrique%20inc.">Écrire à Patrick — un oui ou un non suffit</a></div></div>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">Kustom Électrique inc.</div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#work">Images</a>
+        <a href="#area">Secteur</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="tel" href="tel:4502308348">(450) 230-8348</a>
+    </header>
+  </div>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="eyebrow">Électricité · Drummondville, Québec</p>
+        <h1>Des travaux électriques sûrs et clairs, à Drummondville.</h1>
+        <p class="lede">Kustom Électrique inc. sert la clientèle de Drummondville. Voici un aperçu gratuit d'une petite page claire pour l'entreprise.</p>
+        <a class="btn" href="#contact">Demander un électricien</a>
+      </div>
+    </div>
+  </section>
+  <div class="bar"><div class="wrap">Au service de Drummondville et des alentours</div></div>
+  <section class="services" id="services"><div class="wrap"><h2>Services</h2><div class="grid"><article><h3>Panneaux et disjoncteurs</h3><p>Inspection, remplacement et les mises à niveau dont une maison a vraiment besoin.</p></article><article><h3>Interrupteurs, prises et éclairage</h3><p>Les installations de tous les jours et les réparations qu'on remet à plus tard.</p></article><article><h3>Dépannage</h3><p>Disjoncteurs qui sautent et pièces sans courant.</p></article><article><h3>Installations</h3><p>Ventilateurs, circuits dédiés et luminaires.</p></article></div></div></section>
+  <section class="work" id="work"><div class="wrap"><h2>Le genre d'endroit que ce travail concerne</h2><div class="gallery"><figure><img src="../../images/electrician/panel-work.jpg" alt="Inspection et service de panneau" width="1200" height="800"><figcaption>Inspection et service de panneau</figcaption></figure><figure><img src="../../images/electrician/breaker-panel.jpg" alt="Disjoncteurs et filage" width="1200" height="800"><figcaption>Disjoncteurs et filage</figcaption></figure><figure><img src="../../images/shared/suburban-home.jpg" alt="Travaux résidentiels du secteur" width="1200" height="800"><figcaption>Travaux résidentiels du secteur</figcaption></figure></div></div></section>
+  <section class="area" id="area"><div class="wrap"><h2>Secteur</h2><p>Kustom Électrique inc. est établi à Drummondville. Cet aperçu s'adresse aux gens du secteur. Si vous couvrez déjà plus large, on peut l'ajouter à la page.</p></div></section>
+  <section class="contact" id="contact"><div class="wrap"><h2>Pour nous joindre</h2><p class='line'><span>Téléphone</span> <a class="tel" href="tel:4502308348">(450) 230-8348</a></p><p class='line'><span>Courriel</span> <a href='mailto:info@kustomelectrique.com'>info@kustomelectrique.com</a></p><p class='line'><span>Secteur</span> Drummondville et les alentours</p></div></section>
+  <footer><div class="wrap"><div class="preview-note"><p>Cette petite page a été préparée pour Kustom Électrique inc. par Patrick Lemieux. Elle est gratuite, et elle est à vous. Si elle vous va, écrivez-moi ; sinon, un non suffit.</p><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=Au%20sujet%20de%20l%27aper%C3%A7u%20pour%20Kustom%20%C3%89lectrique%20inc.">Écrire à Patrick — un oui ou un non suffit</a></div><p>© Kustom Électrique inc.. Les photos viennent de Pixabay (licence libre) et servent de substituts : ce ne sont pas des photos des chantiers ou du commerce lui-même.</p></div></footer>
+</body>
+</html>

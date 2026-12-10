@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver Star Automotive - German automotive repair in Dothan, AL</title>
+<meta name="description" content="A free simple page for Silver Star Automotive in Dothan, AL. It&#x27;s yours.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root { --ink:#161410; --paper:#f4efe7; --accent:#2c3d4f; --muted:color-mix(in srgb, var(--ink) 62%, var(--paper)); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; color:var(--ink); background:var(--paper); line-height:1.55; }
+  img { max-width:100%; height:auto; display:block; }
+  a { color:var(--accent); }
+  .wrap { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
+  header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 92%, white); border-bottom:1px solid color-mix(in srgb, var(--ink) 10%, transparent); backdrop-filter:blur(8px); }
+  .brand { font-weight:700; letter-spacing:0.01em; font-size:1.05rem; }
+  header nav { display:flex; gap:18px; font-size:0.92rem; }
+  header nav a { color:var(--ink); text-decoration:none; }
+  header .tel { text-decoration:none; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .hero { min-height:72vh; background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 28%, transparent), color-mix(in srgb, var(--ink) 55%, transparent)), url("../../images/shared/suburban-home.jpg") center/cover no-repeat; color:white; display:flex; align-items:flex-end; }
+  .hero-inner { padding:64px 0 56px; max-width:38rem; }
+  .eyebrow { text-transform:uppercase; letter-spacing:0.16em; font-size:0.72rem; font-family:"Avenir Next","Segoe UI",sans-serif; margin:0 0 12px; }
+  h1 { font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.08; margin:0 0 16px; font-weight:600; }
+  .lede { font-size:1.12rem; max-width:36rem; }
+  .btn { display:inline-block; margin-top:22px; background:var(--accent); color:white; text-decoration:none; padding:12px 18px; border-radius:2px; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; }
+  .bar { background:var(--ink); color:var(--paper); padding:14px 0; font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.92rem; letter-spacing:0.04em; }
+  h2 { font-size:clamp(1.6rem, 3vw, 2.2rem); margin:0 0 18px; }
+  .services, .area, .contact, .work { padding:64px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px; }
+  .grid article { background:white; padding:20px 18px; border-radius:4px; border:1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+  .grid h3 { margin:0 0 8px; font-size:1.15rem; }
+  .grid p { margin:0; color:var(--muted); }
+  .work { background:color-mix(in srgb, var(--paper) 70%, white); }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  .gallery figure { margin:0; background:white; }
+  .gallery img { width:100%; height:240px; object-fit:cover; }
+  .gallery figcaption { padding:10px 12px; font-size:0.9rem; color:var(--muted); }
+  .contact .line { margin:0 0 10px; font-size:1.05rem; }
+  .contact .line span { display:inline-block; min-width:5.5rem; color:var(--muted); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; }
+  footer { border-top:1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding:28px 0 48px; font-size:0.88rem; color:var(--muted); }
+  .preview-note { background:color-mix(in srgb, var(--accent) 12%, var(--paper)); border-left:3px solid var(--accent); padding:12px 14px; margin:0 0 18px; }
+  .preview-banner { background:var(--ink); color:var(--paper); font-family:"Avenir Next","Segoe UI",sans-serif; font-size:0.85rem; padding:9px 0; }
+  .preview-banner .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .btn { min-height:44px; padding:14px 20px; display:inline-flex; align-items:center; }
+  header .tel { min-height:44px; display:inline-flex; align-items:center; }
+  .btn-reply { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:2px; text-decoration:none; background:var(--accent); color:#fff; font-family:"Avenir Next","Segoe UI",sans-serif; letter-spacing:0.03em; font-size:0.92rem; }
+  .preview-note .btn-reply { margin-top:12px; }
+  .preview-banner .btn-reply { min-height:36px; padding:6px 12px; background:transparent; color:var(--paper); border:1px solid color-mix(in srgb, var(--paper) 55%, transparent); }
+  @media (max-width:700px) {
+    header.top { flex-wrap:wrap; gap:10px 16px; padding:12px 0; }
+    header nav { display:flex; flex-wrap:wrap; gap:10px 14px; }
+    .hero { min-height:58vh; }
+    .hero-inner { padding:40px 0 36px; }
+    .services, .area, .contact, .work { padding:44px 0; }
+    .gallery img { height:200px; }
+  }
+</style>
+</head>
+<body>
+  <div class="preview-banner"><div class="wrap"><span>This page is free — and it's yours</span><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=About%20the%20preview%20for%20Silver%20Star%20Automotive">Reply to Patrick — a yes or no is enough</a></div></div>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">Silver Star Automotive</div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#area">Area</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="tel" href="tel:3344463044">(334) 446-3044</a>
+    </header>
+  </div>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="eyebrow">German automotive repair · Dothan, AL</p>
+        <h1>Straightforward auto work in Dothan, AL.</h1>
+        <p class="lede">Silver Star Automotive serves customers in Dothan, AL. This is a free preview of a simple, clear page for the business.</p>
+        <a class="btn" href="#contact">Ask about your vehicle</a>
+      </div>
+    </div>
+  </section>
+  <div class="bar"><div class="wrap">Serving Dothan, AL and nearby communities</div></div>
+  <section class="services" id="services"><div class="wrap"><h2>Services</h2><div class="grid"><article><h3>German vehicle repair</h3><p>Repairs for the cars you already know the shop for.</p></article><article><h3>Maintenance</h3><p>Oil, brakes and the regular checks that prevent big bills.</p></article><article><h3>Tires</h3><p>Tire repair and maintenance.</p></article><article><h3>Local</h3><p>Family-owned service for people in and around Dothan.</p></article></div></div></section>
+  <section class="work" id="work"><div class="wrap"><h2>The kind of place this work is for</h2><div class="gallery"><figure><img src="../../images/shared/suburban-home.jpg" alt="Vehicles and households in the area" width="1200" height="800"><figcaption>Vehicles and households in the area</figcaption></figure></div></div></section>
+  <section class="area" id="area"><div class="wrap"><h2>Service area</h2><p>Silver Star Automotive is based around Dothan, AL. This preview is written for people nearby. If you already cover a wider area, that can be added on the page.</p><p>201 West Powell Street, Dothan, AL 36303</p></div></section>
+  <section class="contact" id="contact"><div class="wrap"><h2>Get in touch</h2><p class='line'><span>Phone</span> <a class="tel" href="tel:3344463044">(334) 446-3044</a></p><p class='line'><span>Email</span> <a href='mailto:silverstardothan@gmail.com'>silverstardothan@gmail.com</a></p><p class='line'><span>Address</span> 201 West Powell Street, Dothan, AL 36303</p><p class='line'><span>Area</span> Dothan, AL and nearby communities</p></div></section>
+  <footer><div class="wrap"><div class="preview-note"><p>This simple page was prepared for Silver Star Automotive by Patrick Lemieux. It's free, and it's yours. If you want it, write back; if not, just say no — that is enough.</p><a class="btn-reply" href="mailto:ahat4pat@gmail.com?subject=About%20the%20preview%20for%20Silver%20Star%20Automotive">Reply to Patrick — a yes or no is enough</a></div><p>© Silver Star Automotive. Photographs are from Pixabay (free license) and are placeholders, not photographs of this company's own jobs.</p></div></footer>
+</body>
+</html>
