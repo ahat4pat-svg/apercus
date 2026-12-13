@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Joyeux Noël! Ta carte cadeau de cours de guitare</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,700;1,500&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- PARAMÈTRES D'URL : ?prenom=Léo&de=Maman%20et%20Papa&chanson=Wonderwall
+     Sans paramètres, la carte reste jolie et neutre.
+     LIEN DU FORMULAIRE À COLLER : voir FORM_URL dans build.py (puis relancer build.py --form URL). -->
+<style>
+
+:root{--vert:#123d2e;--vert2:#1d5a43;--rouge:#b3262d;--or:#e8b04a;--creme:#fff7e8;--encre:#1b2a22}
+*{box-sizing:border-box}
+
+html{background:var(--vert)}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--encre);background:radial-gradient(1200px 600px at 50% -10%,#2c7a5b 0%,var(--vert) 60%,#0b2a20 100%);min-height:100vh;overflow-x:hidden}
+.neige{position:fixed;inset:0;pointer-events:none;z-index:0}
+.neige i{position:absolute;top:-10px;color:#fff;opacity:.85;animation:chute linear infinite;font-style:normal}
+@keyframes chute{to{transform:translateY(110vh) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.neige{display:none}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 40px}
+.haut{text-align:center;color:var(--creme)}
+.etoile{font-size:34px;color:var(--or);letter-spacing:.3em}
+.sur{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--or);font-weight:800;margin:6px 0 10px}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;font-size:clamp(30px,8.6vw,46px);line-height:1.08;margin:0 0 8px}
+h1 em{color:var(--or);font-style:italic}
+.de{font-size:16px;opacity:.92;margin:0 0 4px}
+.carte{margin-top:22px;background:var(--creme);border-radius:22px;padding:22px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;border:3px solid var(--or)}
+.ruban{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--rouge);color:#fff;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.3);white-space:nowrap}
+.carte h2{font-family:Spectral,Georgia,serif;font-size:23px;margin:10px 0 12px;color:var(--vert)}
+ul.inclus{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.inclus li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.35}
+ul.inclus b{display:block;font-size:17px;color:var(--vert)}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--vert);color:var(--or);display:grid;place-items:center;font-size:21px}
+.chanson{margin-top:14px;background:#fff;border:2px dashed var(--rouge);border-radius:14px;padding:12px 14px;text-align:center}
+.chanson small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rouge);font-weight:800}
+.chanson strong{font-family:Spectral,Georgia,serif;font-size:24px;color:var(--vert)}
+.btns{display:grid;gap:10px;margin-top:18px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;padding:15px 16px;border-radius:14px;min-height:50px}
+.btn.v{background:var(--vert);color:#fff}
+.btn.r{background:var(--rouge);color:#fff}
+.qrs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.qrs figure{margin:0;text-align:center;background:#fff;border-radius:14px;padding:10px 8px 8px;border:1px solid #e6d9bd}
+.qrs img{width:100%;max-width:150px;height:auto;display:block;margin:0 auto;image-rendering:pixelated}
+.qrs figcaption{font-size:13px;font-weight:700;color:var(--vert);margin-top:6px;line-height:1.2}
+.petit{font-size:13px;line-height:1.45;color:#4a5b52;margin:16px 2px 0}
+.signe{text-align:center;margin-top:22px;color:var(--creme);font-family:Spectral,Georgia,serif;font-style:italic;font-size:19px;line-height:1.35}
+.signe small{display:block;font-family:Manrope,sans-serif;font-style:normal;font-size:13px;opacity:.85;margin-top:6px}
+</style></head>
+<body>
+<div class="neige" aria-hidden="true" id="neige"></div>
+<main>
+  <section class="haut">
+    <div class="etoile" aria-hidden="true">✦ ✧ ✦</div>
+    <p class="sur">Une carte cadeau pour toi</p>
+    <h1 id="titre">Joyeux Noël, tu seras mon <em>nouvel élève</em> cette année!</h1>
+    <p class="de" id="de" hidden></p>
+  </section>
+
+  <section class="carte">
+    <div class="ruban">Cadeau de Noël · cours de guitare</div>
+    <h2>Dans ton cadeau</h2>
+    <ul class="inclus">
+      <li><span class="ico" aria-hidden="true">🎸</span><span><b>10 cours d'une heure avec Patrick Lemieux</b>Session d'hiver 2027. Guitariste et membre fondateur de Kaïn, prof de musique formé à l'université en enseignement.</span></li>
+      <li><span class="ico" aria-hidden="true">🏘️</span><span><b>Le Village de Pat</b>Ton coin musical en ligne : cinéma, bibliothèque, calendrier de cours. Il est à toi dès aujourd'hui.</span></li>
+      <li><span class="ico" aria-hidden="true">🎵</span><span><b>Une chanson débloquée pour toi</b>Les paroles et les accords, prêts à jouer dans ton village.</span></li>
+    </ul>
+    <div class="chanson"><small id="chanson-label">Ta chanson débloquée</small><strong id="chanson">Choisie avec Patrick</strong></div>
+
+    <div class="btns">
+      <a class="btn v" href="https://ahat4pat-svg.github.io/pats-guitar-town/" id="b-village">Entrer dans le Village de Pat</a>
+      <a class="btn r" href="mailto:ahat4pat@gmail.com?subject=Cadeau%20de%20No%C3%ABl%20%3A%20cours%20de%20guitare" id="b-form">Réserver mes cours (écrire à Patrick)</a>
+    </div>
+
+    <div class="qrs">
+      <figure><img src="qr-village.png" alt="Code QR du Village de Pat" width="150" height="150"><figcaption>Scanne pour entrer dans le village</figcaption></figure>
+      <figure><img src="qr-formulaire.png" alt="Code QR pour réserver les cours" width="150" height="150"><figcaption>Scanne pour réserver tes cours</figcaption></figure>
+    </div>
+    <p class="petit">Pour réserver, une seule étape : remplis le formulaire (ou écris à Patrick). C'est Patrick lui-même qui te répond et qui s'entend avec toi sur l'horaire. Cours en personne ou en ligne, à ton rythme.</p>
+  </section>
+
+  <p class="signe">Hâte de jouer avec toi!<br>— Patrick<small>Patrick Lemieux · Trois-Rivières · ahat4pat@gmail.com</small></p>
+</main>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search), prenom=(p.get('prenom')||'').trim().slice(0,40),
+      de=(p.get('de')||'').trim().slice(0,60), chanson=(p.get('chanson')||'').trim().slice(0,80);
+  if(prenom){document.getElementById('titre').innerHTML='Joyeux Noël, <em></em>, tu seras mon nouvel élève cette année!';
+    document.querySelector('#titre em').textContent=prenom;
+    document.title='Joyeux Noël '+prenom+'! Ta carte cadeau de cours de guitare';}
+  if(de){var d=document.getElementById('de');d.hidden=false;d.textContent='De la part de '+de;}
+  if(chanson){document.getElementById('chanson').textContent=chanson;}
+  var n=document.getElementById('neige'),f=['❄','❅','❆'];
+  for(var i=0;i<22;i++){var s=document.createElement('i');s.textContent=f[i%3];
+    s.style.left=(i*4.6+Math.random()*3)+'%';s.style.fontSize=(10+Math.random()*14)+'px';
+    s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';n.appendChild(s);}
+})();
+</script>
+</body></html>
