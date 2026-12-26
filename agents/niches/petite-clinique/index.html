@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Petite Clinique — assistante IA pour cliniques · démo · AHat4Pat</title>
+<meta name="description" content="Démo interactive : Petite Clinique comble les annulations avec la liste d'attente, gère l'agenda des praticiens, envoie les rappels anti-absence et accueille les nouveaux patients.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+
+:root{--ink:#1b1b3a;--bg:#fff7e8;--accent:#ffc93c;--accent2:#ff5a5f;--soft:#ffe9a8;--tint:#fff;--muted:#5d5d7a;--ok:#12a150;--warn:#e8590c;--danger:#d7263d;--card:#fff;--shadow:4px 4px 0 var(--ink);--radius:22px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next Rounded","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45;background-image:radial-gradient(circle at 20px 20px,rgba(27,27,58,.07) 2px,transparent 2px);background-size:34px 34px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ink)}
+.wrap{width:min(1080px,calc(100% - 24px));margin-inline:auto;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.ribbon{background:var(--ink);color:#fff;font-size:.8rem;padding:7px 12px;text-align:center}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0 4px;font-weight:800}
+.brand{display:flex;align-items:center;gap:8px;font-size:1.05rem}
+.brand .logo{width:38px;height:38px;border-radius:12px;border:3px solid var(--ink);background:var(--accent);display:grid;place-items:center;font-size:1.3rem;box-shadow:2px 2px 0 var(--ink)}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pillbtn,.tag{font-size:.78rem;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:5px 11px;background:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.tag{background:var(--accent)}
+.hero{display:grid;gap:14px;padding:8px 0 6px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:1.35fr .9fr}}
+.kicker{display:inline-block;font-weight:900;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;background:var(--soft);border:2px solid var(--ink);border-radius:99px;padding:3px 10px;margin:6px 0}
+.hero h1{font-size:clamp(1.9rem,6.5vw,3.2rem);line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}
+.hero h1 mark{background:var(--accent);padding:0 .15em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.sub{font-size:1.08rem;font-weight:700;margin:0 0 12px;max-width:36rem}
+.promises{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.promises span{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:5px 11px;font-weight:800;font-size:.85rem;box-shadow:2px 2px 0 var(--ink)}
+.mascot-card{background:var(--card);border:3px solid var(--ink);border-radius:26px;box-shadow:var(--shadow);padding:14px;display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}
+.mascot{width:120px;height:140px}
+.mascot svg{width:100%;height:100%;overflow:visible}
+.m-body{animation:bob 2.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.m-eye{animation:blink 4.2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.m-arm{transform-origin:50% 10%;transform-box:fill-box;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-18deg)}}
+.speech{background:var(--soft);border:2px solid var(--ink);border-radius:16px;padding:9px 11px;font-weight:700;font-size:.92rem;position:relative}
+.speech b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.section-title{margin:22px 0 4px;font-size:1.45rem}
+.lead{margin:0 0 10px;color:var(--muted);font-weight:600}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+@media(min-width:760px){.actions{grid-template-columns:repeat(3,1fr)}}
+.act{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:11px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;min-height:74px}
+.act:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.act:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.act .ic{flex:none;width:42px;height:42px;border-radius:13px;border:2px solid var(--ink);display:grid;place-items:center;font-size:1.4rem;background:var(--soft)}
+.act b{display:block;font-size:.95rem;line-height:1.2}
+.act small{display:block;color:var(--muted);font-weight:600;font-size:.78rem;margin-top:2px}
+.act.hot .ic{background:#ffd6d8}
+.workspace{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){.workspace{grid-template-columns:1.05fr .95fr;align-items:start}}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel>.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:9px 13px;font-weight:800;font-size:.92rem}
+.led{font-size:.74rem;font-weight:700;color:#b9f6c8}
+.modes{display:flex;gap:6px;padding:10px 12px 0}
+.mode{flex:1;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:7px;font-weight:800;font-size:.85rem}
+.mode[aria-pressed=true]{background:var(--accent)}
+.msgs{height:min(56vh,500px);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(#fff,var(--tint))}
+.m{max-width:88%;padding:9px 12px;border:2px solid var(--ink);border-radius:16px;font-size:.93rem;white-space:pre-wrap;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.m.bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:5px}
+.m.user{align-self:flex-end;background:#fff;border-bottom-right-radius:5px}
+.m.sys{align-self:center;background:transparent;border-style:dashed;color:var(--muted);font-size:.8rem;font-weight:700}
+.m .who{display:block;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin-bottom:2px}
+.m .card-in{margin-top:7px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font-size:.86rem}
+.m .card-in b{display:block}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin:0 1px;animation:tp 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-4px);opacity:.5}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:2px dashed rgba(27,27,58,.18)}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:6px 11px;font-weight:800;font-size:.82rem;min-height:36px}
+.chip:hover{background:var(--soft)}
+.chip.primary{background:var(--accent)}
+.composer{display:flex;gap:8px;padding:10px 12px 12px}
+.composer input{flex:1;min-width:0;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.composer button,.btn{border:3px solid var(--ink);background:var(--accent);border-radius:14px;padding:9px 14px;font-weight:900;box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:#fff}
+.btn.small{padding:5px 10px;font-size:.8rem;border-width:2px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.danger{background:#ffd6d8}
+.tabs{display:flex;gap:6px;padding:10px 10px 0;overflow-x:auto}
+.tab{flex:none;border:2px solid var(--ink);background:#fff;border-radius:12px 12px 0 0;padding:7px 11px;font-weight:800;font-size:.84rem}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tabpane{padding:12px;min-height:420px}
+.tabpane[hidden]{display:none}
+.activity{margin:0 12px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--bg)}
+.ahead{font-weight:900;font-size:.8rem;padding:6px 10px;border-bottom:2px solid var(--ink)}
+.abody{max-height:150px;overflow:auto;padding:6px 10px}
+.abody ol{margin:0;padding-left:1.2rem;font-size:.8rem;font-weight:600}
+.abody li{margin:2px 0}
+.abody li time{color:var(--muted);font-weight:700;margin-right:4px}
+.aidle{margin:2px 0;color:var(--muted);font-size:.8rem;font-weight:600}
+.agenda-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.agenda-head h3{margin:0;font-size:1.05rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:.74rem;font-weight:800}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:4px;vertical-align:-2px;margin-right:3px}
+.board{overflow-x:auto;border:2px solid var(--ink);border-radius:14px}
+.board table{border-collapse:collapse;width:100%;min-width:520px;font-size:.78rem}
+.board th,.board td{border:1px solid rgba(27,27,58,.25);padding:3px;vertical-align:top;height:46px}
+.board th{background:var(--soft);font-weight:900;padding:6px 4px;text-align:center}
+.board th small{display:block;font-weight:700;color:var(--muted)}
+.board td.hr{font-weight:800;text-align:right;padding-right:5px;white-space:nowrap;background:#fafafa;width:48px;height:auto}
+.slot{border:2px solid var(--ink);border-radius:8px;padding:3px 5px;font-weight:700;line-height:1.2;margin:1px 0;animation:pop .25s}
+.slot small{display:block;font-weight:600;opacity:.8}
+.slot.s-urgent{background:#ffc9c9}
+.slot.s-job{background:#cfe8ff}
+.slot.s-plan{background:#d8f5d0}
+.slot.s-maint{background:#fff0bd}
+.slot.s-new{outline:3px solid var(--accent2);outline-offset:1px}
+.slot.s-cancel{background:#eee;text-decoration:line-through;opacity:.7}
+.slot.s-block{background:repeating-linear-gradient(45deg,#eee,#eee 4px,#ddd 4px,#ddd 8px);color:var(--muted)}
+.list{display:grid;gap:8px}
+.item{border:2px solid var(--ink);border-radius:14px;padding:9px 11px;background:#fff;display:grid;gap:4px}
+.item.flash{animation:flash 1.2s}
+@keyframes flash{0%{background:var(--soft)}100%{background:#fff}}
+.item .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.item b{font-size:.93rem}
+.item p{margin:0;font-size:.84rem;color:var(--muted);font-weight:600}
+.item .btns{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:.7rem;font-weight:900;border:2px solid var(--ink);border-radius:99px;padding:1px 8px;background:#fff;white-space:nowrap}
+.badge.urgent{background:#ffc9c9}.badge.ok{background:#c9f2d4}.badge.wait{background:#fff0bd}.badge.info{background:#cfe8ff}.badge.demo{background:#eee}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border:2px solid var(--ink);border-radius:14px;padding:8px;background:var(--soft);text-align:center}
+.stat .v{font-size:1.5rem;font-weight:900;line-height:1.1}
+.stat .l{font-size:.74rem;font-weight:800}
+.phone{width:min(300px,100%);margin:6px auto;border:4px solid var(--ink);border-radius:30px;padding:12px 10px;background:#f3f4f8;box-shadow:var(--shadow)}
+.phone .notch{width:70px;height:8px;border-radius:9px;background:var(--ink);margin:0 auto 8px}
+.sms{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px;font-size:.84rem;margin:6px 0}
+.sms .from{font-weight:900;font-size:.72rem;color:var(--muted)}
+.sms.me{background:#d6f5c9;margin-left:30px}
+.sms .btns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.phone-empty{color:var(--muted);font-size:.82rem;text-align:center;font-weight:700;padding:18px 4px}
+.svc{display:grid;gap:10px}
+@media(min-width:760px){.svc{grid-template-columns:repeat(3,1fr)}}
+.svc article{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:13px;box-shadow:var(--shadow)}
+.svc .ic{font-size:1.8rem}
+.svc h3{margin:4px 0 6px;font-size:1.05rem}
+.svc p{margin:0;font-size:.9rem}
+.svc ul{margin:6px 0 0;padding-left:1.1rem;font-size:.86rem}
+.timeline{display:grid;gap:8px;counter-reset:j}
+@media(min-width:760px){.timeline{grid-template-columns:repeat(4,1fr)}}
+.timeline div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:11px;box-shadow:3px 3px 0 var(--ink)}
+.timeline b{display:block}
+.timeline small{color:var(--muted);font-weight:700}
+.real{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);font-size:.9rem}
+.real h3{margin:0 0 6px}.real ul{margin:0;padding-left:1.1rem}
+.cta{position:sticky;bottom:10px;z-index:5;margin:18px 0 16px;background:var(--ink);color:#fff;border-radius:20px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cta span{font-weight:800;font-size:.92rem}
+.cta button{background:var(--accent);color:var(--ink);border:0;border-radius:99px;padding:10px 16px;font-weight:900;white-space:nowrap}
+footer{padding:6px 0 40px;font-size:.8rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:9px 14px;border-radius:99px;font-weight:800;font-size:.86rem;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.formgrid{display:grid;gap:6px}
+.formgrid label{font-weight:800;font-size:.8rem}
+.formgrid input,.formgrid select{border:2px solid var(--ink);border-radius:10px;padding:7px 9px;width:100%;background:#fff}
+.stars{color:#f5a400;letter-spacing:2px}
+button,.chip,.act,.tab,.mode{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.12)}
+@media(max-width:560px){.msgs{height:min(52vh,440px);min-height:240px}.mascot-card{grid-template-columns:90px 1fr}.mascot{width:90px;height:110px}.cta{bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--ink:#12343b;--bg:#f2faf7;--accent:#7fd8c6;--accent2:#e07a5f;--soft:#dcf3ec;--tint:#f8fdfb}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;margin-top:10px}
+@media(min-width:700px){.tools{grid-template-columns:repeat(6,1fr)}}
+.tool{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;font-weight:800;background:none;border:0;padding:0;color:var(--ink)}
+.tool .bubble{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:1.4rem;background:#fff;box-shadow:2px 2px 0 var(--ink);transition:transform .2s,background .2s;position:relative}
+.tool.fire .bubble{transform:scale(1.2) rotate(-6deg);background:var(--accent)}
+.tool.done .bubble::after{content:"✓";position:absolute;right:-6px;bottom:-6px;background:var(--ok);color:#fff;border:2px solid var(--ink);border-radius:50%;width:20px;height:20px;font-size:.75rem;display:grid;place-items:center}
+.stage{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:10px 10px 12px;margin-top:12px}
+.stage .st-h{font-weight:900;font-size:.82rem;text-align:center}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hero-actions button,.hero-actions a{border:3px solid var(--ink);border-radius:99px;padding:9px 15px;font-weight:900;text-decoration:none;box-shadow:3px 3px 0 var(--ink);background:var(--accent);color:var(--ink)}
+.hero-actions a.alt,.hero-actions button.alt{background:#fff}
+</style>
+</head>
+<body>
+<div class="ribbon">Démo interactive · Clinique du Parc (commerce fictif) · données d'exemple · rien n'est branché à de vrais comptes · AHat4Pat</div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo">🦷</span><span>Petite Clinique <small style="font-weight:700;color:var(--muted)">· Clinique du Parc</small></span></div>
+    <div class="ctrls">
+      <a class="pillbtn" href="../">← Toutes les démos</a>
+      <button type="button" class="pillbtn" id="reset">↺ Recommencer</button>
+      <span class="tag">Essai gratuit 7 jours</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="kicker">Dentaire · hygiène · physio · ostéo · chiro</span>
+      <h1>Une annulation de dernière minute ? <mark>Petite Clinique la recomble</mark> avec votre liste d'attente.</h1>
+      <p class="sub">Chaque place vide, c'est un rendez-vous perdu. Pendant que la secrétaire est au comptoir et que les praticiens sont avec leurs patients, Petite Clinique répond, rappelle, et offre les places libérées aux patients qui attendent.</p>
+      <div class="promises"><span>⚡ Livré en 24 h</span><span>🎯 Premier problème réglé en 7 jours</span><span>🤝 Sans engagement</span></div>
+      <div class="hero-actions"><button type="button" data-cta>Voir l'essai 7 jours</button><a class="alt" href="#essayer">Essayer la démo 👇</a></div>
+    </div>
+    <div>
+      <div class="mascot-card">
+        <div class="mascot"><svg viewBox="0 0 64 80" role="img" aria-label="Mascotte"><ellipse cx="32" cy="76" rx="18" ry="3" fill="rgba(27,27,58,.2)"/><g class="m-body"><rect x="22" y="68" width="8" height="7" rx="3" fill="#1b1b3a"/><rect x="34" y="68" width="8" height="7" rx="3" fill="#1b1b3a"/><rect x="12" y="52" width="8" height="16" rx="4" fill="#f3c9a3" stroke="#1b1b3a" stroke-width="2.2"/><g class="m-arm"><rect x="44" y="44" width="8" height="17" rx="4" fill="#f3c9a3" stroke="#1b1b3a" stroke-width="2.2" transform="rotate(-20 48 52)"/></g><path d="M12 30 Q32 14 52 30 Q50 40 46 40 L18 40 Q14 40 12 30Z" fill="#5b3a29" stroke="#1b1b3a" stroke-width="2.5"/><rect x="18" y="48" width="28" height="23" rx="6" fill="#ffffff" stroke="#1b1b3a" stroke-width="2.5"/><path d="M26 48 L32 56 L38 48" fill="#dff5f1" stroke="#1b1b3a" stroke-width="2"/><path d="M32 58 v8 M28 62 h8" stroke="#0f8a7a" stroke-width="3" stroke-linecap="round"/><path d="M22 44 Q32 52 42 44" fill="none" stroke="#1b1b3a" stroke-width="2"/><circle cx="22" cy="45" r="2.5" fill="#c0c6cf" stroke="#1b1b3a" stroke-width="1.5"/><circle cx="42" cy="45" r="2.5" fill="#c0c6cf" stroke="#1b1b3a" stroke-width="1.5"/><circle cx="32" cy="36" r="15" fill="#f3c9a3" stroke="#1b1b3a" stroke-width="2.5"/><g class="m-eye"><circle cx="26.5" cy="36" r="2.2" fill="#1b1b3a"/></g><g class="m-eye"><circle cx="37.5" cy="36" r="2.2" fill="#1b1b3a"/></g><circle cx="23" cy="41" r="2" fill="#ff8a8a" opacity=".6"/><circle cx="41" cy="41" r="2" fill="#ff8a8a" opacity=".6"/><path d="M27 42 q5 4 10 0" fill="none" stroke="#1b1b3a" stroke-width="2" stroke-linecap="round"/></g></svg></div>
+        <div class="speech"><b>Petite Clinique</b>Bonjour ! Une place se libère ? Je l'offre tout de suite à la liste d'attente. Et je rappelle vos patients la veille pour éviter les oublis. 🌿</div>
+      </div>
+      <div class="stage"><div class="st-h">Les outils de Petite Clinique · touche pour voir</div><div class="tools" id="tools"></div></div>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="essayer">Essayez Petite Clinique en un toucher</h2>
+  <p class="lead">Chaque bouton lance un vrai scénario de clinique. Regardez le clavardage, l'activité en direct et le tableau de la clinique à droite.</p>
+  <div class="actions" id="actions"></div>
+
+  <div class="workspace" id="console">
+    <div class="panel">
+      <div class="bar"><span>💬 Petite Clinique en direct</span><span class="led">● mode démo · réponses simulées</span></div>
+      <div class="modes" role="group" aria-label="Point de vue">
+        <button type="button" class="mode" data-mode="client" aria-pressed="true">👤 Je suis un client</button>
+        <button type="button" class="mode" data-mode="owner" aria-pressed="false">🩺 Je suis de la clinique</button>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="form" autocomplete="off">
+        <input id="input" type="text" enterkeyhint="send" placeholder="" aria-label="Votre message">
+        <button type="submit">Envoyer</button>
+      </form>
+      <div class="activity">
+        <div class="ahead">⚙️ Activité en direct : ce que fait Petite Clinique</div>
+        <div class="abody"><ol id="alog"></ol><p class="aidle" id="aidle">Rien pour l'instant. Touche un bouton et regarde ici.</p></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="bar"><span>🗓️ Tableau de la Clinique du Parc</span><span class="led">● tableau du commerce</span></div>
+      <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-tab="agenda" aria-selected="true">🗓️ Praticiens</button><button type="button" class="tab" role="tab" data-tab="attente" aria-selected="false">⏳ Liste d'attente</button><button type="button" class="tab" role="tab" data-tab="rappels" aria-selected="false">🔔 Rappels</button><button type="button" class="tab" role="tab" data-tab="nouveaux" aria-selected="false">🆕 Nouveaux patients</button></div>
+      <div class="tabpane" data-pane="agenda"><div class="agenda-head"><h3>Agenda · 3 jours</h3><div class="legend"><span><i style="background:#cfe8ff"></i>Soins</span><span><i style="background:#fff0bd"></i>Hygiène</span><span><i style="background:#eee;text-decoration:line-through"></i>Annulé</span><span><i style="background:#fff;outline:2px solid #e07a5f"></i>Nouveau / recomblé</span></div></div><div id="agenda"></div></div><div class="tabpane" data-pane="attente" hidden><div id="stats" class="stats"></div><h3 style="margin:0 0 8px;font-size:1rem">Liste d'attente</h3><div class="list" id="list-attente"></div><h3 style="margin:12px 0 8px;font-size:1rem">Annulations</h3><div class="list" id="list-annulations"></div><h3 style="margin:12px 0 4px;font-size:1rem">📱 Cellulaire des patients</h3><div class="phone"><div class="notch"></div><div id="phone-body" style="max-height:340px;overflow:auto"></div></div></div><div class="tabpane" data-pane="rappels" hidden><h3 style="margin:0 0 8px;font-size:1rem">Rappels des rendez-vous de demain</h3><div class="list" id="list-rappels"></div></div><div class="tabpane" data-pane="nouveaux" hidden><h3 style="margin:0 0 8px;font-size:1rem">Accueil des nouveaux patients</h3><div class="list" id="list-nouveaux"></div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="section-title">Ce que Petite Clinique fait pour une clinique</h2>
+    <p class="lead">Une assistante à l'accueil qui protège votre horaire et prend soin de vos patients.</p>
+    <div class="svc"><article><div class="ic">⏳</div><h3>Annulations recomblées</h3><p>La place libérée est offerte tout de suite à la liste d'attente.</p><ul><li>Selon le praticien et le service</li><li>Offre par texto aux patients compatibles</li><li>Premier « oui » = place confirmée</li><li>Agenda mis à jour</li></ul></article><article><div class="ic">🗓️</div><h3>Agenda des praticiens</h3><p>Dentiste, hygiéniste, physiothérapeute, ostéopathe : chacun sa colonne.</p><ul><li>Annulations barrées</li><li>Places recomblées en surbrillance</li><li>Premières visites identifiées</li></ul></article><article><div class="ic">🔔</div><h3>Rappels anti-absence</h3><p>Moins d'oublis, moins de trous dans l'horaire.</p><ul><li>Rappel 24 h avant</li><li>« C » pour confirmer, « A » pour annuler</li><li>Une annulation relance la liste d'attente</li></ul></article><article><div class="ic">🧾</div><h3>Reçus, tarifs, première visite</h3><p>Les questions fréquentes reçoivent une réponse claire.</p><ul><li>Comment obtenir un reçu d'assurance</li><li>Tarifs de base</li><li>Quoi apporter à la première visite</li></ul></article><article><div class="ic">🆕</div><h3>Accueil des nouveaux patients</h3><p>Le dossier est prêt avant l'arrivée.</p><ul><li>Service recherché</li><li>Coordonnées et assurance</li><li>Formulaire d'accueil envoyé</li><li>Rendez-vous placé</li></ul></article><article><div class="ic">🔒</div><h3>Discrète et prudente</h3><p>Elle reste dans son rôle d'accueil.</p><ul><li>Pas de conseil médical</li><li>Questions cliniques transmises à l'équipe</li><li>Renseignements des patients traités avec soin</li></ul></article></div>
+  </section>
+
+  <section id="essai">
+    <h2 class="section-title">🎁 L'essai gratuit de 7 jours</h2>
+    <p class="lead">On branche Petite Clinique sur une seule tâche qui vous coûte cher, et vous jugez sur le résultat.</p>
+    <div class="timeline">
+      <div><small>Jour 0</small><b>On choisit LA tâche</b>Le problème qui vous fait perdre le plus d'appels ou de temps : les places perdues après une annulation et les patients qui oublient leur rendez-vous.</div>
+      <div><small>En 24 h</small><b>Votre assistant est prêt</b>À vos couleurs, avec vos services, vos secteurs et vos règles. Sur votre cellulaire, là où vous êtes déjà.</div>
+      <div><small>Jours 1 à 6</small><b>Il travaille pour vrai</b>Vous voyez chaque demande traitée dans votre tableau, et on ajuste avec vous.</div>
+      <div><small>Jour 7</small><b>Vous décidez</b>Bilan chiffré avant/après. Vous gardez Petite Clinique ou vous arrêtez, sans engagement. Vos données restent à vous.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="real">
+      <h3>🔍 Ce qui est vrai dans cette démo, et ce qui ne l'est pas</h3>
+      <ul>
+        <li><b>Fonctionne ici :</b> les scénarios, le clavardage, l'agenda, les listes et les messages sont interactifs et se mettent à jour sous vos yeux, dans votre navigateur.</li>
+        <li><b>Données d'exemple :</b> Clinique du Parc, les clients, les adresses et les chiffres sont fictifs.</li>
+        <li><b>Pas branché :</b> aucun vrai texto, courriel ou avis n'est envoyé. Pendant l'essai, on branche vos vrais outils (agenda, textos, fiche Google) avec vous.</li>
+        <li><b>Rien n'est promis sans preuve :</b> on mesure ensemble ce que l'assistant récupère pendant les 7 jours.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cta"><span>Petite Clinique peut s'occuper de votre accueil dès cette semaine.</span><button type="button" data-cta>Essai gratuit 7 jours →</button></div>
+  <footer>AHat4Pat · Petite Clinique · Démo préparée pour les cliniques dentaires, de physiothérapie, d'ostéopathie et de chiropratique d'ici · Clinique du Parc est un commerce fictif. Aucun message n'est envoyé depuis cette page.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+
+(function(){
+"use strict";
+var N = null;
+var $ = function(id){ return document.getElementById(id); };
+var state = { mode: "client", flow: null, data: {}, seq: 1, agenda: [], lists: {}, counters: {}, phone: [] };
+var DAYS = null;
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function norm(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " "); }
+function now(){ var d = new Date(); return d.toLocaleTimeString("fr-CA", {hour:"2-digit", minute:"2-digit"}); }
+function toast(t){ var el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function(){ el.classList.remove("show"); }, 2200); }
+function uid(p){ return (p || "X") + "-" + (1000 + state.seq++); }
+
+/* ---------- activity log ---------- */
+var logCount = 0;
+function log(text, tool){
+  logCount++;
+  var ol = $("alog"); $("aidle").hidden = true;
+  var li = document.createElement("li");
+  li.innerHTML = "<time>" + esc(now()) + "</time>" + (tool ? "<b>" + esc(tool) + "</b> · " : "") + esc(text);
+  ol.appendChild(li);
+  ol.parentNode.scrollTop = ol.parentNode.scrollHeight;
+  if (tool) fireTool(tool);
+}
+function fireTool(tool){
+  var t = document.querySelector('.tool[data-tool="' + tool + '"]');
+  if (!t) return;
+  t.classList.add("fire");
+  setTimeout(function(){ t.classList.remove("fire"); t.classList.add("done"); setTimeout(function(){ t.classList.remove("done"); }, 2500); }, 450);
+}
+
+/* ---------- chat ---------- */
+function scrollMsgs(){ var m = $("msgs"); m.scrollTop = m.scrollHeight; }
+function addMsg(role, text, cardHtml, who){
+  var d = document.createElement("div");
+  d.className = "m " + role;
+  var html = "";
+  if (role !== "sys") html += '<span class="who">' + esc(who || (role === "bot" ? N.agent : (state.mode === "client" ? "Client" : "Propriétaire"))) + "</span>";
+  html += esc(text);
+  if (cardHtml) html += '<div class="card-in">' + cardHtml + "</div>";
+  d.innerHTML = html;
+  $("msgs").appendChild(d);
+  scrollMsgs();
+  return d;
+}
+function setChips(chips){
+  var c = $("chips"); c.innerHTML = "";
+  (chips || []).forEach(function(ch){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (ch.primary ? " primary" : "");
+    b.textContent = ch.label;
+    b.addEventListener("click", function(){ if (ch.fn) ch.fn(); else userSays(ch.say || ch.label, ch.label); });
+    c.appendChild(b);
+  });
+}
+function defaultChips(){ setChips(state.mode === "client" ? N.clientChips : N.ownerChips); }
+var busy = false, queue = [];
+function userSays(text, shown){
+  text = String(text || "").trim();
+  if (!text) return;
+  if (busy) { queue.push([text, shown]); return; }
+  addMsg("user", shown || text);
+  busy = true;
+  var t = document.createElement("div");
+  t.className = "m bot typing"; t.innerHTML = '<span class="who">' + esc(N.agent) + '</span><span></span><span></span><span></span>';
+  $("msgs").appendChild(t); scrollMsgs();
+  setTimeout(function(){
+    t.remove();
+    var res;
+    try { res = route(text) || {}; } catch (e) { console.error(e); res = { text: "Oups, j'ai eu un petit bogue. On reprend : choisis un bouton ci-dessous." }; }
+    if (res.text || res.card) addMsg("bot", res.text || "", res.card, res.who);
+    if (res.chips) setChips(res.chips); else defaultChips();
+    busy = false;
+    if (queue.length) { var q = queue.shift(); userSays(q[0], q[1]); }
+  }, 520);
+}
+function botPush(text, card, who){ addMsg("bot", text, card, who); }
+
+/* ---------- routing ---------- */
+function route(text){
+  var n = norm(text);
+  if (state.flow) {
+    var f = N.flows[state.flow];
+    if (f && f.answer) { var r = f.answer(text, n, api); if (r) return r; }
+  }
+  for (var i = 0; i < N.intents.length; i++) {
+    var it = N.intents[i];
+    if (it.mode && it.mode !== state.mode) continue;
+    if (it.re.test(n)) return typeof it.run === "function" ? it.run(text, n, api) : it.run;
+  }
+  return N.fallback(text, n, api, state.mode);
+}
+
+/* ---------- agenda ---------- */
+function addSlot(s){
+  s.id = s.id || uid("S");
+  s.isNew = true;
+  state.agenda.push(s);
+  renderAgenda();
+  return s;
+}
+function findFree(col, day, dur){
+  dur = dur || 1;
+  for (var h = 0; h < N.hours.length; h++) {
+    var ok = true;
+    for (var k = 0; k < dur; k++) {
+      var hh = h + k;
+      if (hh >= N.hours.length) { ok = false; break; }
+      var busyHere = state.agenda.some(function(s){ return s.col === col && s.day === day && s.kind !== "cancel" && hh >= s.h && hh < s.h + (s.dur || 1); });
+      if (busyHere) ok = false;
+    }
+    if (ok) return h;
+  }
+  return -1;
+}
+function renderAgenda(){
+  var cols = N.columns;
+  var html = "";
+  DAYS.forEach(function(day, di){
+    html += '<div class="board" style="margin-bottom:10px"><table><thead><tr><th>' + esc(day.short) + '<small>' + esc(day.date) + '</small></th>';
+    cols.forEach(function(c){ html += "<th>" + esc(c.name) + "<small>" + esc(c.sub || "") + "</small></th>"; });
+    html += "</tr></thead><tbody>";
+    N.hours.forEach(function(hr, hi){
+      html += '<tr><td class="hr">' + esc(hr) + "</td>";
+      cols.forEach(function(c, ci){
+        html += "<td>";
+        state.agenda.forEach(function(s){
+          if (s.day === di && s.col === ci && s.h === hi) {
+            html += '<div class="slot s-' + esc(s.kind) + (s.isNew ? " s-new" : "") + '" title="' + esc(s.title + (s.detail ? " — " + s.detail : "")) + '">' + esc(s.title) + (s.detail ? "<small>" + esc(s.detail) + "</small>" : "") + "</div>";
+          }
+        });
+        html += "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table></div>";
+  });
+  $("agenda").innerHTML = html;
+  var news = document.querySelectorAll("#agenda .s-new");
+  if (news.length && renderAgenda.scroll) news[news.length - 1].scrollIntoView({block: "nearest", inline: "nearest"});
+}
+function hourLabel(hi, half){ return N.hours[hi] + (half ? " h 30" : " h"); }
+
+/* ---------- lists (modules) ---------- */
+function renderList(id){
+  var box = $("list-" + id);
+  if (!box) return;
+  var items = state.lists[id] || [];
+  var def = N.lists[id];
+  if (!items.length) { box.innerHTML = '<p class="aidle">' + esc(def.empty || "Rien pour l'instant.") + "</p>"; }
+  else {
+    box.innerHTML = "";
+    items.forEach(function(it){
+      var d = document.createElement("div");
+      d.className = "item" + (it.flash ? " flash" : "");
+      it.flash = false;
+      d.innerHTML = def.render(it, api);
+      d.querySelectorAll("[data-act]").forEach(function(b){
+        b.addEventListener("click", function(){ def.action(b.getAttribute("data-act"), it, api); });
+      });
+      box.appendChild(d);
+    });
+  }
+  if (def.stats) renderStats();
+}
+function renderAllLists(){ Object.keys(N.lists).forEach(renderList); }
+function renderStats(){
+  var box = $("stats"); if (!box || !N.stats) return;
+  box.innerHTML = N.stats(api).map(function(s){ return '<div class="stat"><div class="v">' + esc(s.v) + '</div><div class="l">' + esc(s.l) + "</div></div>"; }).join("");
+}
+function pushItem(id, it){ it.flash = true; state.lists[id] = state.lists[id] || []; state.lists[id].unshift(it); renderList(id); }
+
+/* ---------- phone ---------- */
+function phonePush(m){
+  state.phone.push(m);
+  renderPhone();
+}
+function renderPhone(){
+  var p = $("phone-body"); if (!p) return;
+  if (!state.phone.length) { p.innerHTML = '<div class="phone-empty">' + esc(N.phoneEmpty || "Aucun message pour l'instant. Lance un scénario et regarde ici.") + "</div>"; return; }
+  p.innerHTML = "";
+  state.phone.forEach(function(m, i){
+    var d = document.createElement("div");
+    d.className = "sms" + (m.me ? " me" : "");
+    d.innerHTML = '<div class="from">' + esc(m.from) + "</div>" + esc(m.text);
+    if (m.buttons && !m.answered) {
+      var bb = document.createElement("div"); bb.className = "btns";
+      m.buttons.forEach(function(b){
+        var x = document.createElement("button"); x.type = "button"; x.className = "btn small" + (b.alt ? " alt" : ""); x.textContent = b.label;
+        x.addEventListener("click", function(){ m.answered = true; b.fn(api); renderPhone(); });
+        bb.appendChild(x);
+      });
+      d.appendChild(bb);
+    }
+    p.appendChild(d);
+  });
+  p.scrollTop = p.scrollHeight;
+}
+
+/* ---------- tabs & modes ---------- */
+function openTab(id){
+  document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.tab === id ? "true" : "false"); });
+  document.querySelectorAll(".tabpane").forEach(function(p){ p.hidden = p.dataset.pane !== id; });
+}
+function setMode(mode, silent){
+  state.mode = mode; state.flow = null; state.data = {};
+  document.querySelectorAll(".mode").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false"); });
+  $("input").placeholder = mode === "client" ? N.placeholderClient : N.placeholderOwner;
+  if (!silent) addMsg("sys", mode === "client" ? N.modeNoteClient : N.modeNoteOwner);
+  defaultChips();
+}
+function jump(id){ var c = $(id); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.scrollY - 10), behavior: "smooth" }); }
+
+var api = {
+  state: state, log: log, addSlot: addSlot, findFree: findFree, renderAgenda: renderAgenda, hourLabel: hourLabel,
+  pushItem: pushItem, renderList: renderList, renderAllLists: renderAllLists, phonePush: phonePush, renderPhone: renderPhone,
+  openTab: openTab, setMode: setMode, botPush: botPush, setChips: setChips, defaultChips: defaultChips, userSays: userSays,
+  toast: toast, uid: uid, esc: esc, norm: norm, jump: jump, get DAYS(){ return DAYS; },
+  startFlow: function(name){ state.flow = name; state.data = {}; },
+  endFlow: function(){ state.flow = null; state.data = {}; },
+  slotText: function(s){ return DAYS[s.day].long + " à " + N.hours[s.h] + " h"; }
+};
+
+/* ---------- init ---------- */
+function init(){
+  N = window.NICHE; DAYS = N.days;
+  state.agenda = JSON.parse(JSON.stringify(N.initialAgenda));
+  Object.keys(N.lists).forEach(function(k){ state.lists[k] = JSON.parse(JSON.stringify(N.lists[k].initial || [])); });
+  // tools
+  var tools = $("tools");
+  N.tools.forEach(function(t){
+    var b = document.createElement("button"); b.type = "button"; b.className = "tool"; b.dataset.tool = t.id;
+    b.innerHTML = '<span class="bw"><span class="bubble">' + t.icon + '</span></span><span>' + esc(t.label) + "</span>";
+    b.addEventListener("click", function(){ setMode(t.mode || "owner", true); userSays(t.say); jump("console"); });
+    tools.appendChild(b);
+  });
+  // actions
+  var acts = $("actions");
+  N.actions.forEach(function(a){
+    var b = document.createElement("button"); b.type = "button"; b.className = "act" + (a.hot ? " hot" : "");
+    b.innerHTML = '<span class="ic">' + a.icon + "</span><span><b>" + esc(a.label) + "</b><small>" + esc(a.desc) + "</small></span>";
+    b.addEventListener("click", function(){
+      if (a.mode) setMode(a.mode, true);
+      state.flow = null;
+      if (a.tab) openTab(a.tab);
+      userSays(a.say, a.label);
+      jump("console");
+    });
+    acts.appendChild(b);
+  });
+  document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click", function(){ openTab(t.dataset.tab); }); });
+  document.querySelectorAll(".mode").forEach(function(b){ b.addEventListener("click", function(){ setMode(b.dataset.mode); }); });
+  $("form").addEventListener("submit", function(e){ e.preventDefault(); var v = $("input").value; $("input").value = ""; userSays(v); });
+  $("reset").addEventListener("click", function(){
+    state.agenda = JSON.parse(JSON.stringify(N.initialAgenda)); state.seq = 1; state.phone = [];
+    Object.keys(N.lists).forEach(function(k){ state.lists[k] = JSON.parse(JSON.stringify(N.lists[k].initial || [])); });
+    if (N.onReset) N.onReset(api);
+    renderAgenda(); renderAllLists(); renderPhone(); $("msgs").innerHTML = ""; $("alog").innerHTML = ""; $("aidle").hidden = false;
+    setMode("client", true); greet(); toast("Démo remise à zéro");
+  });
+  document.querySelectorAll("[data-cta]").forEach(function(b){ b.addEventListener("click", function(){ jump("essai"); }); });
+  renderAgenda(); renderAllLists(); renderPhone();
+  setMode("client", true);
+  greet();
+  window.NICHE_API = api;
+}
+function greet(){
+  addMsg("bot", N.greeting);
+  defaultChips();
+}
+if (document.readyState !== "complete") window.addEventListener("load", init); else init();
+})();
+
+</script>
+<script>
+
+window.NICHE = (function(){
+var DAYS = [
+  {short:"Lun.", date:"4 janv.", long:"lundi 4 janvier"},
+  {short:"Mar.", date:"5 janv.", long:"mardi 5 janvier"},
+  {short:"Mer.", date:"6 janv.", long:"mercredi 6 janvier"}
+];
+var PRAT = [
+  {name:"🦷 Dre Côté", sub:"Dentiste", keys:["dent","nettoyage","carie","detartrage"]},
+  {name:"🦷 Marc B.", sub:"Hygiéniste", keys:["hygien"]},
+  {name:"🤸 Olivier G.", sub:"Physiothérapeute", keys:["physio","dos","genou","epaule"]},
+  {name:"🌿 Sophie T.", sub:"Ostéopathe", keys:["osteo"]}
+];
+function pratOf(n){ for (var i=0;i<PRAT.length;i++) if (PRAT[i].keys.some(function(k){ return n.indexOf(k)!==-1; })) return i; return -1; }
+function phoneOf(t){ var m = t.match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/); return m ? m[1] : ""; }
+
+var initialAgenda = [
+  {id:"A1", col:0, day:0, h:0, dur:1, kind:"job", title:"Examen", detail:"Mme Roy"},
+  {id:"A2", col:0, day:0, h:2, dur:2, kind:"plan", title:"Plombage", detail:"M. Fortin"},
+  {id:"A3", col:0, day:1, h:1, dur:1, kind:"job", title:"Urgence dentaire", detail:"Mme Leduc"},
+  {id:"A4", col:0, day:2, h:3, dur:1, kind:"plan", title:"Couronne", detail:"M. Gagnon"},
+  {id:"A5", col:1, day:0, h:1, dur:1, kind:"maint", title:"Nettoyage", detail:"Mme Simard"},
+  {id:"A6", col:1, day:0, h:3, dur:1, kind:"maint", title:"Nettoyage", detail:"M. Pelletier"},
+  {id:"A7", col:1, day:1, h:0, dur:1, kind:"maint", title:"Nettoyage", detail:"Mme Ouellet"},
+  {id:"A8", col:1, day:2, h:2, dur:1, kind:"maint", title:"Détartrage", detail:"M. Caron"},
+  {id:"A9", col:2, day:0, h:0, dur:1, kind:"job", title:"Suivi dos", detail:"M. Béland"},
+  {id:"A10", col:2, day:1, h:2, dur:1, kind:"job", title:"Genou", detail:"Mme Veillette"},
+  {id:"A11", col:2, day:1, h:4, dur:1, kind:"plan", title:"Évaluation", detail:"M. Morin"},
+  {id:"A12", col:2, day:2, h:0, dur:1, kind:"job", title:"Épaule", detail:"Mme Dubois"},
+  {id:"A13", col:3, day:0, h:2, dur:1, kind:"plan", title:"Suivi", detail:"Mme Thériault"},
+  {id:"A14", col:3, day:1, h:1, dur:1, kind:"plan", title:"1re visite", detail:"M. Lavoie"},
+  {id:"A15", col:3, day:2, h:4, dur:1, kind:"plan", title:"Suivi", detail:"Mme Poirier"}
+];
+
+function annuler(api, id){
+  var s = api.state.agenda.filter(function(x){ return x.id === id; })[0];
+  if (!s || s.kind === "cancel") return {text:"Ce rendez-vous est déjà annulé."};
+  s.kind = "cancel"; s.isNew = false;
+  api.renderAgenda();
+  api.log("Annulation reçue : " + s.detail + " · " + PRAT[s.col].sub + " · " + api.DAYS[s.day].long + " " + api.hourLabel(s.h), "agenda");
+  var cands = api.state.lists.attente.filter(function(w){ return w.statut === "En attente" && (w.col === s.col || w.col === -1); });
+  api.state.lists.annulations = api.state.lists.annulations || [];
+  api.pushItem("annulations", {qui: s.detail, prat: PRAT[s.col].sub, quand: api.DAYS[s.day].long + " " + api.hourLabel(s.h), statut: cands.length ? "Offerte à la liste d'attente" : "Créneau libre"});
+  api.openTab("attente");
+  if (!cands.length) return {text:"Annulation notée. Personne dans la liste d'attente ne correspond à ce créneau pour l'instant."};
+  var offerts = cands.slice(0, 2);
+  offerts.forEach(function(w, i){
+    w.statut = "Offre envoyée"; w.flash = true;
+    api.phonePush({from:"Clinique du Parc → " + w.nom, text:"Bonjour " + w.nom + ", une place vient de se libérer avec " + PRAT[s.col].name.replace(/^\S+\s/, "") + " (" + PRAT[s.col].sub.toLowerCase() + ") " + api.DAYS[s.day].long + " à " + api.hourLabel(s.h) + ". Voulez-vous la prendre ?", buttons:[
+      {label:"Oui, je la prends", fn:function(a){ accepterOffre(a, w, s); }},
+      {label:"Non merci", alt:true, fn:function(a){ w.statut = "Refusée"; a.renderList("attente"); a.phonePush({me:true, from:w.nom, text:"Non merci, je garde ma place."}); }}
+    ]});
+  });
+  api.renderList("attente");
+  api.log("Créneau offert à " + offerts.length + " patient(s) de la liste d'attente", "attente");
+  api.state.pending = {slot: s};
+  return {text:"Annulation notée : " + s.detail + ", " + PRAT[s.col].sub.toLowerCase() + ", " + api.DAYS[s.day].long + " à " + api.hourLabel(s.h) + ".\n\nJ'ai tout de suite offert la place à " + offerts.map(function(w){return w.nom;}).join(" et ") + ", de la liste d'attente. Regardez le cellulaire dans l'onglet « Liste d'attente » : vous pouvez répondre « Oui, je la prends » à leur place pour voir la suite.", chips:[{label:"📱 Voir le cellulaire", fn:function(){ api.openTab("attente"); }}]};
+}
+function accepterOffre(api, w, s){
+  if (s.filled) { w.statut = "Trop tard"; api.renderList("attente"); api.phonePush({from:"Clinique du Parc → " + w.nom, text:"Merci " + w.nom + " ! La place vient d'être prise. Vous restez en tête de la liste d'attente."}); return; }
+  s.filled = true;
+  w.statut = "Place obtenue ✔";
+  api.state.lists.attente.forEach(function(x){ if (x !== w && x.statut === "Offre envoyée") x.statut = "En attente"; });
+  api.state.agenda.push({col:s.col, day:s.day, h:s.h, dur:s.dur, kind:"new", title:w.nom, detail:"via liste d'attente", isNew:true});
+  api.renderAgenda();
+  api.renderList("attente");
+  api.phonePush({me:true, from:w.nom, text:"Oui, je la prends !"});
+  api.phonePush({from:"Clinique du Parc → " + w.nom, text:"Parfait " + w.nom + ", c'est confirmé : " + api.DAYS[s.day].long + " à " + api.hourLabel(s.h) + " avec " + PRAT[s.col].sub.toLowerCase() + ". À bientôt !"});
+  api.log("Place comblée par " + w.nom + " · agenda mis à jour", "agenda");
+  api.state.counters.comblees = (api.state.counters.comblees || 0) + 1;
+  api.renderList("attente");
+  api.toast("Place comblée par " + w.nom);
+}
+
+function envoyerRappels(api){
+  api.openTab("rappels");
+  var l = api.state.lists.rappels.filter(function(r){ return r.statut === "À rappeler"; });
+  if (!l.length) return {text:"Tous les patients de demain ont déjà reçu leur rappel."};
+  l.forEach(function(r){
+    r.statut = "Rappel envoyé"; r.flash = true;
+    api.phonePush({from:"Clinique du Parc → " + r.nom, text:"Bonjour " + r.nom + ", rappel de votre rendez-vous demain à " + r.heure + " (" + r.prat + ") à la Clinique du Parc. Répondez C pour confirmer ou A pour annuler.", buttons:[
+      {label:"C · Confirmer", fn:function(a){ r.statut = "Confirmé ✔"; a.renderList("rappels"); a.phonePush({me:true, from:r.nom, text:"C"}); a.log(r.nom + " a confirmé son rendez-vous", "rappel"); }},
+      {label:"A · Annuler", alt:true, fn:function(a){ r.statut = "Annulé"; a.renderList("rappels"); a.phonePush({me:true, from:r.nom, text:"A"}); }}
+    ]});
+  });
+  api.renderList("rappels");
+  api.log(l.length + " rappels anti-absence envoyés pour demain", "rappel");
+  return {text:"J'ai envoyé " + l.length + " rappel(s) pour les rendez-vous de demain, 24 h à l'avance. Dans l'onglet « Rappels », vous pouvez simuler la réponse du patient (C ou A). Une confirmation réduit les oublis ; une annulation relance la liste d'attente."};
+}
+
+function startNouveau(api){
+  api.startFlow("nouveau");
+  api.state.data = {};
+  api.log("Nouveau patient : accueil démarré", "accueil");
+  return {text:"Bienvenue à la Clinique du Parc ! 😊 Je vous aide à préparer votre première visite. Quel service cherchez-vous ?", chips:[
+    {label:"🦷 Dentiste / hygiéniste", say:"Dentiste"}, {label:"🤸 Physiothérapie", say:"Physiothérapie"}, {label:"🌿 Ostéopathie", say:"Ostéopathie"}
+  ]};
+}
+function nextNouveau(api){
+  var d = api.state.data;
+  if (!d.service) return {text:"Quel service cherchez-vous ?"};
+  if (!d.nom) return {text:"Merci. Votre nom complet ?", chips:[{label:"Camille Tremblay", say:"Camille Tremblay"}]};
+  if (!d.tel) return {text:"Votre numéro de téléphone ?", chips:[{label:"819 555-0188", say:"819 555-0188"}]};
+  if (!d.assurance) return {text:"Avez-vous une assurance collective qui couvre ce soin ? (pour préparer votre reçu)", chips:[{label:"Oui, assurance collective", say:"Oui"}, {label:"Non", say:"Non"}, {label:"Je ne sais pas", say:"Je ne sais pas"}]};
+  if (!d.dispo) return {text:"Quelle journée vous convient pour une première visite ?", chips:[{label:"Lundi", say:"Lundi"}, {label:"Mardi", say:"Mardi"}, {label:"Mercredi", say:"Mercredi"}]};
+  return finishNouveau(api);
+}
+function finishNouveau(api){
+  var d = api.state.data;
+  var col = d.col;
+  var day = /mardi/.test(api.norm(d.dispo)) ? 1 : /mercredi/.test(api.norm(d.dispo)) ? 2 : 0;
+  var h = api.findFree(col, day, 1); if (h < 0) { day = (day+1)%3; h = api.findFree(col, day, 1); } if (h < 0) h = 5;
+  api.addSlot({col:col, day:day, h:h, dur:1, kind:"new", title:d.nom, detail:"1re visite"});
+  api.pushItem("nouveaux", {nom:d.nom, tel:d.tel, service:d.service, assurance:d.assurance, quand: api.DAYS[day].long + " " + api.hourLabel(h), statut:"Formulaire envoyé"});
+  api.log("Première visite placée : " + PRAT[col].sub + ", " + api.DAYS[day].long + " " + api.hourLabel(h), "agenda");
+  api.phonePush({from:"Clinique du Parc → " + d.nom, text:"Bienvenue " + d.nom + " ! Votre première visite est " + api.DAYS[day].long + " à " + api.hourLabel(h) + ". Voici le formulaire d'accueil à remplir avant de venir : [formulaire]. Apportez votre carte d'assurance maladie."});
+  api.log("Formulaire d'accueil envoyé (démo)", "accueil");
+  api.endFlow();
+  api.openTab("agenda");
+  return {text:"Merci " + d.nom + " ! Votre première visite (" + d.service.toLowerCase() + ") est réservée " + api.DAYS[day].long + " à " + api.hourLabel(h) + ". Je vous envoie le formulaire d'accueil par texto. Arrivez 10 minutes d'avance.", card:"<b>🆕 Nouveau patient</b>Nom : " + d.nom + "<br>Service : " + d.service + "<br>Assurance : " + d.assurance + "<br>Téléphone : " + d.tel};
+}
+
+return {
+  agent: "Petite Clinique",
+  days: DAYS,
+  columns: PRAT.map(function(p){ return {name:p.name, sub:p.sub}; }),
+  hours: ["8", "9", "10", "11", "13", "14", "15", "16"],
+  initialAgenda: initialAgenda,
+  greeting: "Bonjour ! Ici Petite Clinique, l'assistante de la Clinique du Parc. 🦷\nJe réponds pendant que l'équipe est avec les patients. Vous voulez prendre, déplacer ou annuler un rendez-vous, ou vous avez une question sur les reçus, les tarifs ou une première visite ?",
+  placeholderClient: "Ex. : Je dois annuler mon rendez-vous de lundi",
+  placeholderOwner: "Ex. : Envoie les rappels de demain",
+  modeNoteClient: "Vous écrivez maintenant comme un patient de la Clinique du Parc.",
+  modeNoteOwner: "Vous écrivez maintenant comme la responsable de la Clinique du Parc.",
+  clientChips: [
+    {label:"❌ Annuler mon rendez-vous", say:"Je dois annuler mon rendez-vous de lundi avec l'hygiéniste", primary:true},
+    {label:"🆕 Première visite", say:"Je suis un nouveau patient"},
+    {label:"🧾 Reçu d'assurance", say:"Comment j'obtiens mon reçu pour l'assurance ?"},
+    {label:"💲 Tarifs", say:"Quels sont vos tarifs ?"},
+    {label:"📅 Prendre rendez-vous", say:"Je veux prendre rendez-vous en physiothérapie"}
+  ],
+  ownerChips: [
+    {label:"🔔 Rappels de demain", say:"Envoie les rappels de demain", primary:true},
+    {label:"⏳ Liste d'attente", say:"Montre la liste d'attente"},
+    {label:"❌ Simuler une annulation", say:"Simule une annulation lundi avec la dentiste"},
+    {label:"🗓️ Agenda des praticiens", say:"Montre l'agenda des praticiens"}
+  ],
+  tools: [
+    {id:"attente", icon:"⏳", label:"Liste d'attente", say:"Montre la liste d'attente", mode:"owner"},
+    {id:"agenda", icon:"🗓️", label:"Praticiens", say:"Montre l'agenda des praticiens", mode:"owner"},
+    {id:"rappel", icon:"🔔", label:"Rappels", say:"Envoie les rappels de demain", mode:"owner"},
+    {id:"recu", icon:"🧾", label:"Reçus / tarifs", say:"Comment j'obtiens mon reçu pour l'assurance ?", mode:"client"},
+    {id:"accueil", icon:"🆕", label:"Nouveaux patients", say:"Je suis un nouveau patient", mode:"client"},
+    {id:"texto", icon:"💬", label:"Textos", say:"Envoie les rappels de demain", mode:"owner"}
+  ],
+  actions: [
+    {icon:"❌", label:"Annulation → liste d'attente", desc:"La place libérée est offerte tout de suite", say:"Je dois annuler mon rendez-vous de lundi avec l'hygiéniste", mode:"client", tab:"attente", hot:true},
+    {icon:"🔔", label:"Rappels anti-absence", desc:"Rappel 24 h avant, confirmation en un mot", say:"Envoie les rappels de demain", mode:"owner", tab:"rappels"},
+    {icon:"🗓️", label:"Agenda des praticiens", desc:"Dentiste, hygiéniste, physio, ostéo", say:"Montre l'agenda des praticiens", mode:"owner", tab:"agenda"},
+    {icon:"🆕", label:"Accueil nouveau patient", desc:"Service, coordonnées, assurance, formulaire", say:"Je suis un nouveau patient", mode:"client"},
+    {icon:"🧾", label:"Reçus d'assurance", desc:"Réponse claire, sans déranger la secrétaire", say:"Comment j'obtiens mon reçu pour l'assurance ?", mode:"client"},
+    {icon:"💲", label:"Tarifs et première visite", desc:"Prix de base et quoi apporter", say:"Quels sont vos tarifs ?", mode:"client"}
+  ],
+  flows: {
+    nouveau: { answer: function(text, n, api){
+      var d = api.state.data;
+      if (!d.service) { d.service = text; var p = pratOf(n); d.col = p >= 0 ? p : 0; }
+      else if (!d.nom) d.nom = text;
+      else if (!d.tel) d.tel = phoneOf(text) || text;
+      else if (!d.assurance) d.assurance = text;
+      else if (!d.dispo) d.dispo = text;
+      return nextNouveau(api);
+    }},
+    annulation: { answer: function(text, n, api){
+      var f = api.state.flow;
+      api.endFlow();
+      var s = api.state.agenda.filter(function(x){ return x.kind !== "cancel" && api.norm(x.detail).indexOf(n.trim()) !== -1; })[0];
+      if (!s) return {text:"Je ne trouve pas ce rendez-vous. Donnez le nom sur le rendez-vous, par exemple « Mme Simard ».", chips: api.state.agenda.filter(function(x){return x.kind!=="cancel";}).slice(0,4).map(function(x){ return {label:x.detail, say:x.detail}; })};
+      return annuler(api, s.id);
+    }}
+  },
+  intents: [
+    {re:/^(recommence|menu|allo|bonjour|salut)\b/, run:function(t,n,api){ api.endFlow(); return {text:"Bonjour ! Rendez-vous, annulation, reçu ou première visite ?"}; }},
+    {mode:"client", re:/annul|deplac|decommander|pas pouvoir venir/, run:function(t,n,api){
+      var p = pratOf(n);
+      var day = /mardi/.test(n) ? 1 : /mercredi/.test(n) ? 2 : 0;
+      var s = api.state.agenda.filter(function(x){ return x.kind !== "cancel" && x.day === day && (p < 0 || x.col === p) && x.id; })[0];
+      if (!s) s = api.state.agenda.filter(function(x){ return x.kind !== "cancel" && x.id; })[0];
+      api.startFlow("annulation");
+      // If the message names a practitioner or day, treat it as the patient's own appointment and cancel directly.
+      if (p >= 0 || /lundi|mardi|mercredi/.test(n)) return annuler(api, s.id);
+      return {text:"Bien sûr. À quel nom est le rendez-vous ?", chips: api.state.agenda.filter(function(x){return x.kind!=="cancel" && x.id;}).slice(0,4).map(function(x){ return {label:x.detail, say:x.detail}; })};
+    }},
+    {mode:"client", re:/nouveau|nouvelle|premiere visite|1re visite|premier rendez/, run:function(t,n,api){ return startNouveau(api); }},
+    {mode:"client", re:/recu|assurance|rembours|reclamer/, run:function(){ apiLog(); return {text:"Votre reçu est remis après chaque visite, en papier ou par courriel. Il indique le nom du praticien, son numéro de permis, la date et les soins reçus : c'est ce que demandent les assureurs.\n\nSi vous avez besoin d'un duplicata, donnez-moi votre nom et la date de la visite, et la secrétaire vous l'envoie. Plusieurs assureurs acceptent aussi la transmission électronique directement de la clinique."}; }},
+    {re:/tarif|prix|combien|cout/, run:function(){ return {text:"Voici nos tarifs de base (exemples, selon le guide de l'association) :\n• Examen dentaire + nettoyage : à partir de 180 $\n• Physiothérapie, suivi 30 min : 85 $\n• Ostéopathie, 45 min : 110 $\n• Première visite : un peu plus longue, le prix est confirmé avant le rendez-vous.\n\nLes reçus sont fournis pour vos assurances."}; }},
+    {mode:"client", re:/rendez vous|rendez-vous|prendre|reserver|disponib/, run:function(t,n,api){ var p = pratOf(n); if (p < 0) p = 2; var day = 0, h = api.findFree(p, day, 1); if (h < 0) { day = 1; h = api.findFree(p, day, 1);} return {text:"Je peux vous proposer " + api.DAYS[day].long + " à " + api.hourLabel(h) + " en " + PRAT[p].sub.toLowerCase() + ". Si c'est votre première visite, dites « première visite » et je prépare votre dossier.", chips:[{label:"🆕 C'est ma première visite", say:"Je suis un nouveau patient"}]}; }},
+    {re:/heure|ouvert|ferme|urgence/, run:function(){ return {text:"La clinique est ouverte du lundi au jeudi de 8 h à 19 h, et le vendredi de 8 h à 16 h. Pour une urgence dentaire (douleur forte, dent cassée), dites-le-moi : je vous trouve la première place d'urgence."}; }},
+    {mode:"owner", re:/rappel/, run:function(t,n,api){ return envoyerRappels(api); }},
+    {mode:"owner", re:/annul/, run:function(t,n,api){ var s = api.state.agenda.filter(function(x){ return x.id === "A2" && x.kind !== "cancel"; })[0] || api.state.agenda.filter(function(x){ return x.kind !== "cancel" && x.id; })[0]; if (!s) return {text:"Plus de rendez-vous à annuler dans la démo. Touchez « Recommencer »."}; return annuler(api, s.id); }},
+    {mode:"owner", re:/attente/, run:function(t,n,api){ api.openTab("attente"); var l = api.state.lists.attente; return {text: l.length + " patient(s) sur la liste d'attente :\n" + l.map(function(w){ return "• " + w.nom + " · " + w.service + " · " + w.prefere + " · " + w.statut; }).join("\n")}; }},
+    {mode:"owner", re:/agenda|praticien|horaire/, run:function(t,n,api){ api.openTab("agenda"); api.log("Agenda des praticiens affiché", "agenda"); return {text:"Voici l'agenda des 4 praticiens : dentiste, hygiéniste, physiothérapeute et ostéopathe. Les annulations sont barrées, et les places recomblées par la liste d'attente apparaissent en surbrillance."}; }}
+  ],
+  fallback: function(t, n, api, mode){
+    if (mode === "owner") return {text:"Je peux envoyer les rappels de demain, montrer la liste d'attente, simuler une annulation ou afficher l'agenda des praticiens."};
+    return {text:"Je veux être sûre de bien vous aider : rendez-vous, annulation, reçu d'assurance, tarifs ou première visite ? Pour une question médicale précise, je transmets à l'équipe de la clinique."};
+  },
+  lists: {
+    attente: {
+      initial: [
+        {nom:"Julie M.", service:"Hygiène / nettoyage", col:1, prefere:"le plus tôt possible", statut:"En attente"},
+        {nom:"Robert D.", service:"Hygiène / nettoyage", col:1, prefere:"avant-midi", statut:"En attente"},
+        {nom:"Sophie L.", service:"Dentiste", col:0, prefere:"après 15 h", statut:"En attente"},
+        {nom:"Karine P.", service:"Physiothérapie", col:2, prefere:"n'importe quand", statut:"En attente"},
+        {nom:"Yves T.", service:"Ostéopathie", col:3, prefere:"lundi", statut:"En attente"}
+      ],
+      render: function(w){ var b = w.statut === "En attente" ? "wait" : w.statut.indexOf("obtenue") !== -1 ? "ok" : "info"; return '<div class="row"><b>' + w.nom + " · " + w.service + '</b><span class="badge ' + b + '">' + w.statut + '</span></div><p>Préférence : ' + w.prefere + "</p>"; },
+      stats: true
+    },
+    annulations: {
+      initial: [],
+      empty: "Aucune annulation pour l'instant. Essayez « Annulation → liste d'attente ».",
+      render: function(a){ return '<div class="row"><b>❌ ' + a.qui + " · " + a.prat + '</b><span class="badge info">' + a.statut + '</span></div><p>' + a.quand + "</p>"; }
+    },
+    rappels: {
+      initial: [
+        {nom:"Mme Roy", heure:"8 h", prat:"Dre Côté", statut:"À rappeler"},
+        {nom:"M. Béland", heure:"8 h", prat:"Olivier G.", statut:"À rappeler"},
+        {nom:"Mme Simard", heure:"9 h", prat:"Marc B.", statut:"À rappeler"},
+        {nom:"Mme Thériault", heure:"10 h", prat:"Sophie T.", statut:"À rappeler"},
+        {nom:"M. Fortin", heure:"10 h", prat:"Dre Côté", statut:"À rappeler"}
+      ],
+      render: function(r){ var b = r.statut.indexOf("Confirmé") !== -1 ? "ok" : r.statut === "Annulé" ? "urgent" : r.statut === "À rappeler" ? "wait" : "info"; return '<div class="row"><b>' + r.nom + " · " + r.heure + " · " + r.prat + '</b><span class="badge ' + b + '">' + r.statut + "</span></div>"; }
+    },
+    nouveaux: {
+      initial: [
+        {nom:"M. Lavoie", tel:"819 555-0140", service:"Ostéopathie", assurance:"Oui", quand:"mardi 5 janvier 9 h", statut:"Formulaire reçu"}
+      ],
+      render: function(p){ return '<div class="row"><b>🆕 ' + p.nom + " · " + p.service + '</b><span class="badge info">' + p.statut + '</span></div><p>' + p.quand + " · assurance : " + p.assurance + " · " + p.tel + "</p>"; }
+    }
+  },
+  stats: function(api){
+    var r = api.state.lists.rappels;
+    return [
+      {v: api.state.counters.comblees || 0, l:"places recomblées"},
+      {v: api.state.lists.attente.filter(function(w){return w.statut==="En attente";}).length, l:"en liste d'attente"},
+      {v: r.filter(function(x){return x.statut!=="À rappeler";}).length + "/" + r.length, l:"rappels envoyés"},
+      {v: r.filter(function(x){return x.statut.indexOf("Confirmé")!==-1;}).length, l:"confirmés"}
+    ];
+  },
+  phoneEmpty: "Les offres de la liste d'attente, les rappels et les formulaires d'accueil apparaîtront ici."
+};
+function apiLog(){}
+})();
+
+</script>
+</body>
+</html>

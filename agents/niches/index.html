@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assistants IA par métier — démos · AHat4Pat</title>
+<meta name="description" content="Démos interactives d'assistants IA ciblés par métier : Petit Plombier, Petit Mécano, Petite Clinique. Essai gratuit 7 jours.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--ink:#1b1b3a;--bg:#fff7e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next Rounded","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45;background-image:radial-gradient(circle at 20px 20px,rgba(27,27,58,.07) 2px,transparent 2px);background-size:34px 34px}
+.wrap{width:min(1080px,calc(100% - 24px));margin:0 auto}
+.ribbon{background:var(--ink);color:#fff;font-size:.8rem;padding:7px 12px;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-weight:900}
+.tag{font-size:.78rem;background:#ffc93c;border:2px solid var(--ink);border-radius:99px;padding:4px 10px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:10px 0}
+h1 mark{background:#ffc93c;padding:0 .15em;border-radius:10px}
+.lead{font-weight:700;max-width:40rem}
+.grid{display:grid;gap:16px;margin:20px 0}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .12s}
+.card:hover{transform:translate(-2px,-2px)}
+.card .top{padding:18px 16px 12px;background:var(--c);border-bottom:3px solid var(--ink)}
+.card .emo{font-size:2.4rem}
+.card h2{margin:4px 0 0;font-size:1.5rem}
+.card .met{font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.card .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card ul{margin:0;padding-left:1.1rem;font-size:.9rem}
+.card .go{margin-top:auto;align-self:flex-start;background:var(--ink);color:#fff;border-radius:99px;padding:8px 14px;font-weight:900}
+.salon{margin:10px 0 20px;background:#fff;border:3px dashed var(--ink);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.salon a{font-weight:900}
+.steps{display:grid;gap:10px;margin:10px 0 20px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:11px;box-shadow:3px 3px 0 var(--ink)}
+.steps small{color:#5d5d7a;font-weight:800}.steps b{display:block}
+footer{padding:10px 0 40px;font-size:.8rem;color:#5d5d7a}
+</style>
+</head>
+<body>
+<div class="ribbon">Démos interactives · commerces fictifs · données d'exemple · AHat4Pat</div>
+<div class="wrap">
+  <header><span>🎩 AHat4Pat</span><span class="tag">Essai gratuit 7 jours</span></header>
+  <h1>Un assistant IA <mark>fait pour votre métier</mark>.</h1>
+  <p class="lead">Même qualité, mais chaque assistant a ses propres services, ses messages, son agenda et ses boutons, pensés pour le quotidien du métier. Choisissez une démo et essayez-la : tout est interactif.</p>
+
+  <div class="grid">
+    <a class="card" href="petit-plombier/" style="--c:#d9ecfb">
+      <div class="top"><div class="emo">🔧</div><div class="met">Plomberie · chauffage · CVC</div><h2>Petit Plombier</h2></div>
+      <div class="body"><p>Plomberie Mauricie (fictif). Répond quand les plombiers sont sous un évier.</p>
+        <ul><li>Tri des urgences 24/7 et alerte au plombier de garde</li><li>Soumissions avec adresse, photo et disponibilités</li><li>Agenda par camion et par secteur</li><li>Relance des soumissions en attente</li><li>Avis Google après l'intervention</li></ul>
+        <span class="go">Ouvrir la démo →</span></div>
+    </a>
+    <a class="card" href="petit-mecano/" style="--c:#fff1b8">
+      <div class="top"><div class="emo">🔩</div><div class="met">Garage · mécanique auto · pneus</div><h2>Petit Mécano</h2></div>
+      <div class="body"><p>Garage St-Maurice (fictif). Répond pendant que les mécanos sont sous les véhicules.</p>
+        <ul><li>Rendez-vous avec marque, modèle, année, km et symptôme</li><li>Agenda des 4 baies : pneus, freins, huile, diagnostic</li><li>« Mon auto est-tu prête ? » en direct</li><li>Rappels saisonniers (pneus, entretien)</li><li>Avis Google après facturation</li></ul>
+        <span class="go">Ouvrir la démo →</span></div>
+    </a>
+    <a class="card" href="petite-clinique/" style="--c:#dcf3ec">
+      <div class="top"><div class="emo">🦷</div><div class="met">Dentaire · physio · ostéo · chiro</div><h2>Petite Clinique</h2></div>
+      <div class="body"><p>Clinique du Parc (fictif). Protège l'horaire pendant que l'équipe soigne.</p>
+        <ul><li>Annulations recomblées par la liste d'attente</li><li>Agenda des praticiens</li><li>Rappels anti-absence avec confirmation</li><li>Reçus d'assurance, tarifs, première visite</li><li>Accueil des nouveaux patients</li></ul>
+        <span class="go">Ouvrir la démo →</span></div>
+    </a>
+  </div>
+
+  <div class="salon"><span>💇 <b>La démo d'origine :</b> Harbor &amp; Pine Salon, avec petit Pat, l'assistant général.</span><a href="https://ahat4pat-svg.github.io/apercus/agents/harbor-pine-salon/">Voir Harbor &amp; Pine →</a></div>
+
+  <h2>🎁 L'essai gratuit de 7 jours</h2>
+  <div class="steps">
+    <div><small>Jour 0</small><b>On choisit LA tâche</b>Celle qui fait perdre le plus d'appels ou de temps.</div>
+    <div><small>En 24 h</small><b>L'assistant est prêt</b>Aux couleurs et aux règles du commerce.</div>
+    <div><small>Jours 1 à 6</small><b>Il travaille pour vrai</b>Chaque demande traitée est visible.</div>
+    <div><small>Jour 7</small><b>Vous décidez</b>Bilan avant/après, sans engagement.</div>
+  </div>
+  <footer>AHat4Pat · Démos préparées pour les PME d'ici · Les commerces présentés sont fictifs.</footer>
+</div>
+</body>
+</html>

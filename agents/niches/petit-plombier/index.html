@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Petit Plombier — assistant IA pour plombiers · démo · AHat4Pat</title>
+<meta name="description" content="Démo interactive : Petit Plombier trie les urgences 24/7, prépare les soumissions, gère l'agenda des camions, relance les soumissions et demande les avis Google.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+
+:root{--ink:#1b1b3a;--bg:#fff7e8;--accent:#ffc93c;--accent2:#ff5a5f;--soft:#ffe9a8;--tint:#fff;--muted:#5d5d7a;--ok:#12a150;--warn:#e8590c;--danger:#d7263d;--card:#fff;--shadow:4px 4px 0 var(--ink);--radius:22px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next Rounded","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45;background-image:radial-gradient(circle at 20px 20px,rgba(27,27,58,.07) 2px,transparent 2px);background-size:34px 34px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ink)}
+.wrap{width:min(1080px,calc(100% - 24px));margin-inline:auto;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.ribbon{background:var(--ink);color:#fff;font-size:.8rem;padding:7px 12px;text-align:center}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0 4px;font-weight:800}
+.brand{display:flex;align-items:center;gap:8px;font-size:1.05rem}
+.brand .logo{width:38px;height:38px;border-radius:12px;border:3px solid var(--ink);background:var(--accent);display:grid;place-items:center;font-size:1.3rem;box-shadow:2px 2px 0 var(--ink)}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pillbtn,.tag{font-size:.78rem;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:5px 11px;background:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.tag{background:var(--accent)}
+.hero{display:grid;gap:14px;padding:8px 0 6px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:1.35fr .9fr}}
+.kicker{display:inline-block;font-weight:900;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;background:var(--soft);border:2px solid var(--ink);border-radius:99px;padding:3px 10px;margin:6px 0}
+.hero h1{font-size:clamp(1.9rem,6.5vw,3.2rem);line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}
+.hero h1 mark{background:var(--accent);padding:0 .15em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.sub{font-size:1.08rem;font-weight:700;margin:0 0 12px;max-width:36rem}
+.promises{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.promises span{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:5px 11px;font-weight:800;font-size:.85rem;box-shadow:2px 2px 0 var(--ink)}
+.mascot-card{background:var(--card);border:3px solid var(--ink);border-radius:26px;box-shadow:var(--shadow);padding:14px;display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}
+.mascot{width:120px;height:140px}
+.mascot svg{width:100%;height:100%;overflow:visible}
+.m-body{animation:bob 2.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.m-eye{animation:blink 4.2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.m-arm{transform-origin:50% 10%;transform-box:fill-box;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-18deg)}}
+.speech{background:var(--soft);border:2px solid var(--ink);border-radius:16px;padding:9px 11px;font-weight:700;font-size:.92rem;position:relative}
+.speech b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.section-title{margin:22px 0 4px;font-size:1.45rem}
+.lead{margin:0 0 10px;color:var(--muted);font-weight:600}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+@media(min-width:760px){.actions{grid-template-columns:repeat(3,1fr)}}
+.act{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:11px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;min-height:74px}
+.act:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.act:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.act .ic{flex:none;width:42px;height:42px;border-radius:13px;border:2px solid var(--ink);display:grid;place-items:center;font-size:1.4rem;background:var(--soft)}
+.act b{display:block;font-size:.95rem;line-height:1.2}
+.act small{display:block;color:var(--muted);font-weight:600;font-size:.78rem;margin-top:2px}
+.act.hot .ic{background:#ffd6d8}
+.workspace{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){.workspace{grid-template-columns:1.05fr .95fr;align-items:start}}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel>.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:9px 13px;font-weight:800;font-size:.92rem}
+.led{font-size:.74rem;font-weight:700;color:#b9f6c8}
+.modes{display:flex;gap:6px;padding:10px 12px 0}
+.mode{flex:1;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:7px;font-weight:800;font-size:.85rem}
+.mode[aria-pressed=true]{background:var(--accent)}
+.msgs{height:min(56vh,500px);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(#fff,var(--tint))}
+.m{max-width:88%;padding:9px 12px;border:2px solid var(--ink);border-radius:16px;font-size:.93rem;white-space:pre-wrap;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.m.bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:5px}
+.m.user{align-self:flex-end;background:#fff;border-bottom-right-radius:5px}
+.m.sys{align-self:center;background:transparent;border-style:dashed;color:var(--muted);font-size:.8rem;font-weight:700}
+.m .who{display:block;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin-bottom:2px}
+.m .card-in{margin-top:7px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font-size:.86rem}
+.m .card-in b{display:block}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin:0 1px;animation:tp 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-4px);opacity:.5}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:2px dashed rgba(27,27,58,.18)}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:6px 11px;font-weight:800;font-size:.82rem;min-height:36px}
+.chip:hover{background:var(--soft)}
+.chip.primary{background:var(--accent)}
+.composer{display:flex;gap:8px;padding:10px 12px 12px}
+.composer input{flex:1;min-width:0;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.composer button,.btn{border:3px solid var(--ink);background:var(--accent);border-radius:14px;padding:9px 14px;font-weight:900;box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:#fff}
+.btn.small{padding:5px 10px;font-size:.8rem;border-width:2px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.danger{background:#ffd6d8}
+.tabs{display:flex;gap:6px;padding:10px 10px 0;overflow-x:auto}
+.tab{flex:none;border:2px solid var(--ink);background:#fff;border-radius:12px 12px 0 0;padding:7px 11px;font-weight:800;font-size:.84rem}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tabpane{padding:12px;min-height:420px}
+.tabpane[hidden]{display:none}
+.activity{margin:0 12px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--bg)}
+.ahead{font-weight:900;font-size:.8rem;padding:6px 10px;border-bottom:2px solid var(--ink)}
+.abody{max-height:150px;overflow:auto;padding:6px 10px}
+.abody ol{margin:0;padding-left:1.2rem;font-size:.8rem;font-weight:600}
+.abody li{margin:2px 0}
+.abody li time{color:var(--muted);font-weight:700;margin-right:4px}
+.aidle{margin:2px 0;color:var(--muted);font-size:.8rem;font-weight:600}
+.agenda-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.agenda-head h3{margin:0;font-size:1.05rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:.74rem;font-weight:800}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:4px;vertical-align:-2px;margin-right:3px}
+.board{overflow-x:auto;border:2px solid var(--ink);border-radius:14px}
+.board table{border-collapse:collapse;width:100%;min-width:520px;font-size:.78rem}
+.board th,.board td{border:1px solid rgba(27,27,58,.25);padding:3px;vertical-align:top;height:46px}
+.board th{background:var(--soft);font-weight:900;padding:6px 4px;text-align:center}
+.board th small{display:block;font-weight:700;color:var(--muted)}
+.board td.hr{font-weight:800;text-align:right;padding-right:5px;white-space:nowrap;background:#fafafa;width:48px;height:auto}
+.slot{border:2px solid var(--ink);border-radius:8px;padding:3px 5px;font-weight:700;line-height:1.2;margin:1px 0;animation:pop .25s}
+.slot small{display:block;font-weight:600;opacity:.8}
+.slot.s-urgent{background:#ffc9c9}
+.slot.s-job{background:#cfe8ff}
+.slot.s-plan{background:#d8f5d0}
+.slot.s-maint{background:#fff0bd}
+.slot.s-new{outline:3px solid var(--accent2);outline-offset:1px}
+.slot.s-cancel{background:#eee;text-decoration:line-through;opacity:.7}
+.slot.s-block{background:repeating-linear-gradient(45deg,#eee,#eee 4px,#ddd 4px,#ddd 8px);color:var(--muted)}
+.list{display:grid;gap:8px}
+.item{border:2px solid var(--ink);border-radius:14px;padding:9px 11px;background:#fff;display:grid;gap:4px}
+.item.flash{animation:flash 1.2s}
+@keyframes flash{0%{background:var(--soft)}100%{background:#fff}}
+.item .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.item b{font-size:.93rem}
+.item p{margin:0;font-size:.84rem;color:var(--muted);font-weight:600}
+.item .btns{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:.7rem;font-weight:900;border:2px solid var(--ink);border-radius:99px;padding:1px 8px;background:#fff;white-space:nowrap}
+.badge.urgent{background:#ffc9c9}.badge.ok{background:#c9f2d4}.badge.wait{background:#fff0bd}.badge.info{background:#cfe8ff}.badge.demo{background:#eee}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border:2px solid var(--ink);border-radius:14px;padding:8px;background:var(--soft);text-align:center}
+.stat .v{font-size:1.5rem;font-weight:900;line-height:1.1}
+.stat .l{font-size:.74rem;font-weight:800}
+.phone{width:min(300px,100%);margin:6px auto;border:4px solid var(--ink);border-radius:30px;padding:12px 10px;background:#f3f4f8;box-shadow:var(--shadow)}
+.phone .notch{width:70px;height:8px;border-radius:9px;background:var(--ink);margin:0 auto 8px}
+.sms{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px;font-size:.84rem;margin:6px 0}
+.sms .from{font-weight:900;font-size:.72rem;color:var(--muted)}
+.sms.me{background:#d6f5c9;margin-left:30px}
+.sms .btns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.phone-empty{color:var(--muted);font-size:.82rem;text-align:center;font-weight:700;padding:18px 4px}
+.svc{display:grid;gap:10px}
+@media(min-width:760px){.svc{grid-template-columns:repeat(3,1fr)}}
+.svc article{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:13px;box-shadow:var(--shadow)}
+.svc .ic{font-size:1.8rem}
+.svc h3{margin:4px 0 6px;font-size:1.05rem}
+.svc p{margin:0;font-size:.9rem}
+.svc ul{margin:6px 0 0;padding-left:1.1rem;font-size:.86rem}
+.timeline{display:grid;gap:8px;counter-reset:j}
+@media(min-width:760px){.timeline{grid-template-columns:repeat(4,1fr)}}
+.timeline div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:11px;box-shadow:3px 3px 0 var(--ink)}
+.timeline b{display:block}
+.timeline small{color:var(--muted);font-weight:700}
+.real{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);font-size:.9rem}
+.real h3{margin:0 0 6px}.real ul{margin:0;padding-left:1.1rem}
+.cta{position:sticky;bottom:10px;z-index:5;margin:18px 0 16px;background:var(--ink);color:#fff;border-radius:20px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cta span{font-weight:800;font-size:.92rem}
+.cta button{background:var(--accent);color:var(--ink);border:0;border-radius:99px;padding:10px 16px;font-weight:900;white-space:nowrap}
+footer{padding:6px 0 40px;font-size:.8rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:9px 14px;border-radius:99px;font-weight:800;font-size:.86rem;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.formgrid{display:grid;gap:6px}
+.formgrid label{font-weight:800;font-size:.8rem}
+.formgrid input,.formgrid select{border:2px solid var(--ink);border-radius:10px;padding:7px 9px;width:100%;background:#fff}
+.stars{color:#f5a400;letter-spacing:2px}
+button,.chip,.act,.tab,.mode{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.12)}
+@media(max-width:560px){.msgs{height:min(52vh,440px);min-height:240px}.mascot-card{grid-template-columns:90px 1fr}.mascot{width:90px;height:110px}.cta{bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--ink:#10243a;--bg:#eef6fb;--accent:#ff8a3d;--accent2:#1f6feb;--soft:#d9ecfb;--tint:#f6fbfe}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;margin-top:10px}
+@media(min-width:700px){.tools{grid-template-columns:repeat(6,1fr)}}
+.tool{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;font-weight:800;background:none;border:0;padding:0;color:var(--ink)}
+.tool .bubble{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:1.4rem;background:#fff;box-shadow:2px 2px 0 var(--ink);transition:transform .2s,background .2s;position:relative}
+.tool.fire .bubble{transform:scale(1.2) rotate(-6deg);background:var(--accent)}
+.tool.done .bubble::after{content:"✓";position:absolute;right:-6px;bottom:-6px;background:var(--ok);color:#fff;border:2px solid var(--ink);border-radius:50%;width:20px;height:20px;font-size:.75rem;display:grid;place-items:center}
+.stage{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:10px 10px 12px;margin-top:12px}
+.stage .st-h{font-weight:900;font-size:.82rem;text-align:center}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hero-actions button,.hero-actions a{border:3px solid var(--ink);border-radius:99px;padding:9px 15px;font-weight:900;text-decoration:none;box-shadow:3px 3px 0 var(--ink);background:var(--accent);color:var(--ink)}
+.hero-actions a.alt,.hero-actions button.alt{background:#fff}
+</style>
+</head>
+<body>
+<div class="ribbon">Démo interactive · Plomberie Mauricie (commerce fictif) · données d'exemple · rien n'est branché à de vrais comptes · AHat4Pat</div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo">🔧</span><span>Petit Plombier <small style="font-weight:700;color:var(--muted)">· Plomberie Mauricie</small></span></div>
+    <div class="ctrls">
+      <a class="pillbtn" href="../">← Toutes les démos</a>
+      <button type="button" class="pillbtn" id="reset">↺ Recommencer</button>
+      <span class="tag">Essai gratuit 7 jours</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="kicker">Plomberie · chauffage · CVC</span>
+      <h1>Vos plombiers sont sous un évier. <mark>Petit Plombier répond</mark>, trie l'urgence et place le bon camion.</h1>
+      <p class="sub">Une fuite à 21 h ne devrait pas attendre au lendemain, ni tomber sur votre boîte vocale. Petit Plombier répond, donne les consignes de sécurité, monte la fiche et alerte le plombier de garde.</p>
+      <div class="promises"><span>⚡ Livré en 24 h</span><span>🎯 Premier problème réglé en 7 jours</span><span>🤝 Sans engagement</span></div>
+      <div class="hero-actions"><button type="button" data-cta>Voir l'essai 7 jours</button><a class="alt" href="#essayer">Essayer la démo 👇</a></div>
+    </div>
+    <div>
+      <div class="mascot-card">
+        <div class="mascot"><svg viewBox="0 0 64 80" role="img" aria-label="Mascotte"><ellipse cx="32" cy="76" rx="18" ry="3" fill="rgba(27,27,58,.2)"/><g class="m-body"><rect x="22" y="68" width="8" height="7" rx="3" fill="#1b1b3a"/><rect x="34" y="68" width="8" height="7" rx="3" fill="#1b1b3a"/><rect x="12" y="52" width="8" height="16" rx="4" fill="#f3c9a3" stroke="#1b1b3a" stroke-width="2.2"/><g class="m-arm"><rect x="44" y="44" width="8" height="17" rx="4" fill="#f3c9a3" stroke="#1b1b3a" stroke-width="2.2" transform="rotate(-20 48 52)"/></g><rect x="18" y="48" width="28" height="22" rx="6" fill="#1f6feb" stroke="#1b1b3a" stroke-width="2.5"/><rect x="24" y="54" width="16" height="9" rx="2" fill="#dbeafe" stroke="#1b1b3a" stroke-width="1.8"/><g transform="translate(50 50) rotate(30)"><rect x="-3" y="-12" width="6" height="24" rx="2" fill="#c0c6cf" stroke="#1b1b3a" stroke-width="2"/><path d="M-6 -14 h12 v5 h-12z" fill="#e8590c" stroke="#1b1b3a" stroke-width="2"/></g><circle cx="56" cy="28" r="3.5" fill="#7cc4ff" stroke="#1b1b3a" stroke-width="1.5"/><circle cx="32" cy="36" r="15" fill="#f3c9a3" stroke="#1b1b3a" stroke-width="2.5"/><g class="m-eye"><circle cx="26.5" cy="36" r="2.2" fill="#1b1b3a"/></g><g class="m-eye"><circle cx="37.5" cy="36" r="2.2" fill="#1b1b3a"/></g><circle cx="23" cy="41" r="2" fill="#ff8a8a" opacity=".6"/><circle cx="41" cy="41" r="2" fill="#ff8a8a" opacity=".6"/><path d="M27 42 q5 4 10 0" fill="none" stroke="#1b1b3a" stroke-width="2" stroke-linecap="round"/><path d="M14 30 Q32 18 50 30 L50 34 L14 34 Z" fill="#1f6feb" stroke="#1b1b3a" stroke-width="2.5"/><rect x="10" y="32" width="44" height="6" rx="3" fill="#1f6feb" stroke="#1b1b3a" stroke-width="2.5"/></g></svg></div>
+        <div class="speech"><b>Petit Plombier</b>Salut ! Une fuite, un chauffe-eau, un drain ? Je trie l'urgence, je prends l'adresse et j'envoie le camion du bon secteur. 💧</div>
+      </div>
+      <div class="stage"><div class="st-h">Les outils de Petit Plombier · touche pour voir</div><div class="tools" id="tools"></div></div>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="essayer">Essayez Petit Plombier en un toucher</h2>
+  <p class="lead">Chaque bouton lance un vrai scénario de plomberie. Regardez le clavardage, l'activité en direct et le tableau du commerce à droite.</p>
+  <div class="actions" id="actions"></div>
+
+  <div class="workspace" id="console">
+    <div class="panel">
+      <div class="bar"><span>💬 Petit Plombier en direct</span><span class="led">● mode démo · réponses simulées</span></div>
+      <div class="modes" role="group" aria-label="Point de vue">
+        <button type="button" class="mode" data-mode="client" aria-pressed="true">👤 Je suis un client</button>
+        <button type="button" class="mode" data-mode="owner" aria-pressed="false">🧰 Je suis le plombier</button>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="form" autocomplete="off">
+        <input id="input" type="text" enterkeyhint="send" placeholder="" aria-label="Votre message">
+        <button type="submit">Envoyer</button>
+      </form>
+      <div class="activity">
+        <div class="ahead">⚙️ Activité en direct : ce que fait Petit Plombier</div>
+        <div class="abody"><ol id="alog"></ol><p class="aidle" id="aidle">Rien pour l'instant. Touche un bouton et regarde ici.</p></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="bar"><span>🚚 Tableau de Plomberie Mauricie</span><span class="led">● tableau du commerce</span></div>
+      <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-tab="agenda" aria-selected="true">🚚 Agenda camions</button><button type="button" class="tab" role="tab" data-tab="urgences" aria-selected="false">🚨 Urgences</button><button type="button" class="tab" role="tab" data-tab="soumissions" aria-selected="false">📝 Soumissions</button><button type="button" class="tab" role="tab" data-tab="avis" aria-selected="false">⭐ Avis Google</button></div>
+      <div class="tabpane" data-pane="agenda"><div class="agenda-head"><h3>Agenda · 3 jours</h3><div class="legend"><span><i style="background:#ffc9c9"></i>Urgence</span><span><i style="background:#cfe8ff"></i>Travaux</span><span><i style="background:#d8f5d0"></i>Planifié / visite</span><span><i style="background:#fff0bd"></i>Entretien</span></div></div><div id="stats" class="stats"></div><div id="agenda"></div></div><div class="tabpane" data-pane="urgences" hidden><h3 style="margin:0 0 8px;font-size:1rem">Fiches d'urgence</h3><div class="list" id="list-urgences"></div><h3 style="margin:12px 0 4px;font-size:1rem">📲 Cellulaire du plombier de garde</h3><div class="phone"><div class="notch"></div><div id="phone-body" style="max-height:340px;overflow:auto"></div></div></div><div class="tabpane" data-pane="soumissions" hidden><h3 style="margin:0 0 8px;font-size:1rem">Suivi des soumissions</h3><div class="list" id="list-soumissions"></div></div><div class="tabpane" data-pane="avis" hidden><h3 style="margin:0 0 8px;font-size:1rem">Demandes d'avis après intervention</h3><div class="list" id="list-avis"></div><h3 style="margin:12px 0 8px;font-size:1rem">📞 Appels reçus</h3><div class="list" id="list-appels"></div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="section-title">Ce que Petit Plombier fait pour une entreprise de plomberie</h2>
+    <p class="lead">Pas un robot qui jase : un assistant qui fait le travail de répartition, de soumission et de suivi.</p>
+    <div class="svc"><article><div class="ic">🚨</div><h3>Tri des urgences 24/7</h3><p>Il sépare l'urgence du travail planifié dès le premier message.</p><ul><li>Fuite active, dégât d'eau, chauffe-eau, drain bloqué, tuyaux gelés</li><li>Consignes de sécurité au client (fermer l'eau)</li><li>Fiche complète : adresse, secteur, téléphone</li><li>Alerte au plombier de garde</li></ul></article><article><div class="ic">📝</div><h3>Soumissions structurées</h3><p>Chaque demande arrive complète, prête à chiffrer.</p><ul><li>Travail demandé, adresse, ville</li><li>Photo de l'installation</li><li>Disponibilités pour la visite</li><li>Visite placée dans l'agenda du bon camion</li></ul></article><article><div class="ic">🚚</div><h3>Agenda par camion et secteur</h3><p>Trois-Rivières, Shawinigan, Bécancour : chaque camion a sa colonne.</p><ul><li>Urgences glissées dans les trous</li><li>Visites d'estimation planifiées</li><li>Vue claire de la semaine</li></ul></article><article><div class="ic">🔁</div><h3>Relance des soumissions</h3><p>Les soumissions sans réponse ne dorment plus.</p><ul><li>Repère celles en attente depuis 3 jours et plus</li><li>Texto de suivi poli, à votre ton</li><li>Suivi du statut : relancée, acceptée</li></ul></article><article><div class="ic">⭐</div><h3>Avis Google après l'intervention</h3><p>Plus d'avis, plus d'appels du secteur.</p><ul><li>Demande envoyée après la facturation</li><li>Lien direct vers votre fiche Google</li><li>Plainte ? Transférée à vous, pas d'avis demandé</li></ul></article><article><div class="ic">📞</div><h3>Appels manqués récupérés</h3><p>Quand personne ne peut répondre, le client reçoit une réponse.</p><ul><li>Texto de rappel automatique</li><li>Questions prix, heures, secteurs</li><li>Résumé des appels pour vous</li></ul></article></div>
+  </section>
+
+  <section id="essai">
+    <h2 class="section-title">🎁 L'essai gratuit de 7 jours</h2>
+    <p class="lead">On branche Petit Plombier sur une seule tâche qui vous coûte cher, et vous jugez sur le résultat.</p>
+    <div class="timeline">
+      <div><small>Jour 0</small><b>On choisit LA tâche</b>Le problème qui vous fait perdre le plus d'appels ou de temps : les appels d'urgence et les demandes de soumission manqués quand l'équipe est sur un chantier.</div>
+      <div><small>En 24 h</small><b>Votre assistant est prêt</b>À vos couleurs, avec vos services, vos secteurs et vos règles. Sur votre cellulaire, là où vous êtes déjà.</div>
+      <div><small>Jours 1 à 6</small><b>Il travaille pour vrai</b>Vous voyez chaque demande traitée dans votre tableau, et on ajuste avec vous.</div>
+      <div><small>Jour 7</small><b>Vous décidez</b>Bilan chiffré avant/après. Vous gardez Petit Plombier ou vous arrêtez, sans engagement. Vos données restent à vous.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="real">
+      <h3>🔍 Ce qui est vrai dans cette démo, et ce qui ne l'est pas</h3>
+      <ul>
+        <li><b>Fonctionne ici :</b> les scénarios, le clavardage, l'agenda, les listes et les messages sont interactifs et se mettent à jour sous vos yeux, dans votre navigateur.</li>
+        <li><b>Données d'exemple :</b> Plomberie Mauricie, les clients, les adresses et les chiffres sont fictifs.</li>
+        <li><b>Pas branché :</b> aucun vrai texto, courriel ou avis n'est envoyé. Pendant l'essai, on branche vos vrais outils (agenda, textos, fiche Google) avec vous.</li>
+        <li><b>Rien n'est promis sans preuve :</b> on mesure ensemble ce que l'assistant récupère pendant les 7 jours.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cta"><span>Petit Plombier peut répondre à vos clients dès cette semaine.</span><button type="button" data-cta>Essai gratuit 7 jours →</button></div>
+  <footer>AHat4Pat · Petit Plombier · Démo préparée pour les plombiers, chauffagistes et entreprises CVC d'ici · Plomberie Mauricie est un commerce fictif. Aucun message n'est envoyé depuis cette page.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+
+(function(){
+"use strict";
+var N = null;
+var $ = function(id){ return document.getElementById(id); };
+var state = { mode: "client", flow: null, data: {}, seq: 1, agenda: [], lists: {}, counters: {}, phone: [] };
+var DAYS = null;
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function norm(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " "); }
+function now(){ var d = new Date(); return d.toLocaleTimeString("fr-CA", {hour:"2-digit", minute:"2-digit"}); }
+function toast(t){ var el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function(){ el.classList.remove("show"); }, 2200); }
+function uid(p){ return (p || "X") + "-" + (1000 + state.seq++); }
+
+/* ---------- activity log ---------- */
+var logCount = 0;
+function log(text, tool){
+  logCount++;
+  var ol = $("alog"); $("aidle").hidden = true;
+  var li = document.createElement("li");
+  li.innerHTML = "<time>" + esc(now()) + "</time>" + (tool ? "<b>" + esc(tool) + "</b> · " : "") + esc(text);
+  ol.appendChild(li);
+  ol.parentNode.scrollTop = ol.parentNode.scrollHeight;
+  if (tool) fireTool(tool);
+}
+function fireTool(tool){
+  var t = document.querySelector('.tool[data-tool="' + tool + '"]');
+  if (!t) return;
+  t.classList.add("fire");
+  setTimeout(function(){ t.classList.remove("fire"); t.classList.add("done"); setTimeout(function(){ t.classList.remove("done"); }, 2500); }, 450);
+}
+
+/* ---------- chat ---------- */
+function scrollMsgs(){ var m = $("msgs"); m.scrollTop = m.scrollHeight; }
+function addMsg(role, text, cardHtml, who){
+  var d = document.createElement("div");
+  d.className = "m " + role;
+  var html = "";
+  if (role !== "sys") html += '<span class="who">' + esc(who || (role === "bot" ? N.agent : (state.mode === "client" ? "Client" : "Propriétaire"))) + "</span>";
+  html += esc(text);
+  if (cardHtml) html += '<div class="card-in">' + cardHtml + "</div>";
+  d.innerHTML = html;
+  $("msgs").appendChild(d);
+  scrollMsgs();
+  return d;
+}
+function setChips(chips){
+  var c = $("chips"); c.innerHTML = "";
+  (chips || []).forEach(function(ch){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (ch.primary ? " primary" : "");
+    b.textContent = ch.label;
+    b.addEventListener("click", function(){ if (ch.fn) ch.fn(); else userSays(ch.say || ch.label, ch.label); });
+    c.appendChild(b);
+  });
+}
+function defaultChips(){ setChips(state.mode === "client" ? N.clientChips : N.ownerChips); }
+var busy = false, queue = [];
+function userSays(text, shown){
+  text = String(text || "").trim();
+  if (!text) return;
+  if (busy) { queue.push([text, shown]); return; }
+  addMsg("user", shown || text);
+  busy = true;
+  var t = document.createElement("div");
+  t.className = "m bot typing"; t.innerHTML = '<span class="who">' + esc(N.agent) + '</span><span></span><span></span><span></span>';
+  $("msgs").appendChild(t); scrollMsgs();
+  setTimeout(function(){
+    t.remove();
+    var res;
+    try { res = route(text) || {}; } catch (e) { console.error(e); res = { text: "Oups, j'ai eu un petit bogue. On reprend : choisis un bouton ci-dessous." }; }
+    if (res.text || res.card) addMsg("bot", res.text || "", res.card, res.who);
+    if (res.chips) setChips(res.chips); else defaultChips();
+    busy = false;
+    if (queue.length) { var q = queue.shift(); userSays(q[0], q[1]); }
+  }, 520);
+}
+function botPush(text, card, who){ addMsg("bot", text, card, who); }
+
+/* ---------- routing ---------- */
+function route(text){
+  var n = norm(text);
+  if (state.flow) {
+    var f = N.flows[state.flow];
+    if (f && f.answer) { var r = f.answer(text, n, api); if (r) return r; }
+  }
+  for (var i = 0; i < N.intents.length; i++) {
+    var it = N.intents[i];
+    if (it.mode && it.mode !== state.mode) continue;
+    if (it.re.test(n)) return typeof it.run === "function" ? it.run(text, n, api) : it.run;
+  }
+  return N.fallback(text, n, api, state.mode);
+}
+
+/* ---------- agenda ---------- */
+function addSlot(s){
+  s.id = s.id || uid("S");
+  s.isNew = true;
+  state.agenda.push(s);
+  renderAgenda();
+  return s;
+}
+function findFree(col, day, dur){
+  dur = dur || 1;
+  for (var h = 0; h < N.hours.length; h++) {
+    var ok = true;
+    for (var k = 0; k < dur; k++) {
+      var hh = h + k;
+      if (hh >= N.hours.length) { ok = false; break; }
+      var busyHere = state.agenda.some(function(s){ return s.col === col && s.day === day && s.kind !== "cancel" && hh >= s.h && hh < s.h + (s.dur || 1); });
+      if (busyHere) ok = false;
+    }
+    if (ok) return h;
+  }
+  return -1;
+}
+function renderAgenda(){
+  var cols = N.columns;
+  var html = "";
+  DAYS.forEach(function(day, di){
+    html += '<div class="board" style="margin-bottom:10px"><table><thead><tr><th>' + esc(day.short) + '<small>' + esc(day.date) + '</small></th>';
+    cols.forEach(function(c){ html += "<th>" + esc(c.name) + "<small>" + esc(c.sub || "") + "</small></th>"; });
+    html += "</tr></thead><tbody>";
+    N.hours.forEach(function(hr, hi){
+      html += '<tr><td class="hr">' + esc(hr) + "</td>";
+      cols.forEach(function(c, ci){
+        html += "<td>";
+        state.agenda.forEach(function(s){
+          if (s.day === di && s.col === ci && s.h === hi) {
+            html += '<div class="slot s-' + esc(s.kind) + (s.isNew ? " s-new" : "") + '" title="' + esc(s.title + (s.detail ? " — " + s.detail : "")) + '">' + esc(s.title) + (s.detail ? "<small>" + esc(s.detail) + "</small>" : "") + "</div>";
+          }
+        });
+        html += "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table></div>";
+  });
+  $("agenda").innerHTML = html;
+  var news = document.querySelectorAll("#agenda .s-new");
+  if (news.length && renderAgenda.scroll) news[news.length - 1].scrollIntoView({block: "nearest", inline: "nearest"});
+}
+function hourLabel(hi, half){ return N.hours[hi] + (half ? " h 30" : " h"); }
+
+/* ---------- lists (modules) ---------- */
+function renderList(id){
+  var box = $("list-" + id);
+  if (!box) return;
+  var items = state.lists[id] || [];
+  var def = N.lists[id];
+  if (!items.length) { box.innerHTML = '<p class="aidle">' + esc(def.empty || "Rien pour l'instant.") + "</p>"; }
+  else {
+    box.innerHTML = "";
+    items.forEach(function(it){
+      var d = document.createElement("div");
+      d.className = "item" + (it.flash ? " flash" : "");
+      it.flash = false;
+      d.innerHTML = def.render(it, api);
+      d.querySelectorAll("[data-act]").forEach(function(b){
+        b.addEventListener("click", function(){ def.action(b.getAttribute("data-act"), it, api); });
+      });
+      box.appendChild(d);
+    });
+  }
+  if (def.stats) renderStats();
+}
+function renderAllLists(){ Object.keys(N.lists).forEach(renderList); }
+function renderStats(){
+  var box = $("stats"); if (!box || !N.stats) return;
+  box.innerHTML = N.stats(api).map(function(s){ return '<div class="stat"><div class="v">' + esc(s.v) + '</div><div class="l">' + esc(s.l) + "</div></div>"; }).join("");
+}
+function pushItem(id, it){ it.flash = true; state.lists[id] = state.lists[id] || []; state.lists[id].unshift(it); renderList(id); }
+
+/* ---------- phone ---------- */
+function phonePush(m){
+  state.phone.push(m);
+  renderPhone();
+}
+function renderPhone(){
+  var p = $("phone-body"); if (!p) return;
+  if (!state.phone.length) { p.innerHTML = '<div class="phone-empty">' + esc(N.phoneEmpty || "Aucun message pour l'instant. Lance un scénario et regarde ici.") + "</div>"; return; }
+  p.innerHTML = "";
+  state.phone.forEach(function(m, i){
+    var d = document.createElement("div");
+    d.className = "sms" + (m.me ? " me" : "");
+    d.innerHTML = '<div class="from">' + esc(m.from) + "</div>" + esc(m.text);
+    if (m.buttons && !m.answered) {
+      var bb = document.createElement("div"); bb.className = "btns";
+      m.buttons.forEach(function(b){
+        var x = document.createElement("button"); x.type = "button"; x.className = "btn small" + (b.alt ? " alt" : ""); x.textContent = b.label;
+        x.addEventListener("click", function(){ m.answered = true; b.fn(api); renderPhone(); });
+        bb.appendChild(x);
+      });
+      d.appendChild(bb);
+    }
+    p.appendChild(d);
+  });
+  p.scrollTop = p.scrollHeight;
+}
+
+/* ---------- tabs & modes ---------- */
+function openTab(id){
+  document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.tab === id ? "true" : "false"); });
+  document.querySelectorAll(".tabpane").forEach(function(p){ p.hidden = p.dataset.pane !== id; });
+}
+function setMode(mode, silent){
+  state.mode = mode; state.flow = null; state.data = {};
+  document.querySelectorAll(".mode").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false"); });
+  $("input").placeholder = mode === "client" ? N.placeholderClient : N.placeholderOwner;
+  if (!silent) addMsg("sys", mode === "client" ? N.modeNoteClient : N.modeNoteOwner);
+  defaultChips();
+}
+function jump(id){ var c = $(id); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.scrollY - 10), behavior: "smooth" }); }
+
+var api = {
+  state: state, log: log, addSlot: addSlot, findFree: findFree, renderAgenda: renderAgenda, hourLabel: hourLabel,
+  pushItem: pushItem, renderList: renderList, renderAllLists: renderAllLists, phonePush: phonePush, renderPhone: renderPhone,
+  openTab: openTab, setMode: setMode, botPush: botPush, setChips: setChips, defaultChips: defaultChips, userSays: userSays,
+  toast: toast, uid: uid, esc: esc, norm: norm, jump: jump, get DAYS(){ return DAYS; },
+  startFlow: function(name){ state.flow = name; state.data = {}; },
+  endFlow: function(){ state.flow = null; state.data = {}; },
+  slotText: function(s){ return DAYS[s.day].long + " à " + N.hours[s.h] + " h"; }
+};
+
+/* ---------- init ---------- */
+function init(){
+  N = window.NICHE; DAYS = N.days;
+  state.agenda = JSON.parse(JSON.stringify(N.initialAgenda));
+  Object.keys(N.lists).forEach(function(k){ state.lists[k] = JSON.parse(JSON.stringify(N.lists[k].initial || [])); });
+  // tools
+  var tools = $("tools");
+  N.tools.forEach(function(t){
+    var b = document.createElement("button"); b.type = "button"; b.className = "tool"; b.dataset.tool = t.id;
+    b.innerHTML = '<span class="bw"><span class="bubble">' + t.icon + '</span></span><span>' + esc(t.label) + "</span>";
+    b.addEventListener("click", function(){ setMode(t.mode || "owner", true); userSays(t.say); jump("console"); });
+    tools.appendChild(b);
+  });
+  // actions
+  var acts = $("actions");
+  N.actions.forEach(function(a){
+    var b = document.createElement("button"); b.type = "button"; b.className = "act" + (a.hot ? " hot" : "");
+    b.innerHTML = '<span class="ic">' + a.icon + "</span><span><b>" + esc(a.label) + "</b><small>" + esc(a.desc) + "</small></span>";
+    b.addEventListener("click", function(){
+      if (a.mode) setMode(a.mode, true);
+      state.flow = null;
+      if (a.tab) openTab(a.tab);
+      userSays(a.say, a.label);
+      jump("console");
+    });
+    acts.appendChild(b);
+  });
+  document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click", function(){ openTab(t.dataset.tab); }); });
+  document.querySelectorAll(".mode").forEach(function(b){ b.addEventListener("click", function(){ setMode(b.dataset.mode); }); });
+  $("form").addEventListener("submit", function(e){ e.preventDefault(); var v = $("input").value; $("input").value = ""; userSays(v); });
+  $("reset").addEventListener("click", function(){
+    state.agenda = JSON.parse(JSON.stringify(N.initialAgenda)); state.seq = 1; state.phone = [];
+    Object.keys(N.lists).forEach(function(k){ state.lists[k] = JSON.parse(JSON.stringify(N.lists[k].initial || [])); });
+    if (N.onReset) N.onReset(api);
+    renderAgenda(); renderAllLists(); renderPhone(); $("msgs").innerHTML = ""; $("alog").innerHTML = ""; $("aidle").hidden = false;
+    setMode("client", true); greet(); toast("Démo remise à zéro");
+  });
+  document.querySelectorAll("[data-cta]").forEach(function(b){ b.addEventListener("click", function(){ jump("essai"); }); });
+  renderAgenda(); renderAllLists(); renderPhone();
+  setMode("client", true);
+  greet();
+  window.NICHE_API = api;
+}
+function greet(){
+  addMsg("bot", N.greeting);
+  defaultChips();
+}
+if (document.readyState !== "complete") window.addEventListener("load", init); else init();
+})();
+
+</script>
+<script>
+
+window.NICHE = (function(){
+var DAYS = [
+  {short:"Lun.", date:"28 déc.", long:"lundi 28 décembre"},
+  {short:"Mar.", date:"29 déc.", long:"mardi 29 décembre"},
+  {short:"Mer.", date:"30 déc.", long:"mercredi 30 décembre"}
+];
+var SECTEURS = [
+  {name:"Trois-Rivières", col:0, keys:["trois-rivieres","trois rivieres","tr ","cap-de-la-madeleine","trois-rivières"]},
+  {name:"Shawinigan", col:1, keys:["shawinigan","grand-mere","grand-mère","shawinigan-sud"]},
+  {name:"Bécancour / Nicolet", col:2, keys:["becancour","bécancour","nicolet","gentilly"]}
+];
+function secteurOf(n){
+  for (var i=0;i<SECTEURS.length;i++) if (SECTEURS[i].keys.some(function(k){ return n.indexOf(k.trim()) !== -1; })) return SECTEURS[i];
+  return null;
+}
+function hasPhone(t){ return /(\d[\s.-]?){7,}/.test(t); }
+function phoneOf(t){ var m = t.match(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/); return m ? m[1] : ""; }
+function addrOf(t){ var m = t.match(/\d{1,5}[,\s]+(?:rue|boul\.?|boulevard|avenue|av\.|chemin|ch\.|rang|montée|montee|place)\s+[^,.;\n]+/i); return m ? m[0].trim() : ""; }
+
+var initialAgenda = [
+  {col:0, day:0, h:0, dur:2, kind:"job", title:"Remplacement chauffe-eau", detail:"Famille Côté · T-R"},
+  {col:0, day:0, h:3, dur:1, kind:"plan", title:"Robinet cuisine", detail:"M. Lajoie"},
+  {col:0, day:1, h:1, dur:2, kind:"plan", title:"Inspection drain caméra", detail:"Condo rue Royale"},
+  {col:0, day:2, h:0, dur:1, kind:"maint", title:"Entretien annuel", detail:"Mme Bergeron"},
+  {col:1, day:0, h:1, dur:2, kind:"plan", title:"Toilette qui coule", detail:"M. Veillette"},
+  {col:1, day:1, h:0, dur:1, kind:"job", title:"Pompe de puisard", detail:"Mme Gélinas"},
+  {col:1, day:1, h:4, dur:1, kind:"plan", title:"Soumission salle de bain", detail:"M. Pruneau"},
+  {col:1, day:2, h:2, dur:2, kind:"plan", title:"Adoucisseur d'eau", detail:"Famille Dubé"},
+  {col:2, day:0, h:2, dur:2, kind:"plan", title:"Tuyaux gelés (dégel)", detail:"Chalet · Nicolet"},
+  {col:2, day:1, h:2, dur:1, kind:"maint", title:"Entretien chauffe-eau", detail:"M. Houle"},
+  {col:2, day:2, h:0, dur:2, kind:"plan", title:"Rénovation cuisine", detail:"Mme Allard"}
+];
+
+function urgenceCard(d){
+  return "<b>🚨 Fiche d'urgence " + d.id + "</b>Problème : " + d.probleme + "<br>Adresse : " + d.adresse + "<br>Secteur : " + d.secteur + "<br>Téléphone : " + d.tel + "<br>Camion : " + d.camion + " · arrivée estimée : " + d.eta;
+}
+
+function startUrgence(probleme, api, text){
+  api.startFlow("urgence");
+  api.state.data = {probleme: probleme, id: api.uid("URG")};
+  api.log("Appel entrant classé URGENCE : " + probleme, "urgence");
+  var n = api.norm(text || "");
+  var a = addrOf(text || ""), s = secteurOf(n);
+  if (a) api.state.data.adresse = a;
+  if (s) api.state.data.secteur = s;
+  return nextUrgence(api);
+}
+function nextUrgence(api){
+  var d = api.state.data;
+  if (!d.conseil) {
+    d.conseil = true;
+    var c = /fuite|degat|eau/.test(api.norm(d.probleme)) ? "En attendant, fermez l'entrée d'eau principale si vous pouvez le faire sans danger (souvent près du compteur d'eau)." : /chauffe/.test(api.norm(d.probleme)) ? "En attendant, coupez l'alimentation du chauffe-eau (disjoncteur ou valve de gaz) si c'est sécuritaire, et éloignez ce qui craint l'eau." : "En attendant, n'utilisez plus l'eau pour éviter que ça déborde.";
+    return { text: "Je m'en occupe tout de suite, c'est une urgence. " + c + "\n\nQuelle est l'adresse de l'intervention, avec la ville ?", chips: [{label:"📍 245 rue des Érables, Trois-Rivières", say:"245 rue des Érables, Trois-Rivières"}, {label:"📍 88 rue de la Station, Shawinigan", say:"88 rue de la Station, Shawinigan"}] };
+  }
+  if (!d.adresse) return { text: "Quelle est l'adresse complète, avec la ville ?" };
+  if (!d.tel) return { text: "Merci. À quel numéro le plombier peut-il vous rappeler ?", chips: [{label:"📱 819 555-0142", say:"819 555-0142"}] };
+  return finishUrgence(api);
+}
+function finishUrgence(api){
+  var d = api.state.data;
+  var s = d.secteur || SECTEURS[0];
+  var day = 0, h = api.findFree(s.col, day, 1);
+  if (h < 0) { day = 1; h = api.findFree(s.col, day, 1); }
+  if (h < 0) { h = 0; }
+  d.camion = "Camion " + (s.col + 1) + " · " + s.name;
+  d.secteur = s.name;
+  d.eta = "45 à 75 min";
+  api.addSlot({col:s.col, day:day, h:h, dur:1, kind:"urgent", title:"🚨 " + d.probleme, detail:d.adresse});
+  api.log("Créneau d'urgence placé : " + d.camion + ", " + api.DAYS[day].long + " " + api.hourLabel(h), "agenda");
+  api.pushItem("urgences", {id:d.id, probleme:d.probleme, adresse:d.adresse, secteur:s.name, tel:d.tel, camion:d.camion, statut:"Plombier avisé"});
+  api.log("Alerte envoyée au plombier de garde (texto + appel)", "alerte");
+  api.phonePush({from:"Petit Plombier → plombier de garde", text:"🚨 URGENCE " + d.id + " : " + d.probleme + "\n" + d.adresse + " (" + s.name + ")\nClient : " + d.tel + "\nRéponds 1 pour accepter."});
+  api.pushItem("appels", {qui:"Client · " + d.tel, sujet:"Urgence : " + d.probleme, issue:"Pris en charge", type:"urgent"});
+  api.endFlow();
+  api.openTab("urgences");
+  return { text: "C'est noté, le plombier de garde est avisé. Il vous rappelle sous peu pour confirmer l'arrivée.", card: urgenceCard(d), chips:[{label:"🚚 Voir l'agenda des camions", fn:function(){ api.openTab("agenda"); api.toast("Agenda des camions"); }}, {label:"🧰 Passer côté plombier", fn:function(){ api.setMode("owner"); }}] };
+}
+
+function startSoumission(api){
+  api.startFlow("soumission");
+  api.state.data = {id: api.uid("SOU")};
+  api.log("Nouvelle demande de soumission ouverte", "soumission");
+  return { text: "Avec plaisir, je vous prépare une demande de soumission. Quel travail voulez-vous faire faire ?", chips: [
+    {label:"🚿 Rénover une salle de bain", say:"Rénover une salle de bain"},
+    {label:"🔥 Remplacer le chauffe-eau", say:"Remplacer le chauffe-eau"},
+    {label:"🚰 Changer la robinetterie", say:"Changer la robinetterie"}
+  ]};
+}
+function nextSoumission(api){
+  var d = api.state.data;
+  if (!d.travail) return { text: "Quel travail voulez-vous faire faire ?" };
+  if (!d.adresse) return { text: "Parfait : " + d.travail.toLowerCase() + ". À quelle adresse, et dans quelle ville ?", chips:[{label:"📍 512 rue Saint-Paul, Bécancour", say:"512 rue Saint-Paul, Bécancour"}] };
+  if (!d.photo) return { text: "Merci. Pouvez-vous envoyer une photo de l'installation actuelle ? Ça aide le plombier à préparer un prix juste.", chips:[{label:"📷 Joindre une photo (exemple)", say:"Voici la photo"}, {label:"Pas de photo pour l'instant", say:"Pas de photo"}] };
+  if (!d.dispo) return { text: "Quand seriez-vous disponible pour la visite d'estimation ?", chips:[{label:"Lundi avant-midi", say:"Lundi avant-midi"}, {label:"Mardi après-midi", say:"Mardi après-midi"}, {label:"Mercredi", say:"Mercredi"}] };
+  if (!d.tel) return { text: "Et votre nom et votre numéro pour vous envoyer la soumission ?", chips:[{label:"Julie, 819 555-0177", say:"Julie, 819 555-0177"}] };
+  return finishSoumission(api);
+}
+function finishSoumission(api){
+  var d = api.state.data;
+  var s = d.secteur || SECTEURS[0];
+  var day = /mardi/.test(api.norm(d.dispo)) ? 1 : /mercredi/.test(api.norm(d.dispo)) ? 2 : 0;
+  var h = /apres-midi/.test(api.norm(d.dispo)) ? 4 : 2;
+  if (api.state.agenda.some(function(x){ return x.col===s.col && x.day===day && h >= x.h && h < x.h + (x.dur||1) && x.kind !== "cancel"; })) { var f = api.findFree(s.col, day, 1); if (f >= 0) h = f; }
+  api.addSlot({col:s.col, day:day, h:h, dur:1, kind:"plan", title:"📝 Visite soumission", detail:d.travail});
+  api.log("Visite d'estimation placée : Camion " + (s.col+1) + ", " + api.DAYS[day].long + " " + api.hourLabel(h), "agenda");
+  api.pushItem("soumissions", {id:d.id, client:d.nom || "Nouveau client", tel:d.tel, travail:d.travail, adresse:d.adresse, photo:d.photo === "oui", dispo:d.dispo, statut:"Visite planifiée", jours:0});
+  api.log("Demande " + d.id + " ajoutée au suivi des soumissions", "soumission");
+  api.endFlow();
+  api.openTab("soumissions");
+  return { text: "Merci ! Votre demande est complète. Le plombier passe faire l'estimation " + api.DAYS[day].long + " vers " + api.hourLabel(h) + ", et vous recevrez la soumission par écrit ensuite.", card: "<b>📝 Demande de soumission " + d.id + "</b>Travail : " + d.travail + "<br>Adresse : " + d.adresse + "<br>Photo : " + (d.photo === "oui" ? "reçue ✔" : "à suivre") + "<br>Disponibilité : " + d.dispo + "<br>Contact : " + d.tel };
+}
+
+return {
+  agent: "Petit Plombier",
+  days: DAYS,
+  columns: [{name:"🚚 Camion 1", sub:"Trois-Rivières"}, {name:"🚚 Camion 2", sub:"Shawinigan"}, {name:"🚚 Camion 3", sub:"Bécancour / Nicolet"}],
+  hours: ["8", "9", "10", "11", "13", "14", "15", "16"],
+  initialAgenda: initialAgenda,
+  greeting: "Bonjour ! Ici Petit Plombier, l'assistant de Plomberie Mauricie. 🔧\nJe réponds même quand les plombiers sont sous un évier. C'est une urgence (fuite, dégât d'eau, chauffe-eau, drain) ou un travail à planifier ?",
+  placeholderClient: "Ex. : J'ai une fuite d'eau sous l'évier !",
+  placeholderOwner: "Ex. : Relance les soumissions en attente",
+  modeNoteClient: "Vous écrivez maintenant comme un client de Plomberie Mauricie.",
+  modeNoteOwner: "Vous écrivez maintenant comme le propriétaire de Plomberie Mauricie.",
+  clientChips: [
+    {label:"🚨 Fuite d'eau active", say:"J'ai une fuite d'eau active sous l'évier", primary:true},
+    {label:"🔥 Chauffe-eau qui coule", say:"Mon chauffe-eau coule"},
+    {label:"🚽 Drain bloqué", say:"Mon drain de sous-sol est bloqué"},
+    {label:"📝 Demande de soumission", say:"Je veux une soumission"},
+    {label:"💲 Vos prix ?", say:"Combien coûte un débouchage ?"},
+    {label:"🕒 Heures d'ouverture", say:"Quelles sont vos heures ?"}
+  ],
+  ownerChips: [
+    {label:"📋 Soumissions en attente", say:"Montre les soumissions en attente"},
+    {label:"🔁 Relancer les soumissions", say:"Relance les soumissions en attente", primary:true},
+    {label:"⭐ Demander un avis Google", say:"Demande un avis Google au dernier client"},
+    {label:"🚚 Agenda des camions", say:"Montre l'agenda des camions"},
+    {label:"🚨 Urgences du jour", say:"Quelles urgences aujourd'hui ?"}
+  ],
+  tools: [
+    {id:"urgence", icon:"🚨", label:"Tri urgences", say:"J'ai une fuite d'eau active", mode:"client"},
+    {id:"soumission", icon:"📝", label:"Soumissions", say:"Je veux une soumission", mode:"client"},
+    {id:"agenda", icon:"🚚", label:"Camions", say:"Montre l'agenda des camions", mode:"owner"},
+    {id:"alerte", icon:"📲", label:"Alerte garde", say:"Quelles urgences aujourd'hui ?", mode:"owner"},
+    {id:"relance", icon:"🔁", label:"Relances", say:"Relance les soumissions en attente", mode:"owner"},
+    {id:"avis", icon:"⭐", label:"Avis Google", say:"Demande un avis Google au dernier client", mode:"owner"}
+  ],
+  actions: [
+    {icon:"🚨", label:"Urgence : fuite active", desc:"Tri 24/7, consignes de sécurité, plombier de garde alerté", say:"J'ai une fuite d'eau active sous l'évier de la cuisine", mode:"client", hot:true},
+    {icon:"🔥", label:"Chauffe-eau qui coule", desc:"Urgence classée, créneau trouvé dans le bon secteur", say:"Mon chauffe-eau coule dans le sous-sol", mode:"client", hot:true},
+    {icon:"📝", label:"Demande de soumission", desc:"Adresse, photo, travail, disponibilité : dossier complet", say:"Je veux une soumission", mode:"client", tab:"soumissions"},
+    {icon:"🚚", label:"Agenda par camion et secteur", desc:"Trois-Rivières, Shawinigan, Bécancour", say:"Montre l'agenda des camions", mode:"owner", tab:"agenda"},
+    {icon:"🔁", label:"Relancer les soumissions", desc:"Les soumissions sans réponse sont relancées", say:"Relance les soumissions en attente", mode:"owner", tab:"soumissions"},
+    {icon:"⭐", label:"Avis Google après l'intervention", desc:"Demande envoyée quand la job est facturée", say:"Demande un avis Google au dernier client", mode:"owner", tab:"avis"}
+  ],
+  flows: {
+    urgence: { answer: function(text, n, api){
+      var d = api.state.data;
+      if (/annule|laisse faire/.test(n)) { api.endFlow(); return {text:"Pas de problème, j'annule la demande d'urgence."}; }
+      if (!d.adresse) { d.adresse = text; var s = secteurOf(n); if (s) d.secteur = s; }
+      else if (!d.tel) { d.tel = phoneOf(text) || text; }
+      return nextUrgence(api);
+    }},
+    soumission: { answer: function(text, n, api){
+      var d = api.state.data;
+      if (!d.travail) d.travail = text;
+      else if (!d.adresse) { d.adresse = text; var s = secteurOf(n); if (s) d.secteur = s; }
+      else if (!d.photo) d.photo = /pas de photo|non|aucune/.test(n) ? "non" : "oui";
+      else if (!d.dispo) d.dispo = text;
+      else if (!d.tel) { d.tel = text; d.nom = text.split(",")[0]; }
+      if (d.photo === "oui") api.log("Photo reçue et jointe au dossier", "soumission");
+      return nextSoumission(api);
+    }}
+  },
+  intents: [
+    {re:/^(recommence|menu|allo|bonjour|salut)\b/, run:function(t,n,api){ api.endFlow(); return {text: api.state.mode === "client" ? "Bonjour ! C'est une urgence ou un travail à planifier ?" : "Qu'est-ce que je fais pour vous ? Relances, avis Google, agenda des camions…"}; }},
+    {mode:"client", re:/fuite|degat d eau|inond|tuyau (qui )?(pete|eclate|fend)|eau coule|debord/, run:function(t,n,api){ return startUrgence("Fuite d'eau active", api, t); }},
+    {mode:"client", re:/chauffe eau|eau chaude/, run:function(t,n,api){ if (/soumission|remplac|prix|cout|combien/.test(n)) return null; return startUrgence("Chauffe-eau qui coule", api, t); }},
+    {mode:"client", re:/drain|bouche|bloque|toilette.*(deborde|bouchee)|egout|refoule/, run:function(t,n,api){ return startUrgence("Drain bloqué / refoulement", api, t); }},
+    {mode:"client", re:/gele|gel /, run:function(t,n,api){ return startUrgence("Tuyaux gelés", api, t); }},
+    {mode:"client", re:/urgence/, run:function(t,n,api){ return startUrgence("Urgence de plomberie", api, t); }},
+    {mode:"client", re:/soumission|estimation|prix pour|renov|installer|changer (la|le|les)/, run:function(t,n,api){ var r = startSoumission(api); if (!/soumission$|estimation$/.test(n.trim())) { api.state.data.travail = t; return nextSoumission(api); } return r; }},
+    {re:/combien|prix|tarif|cout/, run:function(){ return {text:"Voici nos tarifs de base (exemples) :\n• Débouchage de drain : à partir de 145 $\n• Déplacement + diagnostic : 95 $, déduit si vous faites le travail\n• Urgence en dehors des heures : supplément de 120 $\n• Installation de chauffe-eau : sur soumission, après visite ou photo.\n\nVoulez-vous une soumission ou c'est une urgence ?"}; }},
+    {re:/heure|ouvert|ferme|samedi|dimanche/, run:function(){ return {text:"Le bureau répond du lundi au vendredi, de 8 h à 17 h. Pour les urgences (fuite active, refoulement, plus d'eau chaude), le service de garde répond 24 h sur 24, 7 jours sur 7, et moi je prends l'appel en tout temps."}; }},
+    {re:/secteur|region|desserv|territoire|ou etes/, run:function(){ return {text:"On dessert Trois-Rivières, Shawinigan, Bécancour et Nicolet. Chaque secteur a son camion, alors je place votre appel sur le bon camion tout de suite."}; }},
+    {mode:"owner", re:/agenda|camion|horaire des/, run:function(t,n,api){ api.openTab("agenda"); api.log("Agenda des camions affiché", "agenda"); var u = api.state.agenda.filter(function(s){return s.kind==="urgent";}).length; return {text:"Voici l'agenda des 3 camions pour lundi à mercredi. " + (u ? u + " urgence(s) placée(s) en rouge. " : "") + "Les cases libres sont celles où je peux glisser une urgence ou une visite de soumission."}; }},
+    {mode:"owner", re:/urgence/, run:function(t,n,api){ api.openTab("urgences"); var l = api.state.lists.urgences; return {text: l.length ? l.length + " urgence(s) au tableau :\n" + l.map(function(u){ return "• " + u.id + " · " + u.probleme + " · " + u.secteur + " · " + u.statut; }).join("\n") : "Aucune urgence pour l'instant. Essayez le scénario « Urgence : fuite active » côté client."}; }},
+    {mode:"owner", re:/relanc/, run:function(t,n,api){ return relancer(api); }},
+    {mode:"owner", re:/soumission/, run:function(t,n,api){ api.openTab("soumissions"); var l = api.state.lists.soumissions; var att = l.filter(function(s){return s.statut.indexOf("attente")!==-1;}); return {text: l.length + " soumission(s) au suivi, dont " + att.length + " en attente de réponse du client" + (att.length ? " :\n" + att.map(function(s){ return "• " + s.client + " · " + s.travail + " · " + s.montant + " · envoyée il y a " + s.jours + " jours"; }).join("\n") + "\n\nJe peux les relancer." : "."), chips: att.length ? [{label:"🔁 Relancer maintenant", say:"Relance les soumissions en attente", primary:true}] : null}; }},
+    {mode:"owner", re:/avis|google|evaluation/, run:function(t,n,api){ return demanderAvis(api); }}
+  ],
+  fallback: function(t, n, api, mode){
+    if (mode === "owner") return {text:"Je peux vous montrer l'agenda des camions, les urgences, les soumissions en attente, relancer les clients ou demander un avis Google. Choisissez un bouton ci-dessous."};
+    return {text:"Je veux être sûr de bien vous aider : c'est une urgence (fuite, dégât d'eau, chauffe-eau, drain bloqué), une demande de soumission, ou une question sur nos prix et nos heures ?"};
+  },
+  lists: {
+    urgences: {
+      initial: [],
+      empty: "Aucune urgence pour l'instant. Lancez « Urgence : fuite active » pour voir le tri en action.",
+      render: function(u){ return '<div class="row"><b>🚨 ' + u.id + " · " + u.probleme + '</b><span class="badge urgent">' + u.statut + '</span></div><p>' + u.adresse + " · " + u.secteur + " · " + u.tel + "<br>" + u.camion + "</p>"; }
+    },
+    soumissions: {
+      initial: [
+        {id:"SOU-0912", client:"M. Pruneau", tel:"819 555-0110", travail:"Rénovation salle de bain", adresse:"Shawinigan", montant:"6 850 $", statut:"En attente", jours:6},
+        {id:"SOU-0915", client:"Mme Caron", tel:"819 555-0123", travail:"Remplacement chauffe-eau 60 gal", adresse:"Trois-Rivières", montant:"1 740 $", statut:"En attente", jours:4},
+        {id:"SOU-0918", client:"Famille Dubé", tel:"819 555-0131", travail:"Adoucisseur d'eau", adresse:"Bécancour", montant:"2 190 $", statut:"Acceptée", jours:2},
+        {id:"SOU-0920", client:"M. Houle", tel:"819 555-0155", travail:"Entretien chauffe-eau", adresse:"Nicolet", montant:"189 $", statut:"En attente", jours:3}
+      ],
+      render: function(s){
+        var b = s.statut === "En attente" ? "wait" : s.statut.indexOf("Relanc") === 0 ? "info" : s.statut === "Acceptée" ? "ok" : "demo";
+        return '<div class="row"><b>' + s.client + " · " + s.travail + '</b><span class="badge ' + b + '">' + s.statut + '</span></div><p>' + s.id + " · " + s.adresse + (s.montant ? " · " + s.montant : "") + (s.jours ? " · il y a " + s.jours + " j" : "") + (s.photo ? " · 📷 photo" : "") + "</p>" + (s.statut === "En attente" ? '<div class="btns"><button type="button" class="btn small" data-act="relance">🔁 Relancer</button><button type="button" class="btn small alt" data-act="accepte">✔ Acceptée</button></div>' : "");
+      },
+      action: function(act, s, api){
+        if (act === "relance") { s.statut = "Relancée"; s.relances = (s.relances||0)+1; api.log("Relance préparée pour " + s.client + " (" + s.travail + ")", "relance"); api.phonePush({from:"Plomberie Mauricie → " + s.client, text:"Bonjour " + s.client + ", ici Plomberie Mauricie. On voulait savoir si vous aviez des questions sur notre soumission pour : " + s.travail.toLowerCase() + " (" + s.montant + "). On peut ajuster au besoin. Bonne journée !"}); }
+        if (act === "accepte") { s.statut = "Acceptée"; api.log(s.client + " a accepté la soumission", "soumission"); }
+        api.renderList("soumissions");
+      },
+      stats: true
+    },
+    avis: {
+      initial: [
+        {client:"Famille Côté", travail:"Remplacement chauffe-eau", statut:"Avis reçu ★★★★★"},
+        {client:"M. Lajoie", travail:"Robinet cuisine", statut:"À demander"}
+      ],
+      render: function(a){
+        var b = a.statut.indexOf("reçu") !== -1 ? "ok" : a.statut === "À demander" ? "wait" : "info";
+        return '<div class="row"><b>' + a.client + " · " + a.travail + '</b><span class="badge ' + b + '">' + a.statut + '</span></div>' + (a.statut === "À demander" ? '<div class="btns"><button type="button" class="btn small" data-act="avis">⭐ Demander l\'avis</button></div>' : "");
+      },
+      action: function(act, a, api){ a.statut = "Demande envoyée"; api.log("Demande d'avis Google envoyée à " + a.client, "avis"); api.phonePush({from:"Plomberie Mauricie → " + a.client, text:"Merci de votre confiance, " + a.client + " ! Si le travail vous a satisfait, un petit avis Google nous aide beaucoup : [lien avis Google]"}); api.renderList("avis"); api.toast("Demande d'avis simulée"); }
+    },
+    appels: {
+      initial: [
+        {qui:"Cliente · 819 555-0104", sujet:"Drain de cuisine lent", issue:"Visite planifiée", type:"plan"},
+        {qui:"Appel manqué · 21 h 12", sujet:"Pas de message", issue:"Rappel texto envoyé", type:"plan"}
+      ],
+      render: function(a){ return '<div class="row"><b>' + a.qui + '</b><span class="badge ' + (a.type === "urgent" ? "urgent" : "info") + '">' + a.issue + '</span></div><p>' + a.sujet + "</p>"; }
+    }
+  },
+  stats: function(api){
+    var l = api.state.lists.soumissions;
+    return [
+      {v: api.state.lists.urgences.length, l:"urgences triées"},
+      {v: l.filter(function(s){return s.statut==="En attente";}).length, l:"soumissions en attente"},
+      {v: l.filter(function(s){return s.statut.indexOf("Relanc")===0;}).length, l:"relances faites"},
+      {v: api.state.lists.avis.filter(function(a){return a.statut.indexOf("reçu")!==-1;}).length, l:"avis Google reçus"}
+    ];
+  },
+  phoneEmpty: "Les alertes au plombier de garde, les relances et les demandes d'avis apparaîtront ici."
+};
+
+function relancer(api){
+  api.openTab("soumissions");
+  var att = api.state.lists.soumissions.filter(function(s){ return s.statut === "En attente"; });
+  if (!att.length) return {text:"Toutes les soumissions en attente ont déjà été relancées. Je surveille les réponses."};
+  att.forEach(function(s){
+    s.statut = "Relancée"; s.relances = 1; s.flash = true;
+    api.phonePush({from:"Plomberie Mauricie → " + s.client, text:"Bonjour " + s.client + ", ici Plomberie Mauricie. Petit suivi pour notre soumission « " + s.travail + " » (" + s.montant + "), envoyée il y a " + s.jours + " jours. Des questions ? On peut en jaser quand ça vous convient."});
+  });
+  api.renderList("soumissions");
+  api.log(att.length + " relances de soumission préparées et envoyées (démo)", "relance");
+  return {text:"J'ai relancé " + att.length + " client(s) dont la soumission attend une réponse depuis 3 jours ou plus : " + att.map(function(s){return s.client;}).join(", ") + ". Les textos sont dans l'onglet « Messages »."};
+}
+function demanderAvis(api){
+  api.openTab("avis");
+  var a = api.state.lists.avis.filter(function(x){ return x.statut === "À demander"; })[0];
+  if (!a) {
+    var done = api.state.lists.urgences[0];
+    a = {client: done ? "Client " + done.tel : "Mme Bergeron", travail: done ? done.probleme : "Entretien annuel", statut:"À demander"};
+    api.pushItem("avis", a);
+  }
+  a.statut = "Demande envoyée";
+  api.renderList("avis");
+  api.phonePush({from:"Plomberie Mauricie → " + a.client, text:"Bonjour ! Merci d'avoir fait confiance à Plomberie Mauricie pour : " + a.travail.toLowerCase() + ". Si vous êtes satisfait, un avis Google nous aide énormément : [lien avis Google]. Merci et bonne journée !"});
+  api.log("Demande d'avis Google envoyée à " + a.client + " après facturation", "avis");
+  return {text:"C'est fait : " + a.client + " reçoit un texto de remerciement avec le lien vers votre fiche Google. Si le client répond qu'il a eu un problème, je vous le transfère au lieu de demander l'avis.", card:"<b>⭐ Texto d'avis</b>Envoyé après la facturation · ton chaleureux · lien direct vers la fiche Google"};
+}
+})();
+
+</script>
+</body>
+</html>
