@@ -5,7 +5,7 @@
   "use strict";
   var KEY = "hp-connect-v1";
   var TRIAL_EN = "../../essai-7-jours/en/", TRIAL_FR = "../../essai-7-jours/";
-  var MAIL = "cabinet-patrick@mail.grokbot.com";
+  var MAIL = "ahat4pat@gmail.com";
   function P(en, fr) { return root.HPL.lang === "fr" ? fr : en; }
   function T(en, fr) { return root.HPL.chatLang === "fr" ? fr : en; }
 

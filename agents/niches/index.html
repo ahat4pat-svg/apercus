@@ -75,7 +75,21 @@ footer{padding:10px 0 40px;font-size:.8rem;color:#5d5d7a}
     <div><small>Jours 1 à 6</small><b>Il travaille pour vrai</b>Chaque demande traitée est visible.</div>
     <div><small>Jour 7</small><b>Vous décidez</b>Bilan avant/après, sans engagement.</div>
   </div>
+  <div class="salon" id="contact" style="border-style:solid"><span>✉️ <b>Démarrer l'essai gratuit de 7 jours :</b> écrivez-nous à <span style="user-select:all">ahat4pat@gmail.com</span></span><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="mailto:ahat4pat@gmail.com?subject=Essai%20gratuit%207%20jours%20%E2%80%94%20assistant%20IA%20par%20m%C3%A9tier" style="background:#ffc93c;border:2px solid var(--ink);border-radius:99px;padding:7px 13px;text-decoration:none;color:var(--ink)">✉️ Écrire</a><button type="button" data-copy="ahat4pat@gmail.com" style="background:#fff;border:2px solid var(--ink);border-radius:99px;padding:7px 13px;font-weight:900">📋 Copier l'adresse</button></span></div>
+
   <footer>AHat4Pat · Démos préparées pour les PME d'ici · Les commerces présentés sont fictifs.</footer>
 </div>
+<script>
+(function(){
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.getAttribute("data-copy"), old = b.textContent;
+      function done(){ b.textContent = "✓ Adresse copiée"; setTimeout(function(){ b.textContent = old; }, 2200); }
+      function fallback(){ var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly",""); a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } catch(e) { b.textContent = t; } a.remove(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -180,6 +180,15 @@ button,.chip,.act,.tab,.mode{touch-action:manipulation;-webkit-tap-highlight-col
 .hero-actions button,.hero-actions a{border:3px solid var(--ink);border-radius:99px;padding:9px 15px;font-weight:900;text-decoration:none;box-shadow:3px 3px 0 var(--ink);background:var(--accent);color:var(--ink)}
 .hero-actions a.alt,.hero-actions button.alt{background:#fff}
 </style>
+<style>
+.contact{margin-top:14px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.contact h3{margin:0 0 6px}
+.contact p{margin:0 0 10px;font-weight:600}
+.contact .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.contact a.mail,.contact button.copy{border:3px solid var(--ink);border-radius:99px;padding:9px 15px;font-weight:900;text-decoration:none;box-shadow:3px 3px 0 var(--ink);background:var(--accent);color:var(--ink)}
+.contact button.copy{background:#fff}
+.contact .addr{font-weight:900;user-select:all}
+</style>
 </head>
 <body>
 <div class="ribbon">Démo interactive · Clinique du Parc (commerce fictif) · données d'exemple · rien n'est branché à de vrais comptes · AHat4Pat</div>
@@ -254,6 +263,11 @@ button,.chip,.act,.tab,.mode{touch-action:manipulation;-webkit-tap-highlight-col
       <div><small>Jours 1 à 6</small><b>Il travaille pour vrai</b>Vous voyez chaque demande traitée dans votre tableau, et on ajuste avec vous.</div>
       <div><small>Jour 7</small><b>Vous décidez</b>Bilan chiffré avant/après. Vous gardez Petite Clinique ou vous arrêtez, sans engagement. Vos données restent à vous.</div>
     </div>
+      <div class="contact" id="contact">
+      <h3>✉️ Démarrer l'essai gratuit de 7 jours</h3>
+      <p>Écrivez-nous à <span class="addr">ahat4pat@gmail.com</span> : on choisit ensemble la tâche à confier à Petite Clinique, et il est prêt en 24 h. Sans engagement.</p>
+      <div class="row"><a class="mail" href="mailto:ahat4pat@gmail.com?subject=Essai%20gratuit%207%20jours%20%E2%80%94%20Petite%20Clinique&body=Bonjour%2C%0A%0AJe%20veux%20d%C3%A9marrer%20l%27essai%20gratuit%20de%207%20jours%20de%20Petite%20Clinique%20pour%20mon%20commerce.%0A%0ANom%20du%20commerce%20%3A%0AM%C3%A9tier%20%3A%0AVille%20%3A%0A">✉️ Écrire à ahat4pat@gmail.com</a><button type="button" class="copy" data-copy="ahat4pat@gmail.com">📋 Copier l'adresse</button></div>
+    </div>
   </section>
 
   <section>
@@ -268,7 +282,7 @@ button,.chip,.act,.tab,.mode{touch-action:manipulation;-webkit-tap-highlight-col
     </div>
   </section>
 
-  <div class="cta"><span>Petite Clinique peut s'occuper de votre accueil dès cette semaine.</span><button type="button" data-cta>Essai gratuit 7 jours →</button></div>
+  <div class="cta"><span>Petite Clinique peut s'occuper de votre accueil dès cette semaine.</span><a href="#contact" style="background:var(--accent);color:var(--ink);border-radius:99px;padding:10px 16px;font-weight:900;white-space:nowrap;text-decoration:none">Essai gratuit 7 jours →</a></div>
   <footer>AHat4Pat · Petite Clinique · Démo préparée pour les cliniques dentaires, de physiothérapie, d'ostéopathie et de chiropratique d'ici · Clinique du Parc est un commerce fictif. Aucun message n'est envoyé depuis cette page.</footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -803,6 +817,18 @@ return {
 function apiLog(){}
 })();
 
+</script>
+<script>
+(function(){
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.getAttribute("data-copy"), old = b.textContent;
+      function done(){ b.textContent = "✓ Adresse copiée"; setTimeout(function(){ b.textContent = old; }, 2200); }
+      function fallback(){ var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly",""); a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } catch(e) { b.textContent = t; } a.remove(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+    });
+  });
+})();
 </script>
 </body>
 </html>
