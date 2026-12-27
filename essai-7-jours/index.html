@@ -63,7 +63,7 @@
   </section>
 
   <div class="ok" id="ok" role="status"><b>C’est reçu.</b><br>Je vous écris sous peu pour mettre en place votre essai d’une semaine, à nos frais.</div>
-  <div class="err" id="err" role="alert"><b>L’envoi n’est pas passé.</b><br>Pas de souci : <a id="mailto-fallback" href="mailto:cabinet-patrick@mail.grokbot.com">écrivez-moi directement</a></div>
+  <div class="err" id="err" role="alert"><b>L’envoi n’est pas passé.</b><br>Pas de souci : <a id="mailto-fallback" href="mailto:ahat4pat@gmail.com">écrivez-moi directement</a></div>
 
   <form class="card" id="form" action="https://formsubmit.co/0cc891149b7ba02bb586b56db48dce10" method="POST" accept-charset="UTF-8">
     <h2>Obtenir mon essai de 7 jours</h2>
@@ -81,7 +81,7 @@
     <label class="field"><span>Téléphone <span class="hint">(facultatif)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
     <label class="field"><span>Autre chose à lui faire faire ? <span class="hint">(facultatif)</span></span><input type="text" name="other" autocomplete="off"></label>
     <button type="submit" id="submit">Commencer ma semaine gratuite</button>
-    <p class="or-mail">Ou écrivez-moi : <a href="mailto:cabinet-patrick@mail.grokbot.com?subject=Demande%20d%E2%80%99essai%207%20jours">cabinet-patrick@mail.grokbot.com</a></p>
+    <p class="or-mail">Ou écrivez-moi : <a href="mailto:ahat4pat@gmail.com?subject=Demande%20d%E2%80%99essai%207%20jours">ahat4pat@gmail.com</a></p>
   </form>
   <footer>AHat4Pat · L’essai d’une semaine est à nos frais. Aucun paiement pour le demander.</footer>
 </div>
@@ -111,7 +111,7 @@
   function mailtoFromForm() {
     var d = new FormData(form);
     var body = ["Nom: " + d.get("name"), "Commerce / site: " + d.get("business"), "Courriel: " + d.get("email"), "Compétences: " + d.get("skills"), "Autre: " + (d.get("other") || ""), "Téléphone: " + (d.get("phone") || "")].join("\n");
-    return "mailto:cabinet-patrick@mail.grokbot.com?subject=" + encodeURIComponent("Demande d’essai 7 jours — à nos frais") + "&body=" + encodeURIComponent(body);
+    return "mailto:ahat4pat@gmail.com?subject=" + encodeURIComponent("Demande d’essai 7 jours — à nos frais") + "&body=" + encodeURIComponent(body);
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();

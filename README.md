@@ -4,4 +4,4 @@ Free, unpublished website and specialized-agent previews prepared by Patrick Lem
 
 These pages are not live client sites. Photographs are from Pixabay (free license) and are placeholders.
 
-Contact: cabinet-patrick@mail.grokbot.com
+Contact: ahat4pat@gmail.com
