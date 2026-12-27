@@ -117,7 +117,7 @@ window.AGENT_KB = {
   "trial": {
     "label": "7-day trial agent",
     "preparedBy": "Patrick Lemieux",
-    "contact": "cabinet-patrick@mail.grokbot.com",
+    "contact": "ahat4pat@gmail.com",
     "note": "A bakery in Forest Park, Illinois. They already have a website."
   }
 };

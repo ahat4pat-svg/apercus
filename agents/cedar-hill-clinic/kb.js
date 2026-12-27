@@ -59,7 +59,7 @@ window.AGENT_KB = {
   trial: {
     label: "7-day trial agent",
     preparedBy: "Patrick Lemieux",
-    contact: "cabinet-patrick@mail.grokbot.com",
+    contact: "ahat4pat@gmail.com",
     note: "Example business for this prototype — not a real clinic. In a live trial, this agent is customized to the practice and the appointment requests go to the owner."
   }
 };

@@ -63,7 +63,7 @@
   </section>
 
   <div class="ok" id="ok" role="status"><b>Got it.</b><br>I will write to you shortly to set up your one-week trial, on us.</div>
-  <div class="err" id="err" role="alert"><b>The request did not go through.</b><br>No worries: <a id="mailto-fallback" href="mailto:cabinet-patrick@mail.grokbot.com">email me directly</a></div>
+  <div class="err" id="err" role="alert"><b>The request did not go through.</b><br>No worries: <a id="mailto-fallback" href="mailto:ahat4pat@gmail.com">email me directly</a></div>
 
   <form class="card" id="form" action="https://formsubmit.co/0cc891149b7ba02bb586b56db48dce10" method="POST" accept-charset="UTF-8">
     <h2>Get my 7-day trial</h2>
@@ -81,7 +81,7 @@
     <label class="field"><span>Phone <span class="hint">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
     <label class="field"><span>Anything else you want it to do? <span class="hint">(optional)</span></span><input type="text" name="other" autocomplete="off"></label>
     <button type="submit" id="submit">Start my free week</button>
-    <p class="or-mail">Or write to me: <a href="mailto:cabinet-patrick@mail.grokbot.com?subject=7-day%20trial%20request">cabinet-patrick@mail.grokbot.com</a></p>
+    <p class="or-mail">Or write to me: <a href="mailto:ahat4pat@gmail.com?subject=7-day%20trial%20request">ahat4pat@gmail.com</a></p>
   </form>
   <footer>AHat4Pat · The one-week trial is on us. No payment needed to ask.</footer>
 </div>
@@ -111,7 +111,7 @@
   function mailtoFromForm() {
     var d = new FormData(form);
     var body = ["Name: " + d.get("name"), "Business / website: " + d.get("business"), "Email: " + d.get("email"), "Skills: " + d.get("skills"), "Other: " + (d.get("other") || ""), "Phone: " + (d.get("phone") || "")].join("\n");
-    return "mailto:cabinet-patrick@mail.grokbot.com?subject=" + encodeURIComponent("7-day trial request — on us") + "&body=" + encodeURIComponent(body);
+    return "mailto:ahat4pat@gmail.com?subject=" + encodeURIComponent("7-day trial request — on us") + "&body=" + encodeURIComponent(body);
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
